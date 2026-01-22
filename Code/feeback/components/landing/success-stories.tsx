@@ -66,7 +66,7 @@ export function SuccessStories() {
             <div className="container mx-auto px-4 relative z-10">
                 {/* Header */}
                 <FadeIn className="text-center mb-16">
-                    <SectionTag variant="purple" className="mb-6">
+                    <SectionTag variant="lime" className="mb-6">
                         {t('tag')}
                     </SectionTag>
                     <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">

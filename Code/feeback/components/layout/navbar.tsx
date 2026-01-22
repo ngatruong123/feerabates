@@ -52,6 +52,7 @@ export function Navbar() {
                             <Link
                                 key={link.href}
                                 href={link.href}
+                                prefetch={true}
                                 className={cn(
                                     'text-sm font-medium transition-colors relative group',
                                     isActive(link.href)

@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from '@/i18n/routing';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
-import { Globe, Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
@@ -37,14 +37,7 @@ export function LanguageSwitcher() {
 
     const switchLanguage = (newLocale: string) => {
         setIsOpen(false);
-
-        // Use next-intl's router.replace with current pathname and params
-        // @ts-ignore - next-intl types don't expose locale parameter properly
-        router.replace(
-            // @ts-ignore
-            { pathname, params },
-            { locale: newLocale }
-        );
+        router.replace(pathname, { locale: newLocale });
     };
 
     return (
