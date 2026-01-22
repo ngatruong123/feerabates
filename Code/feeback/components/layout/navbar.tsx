@@ -79,7 +79,7 @@ export function Navbar() {
                                 {t('login')}
                             </Button>
                         </Link>
-                        <Link href="/register">
+                        <Link href="/signup">
                             <Button size="sm" className="btn-neon-gradient">
                                 {t('getStarted')}
                             </Button>
@@ -130,7 +130,7 @@ export function Navbar() {
                                     {t('login')}
                                 </Button>
                             </Link>
-                            <Link href="/register" className="block" onClick={() => setMobileMenuOpen(false)}>
+                            <Link href="/signup" className="block" onClick={() => setMobileMenuOpen(false)}>
                                 <Button size="sm" className="btn-neon-gradient w-full">
                                     {t('getStarted')}
                                 </Button>

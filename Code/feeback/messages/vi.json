@@ -399,5 +399,47 @@
         "error": "Đã xảy ra lỗi",
         "learnMore": "Tìm hiểu thêm",
         "and": "và"
+    },
+    "auth": {
+        "login": {
+            "title": "Đăng nhập",
+            "subtitle": "Chào mừng trở lại! Vui lòng nhập thông tin",
+            "email": "Địa chỉ Email",
+            "emailPlaceholder": "your@email.com",
+            "password": "Mật khẩu",
+            "passwordPlaceholder": "••••••••",
+            "rememberMe": "Ghi nhớ đăng nhập",
+            "forgotPassword": "Quên mật khẩu?",
+            "submit": "Đăng nhập",
+            "noAccount": "Chưa có tài khoản?",
+            "signupLink": "Đăng ký ngay",
+            "orContinue": "Hoặc tiếp tục với"
+        },
+        "signup": {
+            "title": "Đăng ký",
+            "subtitle": "Chào mừng! Vui lòng nhập thông tin của bạn",
+            "firstName": "Tên",
+            "firstNamePlaceholder": "Nguyễn",
+            "lastName": "Họ",
+            "lastNamePlaceholder": "Văn A",
+            "email": "Địa chỉ email",
+            "emailPlaceholder": "your@email.com",
+            "phone": "Số điện thoại",
+            "phonePlaceholder": "+84 123 456 789",
+            "submit": "Tiếp tục",
+            "hasAccount": "Bạn đã có tài khoản?",
+            "loginLink": "Đăng nhập ngay",
+            "emailWarning": "Vui lòng sử dụng địa chỉ email chính xác. Mã xác thực OTP qua email sẽ được gửi sau khi bạn đăng ký.",
+            "phoneOptional": "(Tùy chọn)"
+        },
+        "layout": {
+            "serviceTitle": "Giao Dịch Thông Minh",
+            "serviceSubtitle": "Kiếm nhiều hơn với mỗi giao dịch",
+            "serviceDescription": "Tham gia cùng hàng nghìn trader nhận hoàn tiền phí giao dịch tự động",
+            "trustBadge": "POWERED BY FEEDBACK",
+            "benefit1": "Hoàn phí lên đến 70%",
+            "benefit2": "Chi trả tự động 24h",
+            "benefit3": "10,000+ Nhà giao dịch"
+        }
     }
 }

@@ -398,5 +398,47 @@
         "error": "An error occurred",
         "learnMore": "Learn More",
         "and": "and"
+    },
+    "auth": {
+        "login": {
+            "title": "Login",
+            "subtitle": "Welcome back! Please enter your details",
+            "email": "Email Address",
+            "emailPlaceholder": "your@email.com",
+            "password": "Password",
+            "passwordPlaceholder": "••••••••",
+            "rememberMe": "Remember me",
+            "forgotPassword": "Forgot password?",
+            "submit": "Login",
+            "noAccount": "Don't have an account?",
+            "signupLink": "Sign up now",
+            "orContinue": "Or continue with"
+        },
+        "signup": {
+            "title": "Sign up",
+            "subtitle": "Welcome! Please enter your details",
+            "firstName": "First Name",
+            "firstNamePlaceholder": "John",
+            "lastName": "Last Name",
+            "lastNamePlaceholder": "Doe",
+            "email": "Email address",
+            "emailPlaceholder": "your@email.com",
+            "phone": "Phone number",
+            "phonePlaceholder": "+1 234 567 890",
+            "submit": "Continue",
+            "hasAccount": "Already have an account?",
+            "loginLink": "Login now",
+            "emailWarning": "Please use an accurate email address. OTP verification code via email will be sent after you register.",
+            "phoneOptional": "(Optional)"
+        },
+        "layout": {
+            "serviceTitle": "Smart Trading",
+            "serviceSubtitle": "Earn more with every trade",
+            "serviceDescription": "Join thousands of traders receiving automatic cashback on trading fees",
+            "trustBadge": "POWERED BY FEEDBACK",
+            "benefit1": "Up to 70% Rebate",
+            "benefit2": "Auto Payout 24h",
+            "benefit3": "10,000+ Traders"
+        }
     }
 }

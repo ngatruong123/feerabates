@@ -1,36 +1,88 @@
 import { cn } from '@/lib/utils';
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import React from 'react';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     error?: string;
+    label?: string | React.ReactNode;
+    leftIcon?: React.ReactNode;
+    rightIcon?: React.ReactNode;
 }
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
-    ({ className, error, ...props }, ref) => {
+const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
+    ({ className, error, label, leftIcon, rightIcon, type, ...props }, ref) => {
+        const [showPassword, setShowPassword] = useState(false);
+        const isPassword = type === 'password';
+        const inputType = isPassword && showPassword ? 'text' : type;
+
         return (
-            <div className="space-y-1">
-                <input
-                    ref={ref}
-                    className={cn(
-                        'w-full bg-white/5 border rounded-lg px-4 py-3 text-base',
-                        'transition-colors duration-200',
-                        'focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500',
-                        'disabled:opacity-50 disabled:cursor-not-allowed',
-                        'placeholder:text-muted',
-                        error
-                            ? 'border-red-500/50 focus:ring-red-500 focus:border-red-500'
-                            : 'border-white/10 hover:border-white/20',
-                        className
+            <div className="space-y-2">
+                {label && (
+                    <label className="text-sm font-medium text-foreground">
+                        {label}
+                    </label>
+                )}
+
+                <div className="relative">
+                    {/* Left Icon */}
+                    {leftIcon && (
+                        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
+                            {leftIcon}
+                        </div>
                     )}
-                    {...props}
-                />
+
+                    <input
+                        ref={ref}
+                        type={inputType}
+                        className={cn(
+                            'w-full bg-white/5 border rounded-lg px-4 py-3 text-base',
+                            'backdrop-blur-xl',
+                            'transition-all duration-200',
+                            'focus:outline-none focus:ring-2 focus:ring-lime-400/50 focus:border-lime-400/50',
+                            'disabled:opacity-50 disabled:cursor-not-allowed',
+                            'placeholder:text-muted',
+                            leftIcon && 'pl-10',
+                            (rightIcon || isPassword) && 'pr-10',
+                            error
+                                ? 'border-red-500/50 focus:ring-red-500 focus:border-red-500'
+                                : 'border-white/10 hover:border-white/20',
+                            className
+                        )}
+                        {...props}
+                    />
+
+                    {/* Password Toggle */}
+                    {isPassword && (
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors"
+                            tabIndex={-1}
+                        >
+                            {showPassword ? (
+                                <EyeOff className="w-4 h-4" />
+                            ) : (
+                                <Eye className="w-4 h-4" />
+                            )}
+                        </button>
+                    )}
+
+                    {/* Right Icon */}
+                    {rightIcon && !isPassword && (
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
+                            {rightIcon}
+                        </div>
+                    )}
+                </div>
+
                 {error && (
                     <p className="text-sm text-red-400">{error}</p>
                 )}
             </div>
         );
     }
-);
+));
 
 Input.displayName = 'Input';
 
