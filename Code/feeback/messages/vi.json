@@ -441,5 +441,207 @@
             "benefit2": "Chi trả tự động 24h",
             "benefit3": "10,000+ Nhà giao dịch"
         }
+    },
+    "dashboard": {
+        "sidebar": {
+            "overview": "Tổng Quan",
+            "accounts": "Hoàn Phí",
+            "history": "Lịch Sử",
+            "withdrawal": "Rút Tiền",
+            "referrals": "Giới Thiệu",
+            "settings": "Cài Đặt",
+            "upgradeTitle": "Nâng Cấp Premium",
+            "upgradeDesc": "Mở khóa thêm tính năng",
+            "upgradeBtn": "Nâng Cấp Ngay"
+        },
+        "header": {
+            "balance": "Số dư khả dụng",
+            "noNotifications": "Không có thông báo",
+            "logout": "Đăng xuất",
+            "welcome": "Chào mừng trở lại",
+            "subtitle": "Quản lý tiền hoàn phí và giao dịch của bạn"
+        },
+        "stats": {
+            "totalRebate": "Tổng Hoàn Phí",
+            "pending": "Đang Chờ Rút",
+            "withdrawn": "Đã Rút",
+            "exchanges": "Sàn Đã Kết Nối",
+            "exchangesDesc": "Sàn giao dịch"
+        },
+        "actions": {
+            "connect": "Kết Nối Sàn",
+            "withdraw": "Rút Tiền",
+            "history": "Lịch Sử",
+            "referrals": "Giới Thiệu"
+        },
+        "emptyState": {
+            "title": "Chưa Có Hoạt Động",
+            "desc": "Kết nối sàn giao dịch để bắt đầu nhận hoàn phí",
+            "cta": "Kết Nối Sàn Ngay"
+        },
+        "accounts": {
+            "title": "Kết Nối Sàn Giao Dịch",
+            "subtitle": "Liên kết tài khoản sàn để bắt đầu nhận hoàn phí tự động",
+            "searchPlaceholder": "Tìm kiếm sàn...",
+            "stats": {
+                "connected": "Đã Kết Nối",
+                "avgRebate": "Tỷ Lệ Hoàn Phí TB",
+                "available": "Sàn Khả Dụng"
+            },
+            "connectedTitle": "Sàn Đã Kết Nối",
+            "moreExchanges": "Thêm Sàn Giao Dịch",
+            "availableExchanges": "Sàn Giao Dịch Khả Dụng",
+            "noResults": "Không tìm thấy sàn nào",
+            "allConnected": "Bạn đã kết nối tất cả các sàn!"
+        },
+        "connection": {
+            "title": "Kết nối {exchange}",
+            "subtitle": "Hoàn thành các bước để bắt đầu nhận hoàn phí",
+            "step1": "Đăng ký",
+            "step2": "Nhập UID",
+            "step3": "Hoàn thành",
+            "registerTip": "Đăng ký qua link giới thiệu để nhận tỷ lệ hoàn phí cao nhất",
+            "rebateRate": "hoàn phí",
+            "referralLink": "Link giới thiệu",
+            "openExchange": "Mở {exchange}",
+            "alreadyRegistered": "Đã có tài khoản? Tiếp tục",
+            "enterUid": "Nhập UID {exchange} của bạn",
+            "uidHint": "Bạn có thể tìm UID trong phần Hồ sơ hoặc Cài đặt tài khoản trên {exchange}",
+            "back": "Quay lại",
+            "verify": "Xác nhận",
+            "success": "Kết nối thành công!",
+            "successDesc": "Tài khoản {exchange} của bạn đã được kết nối. Bạn sẽ nhận hoàn phí trên mỗi giao dịch.",
+            "yourUid": "UID của bạn",
+            "done": "Hoàn tất"
+        },
+        "history": {
+            "title": "Lịch Sử Giao Dịch",
+            "subtitle": "Xem tất cả hoàn phí và rút tiền của bạn",
+            "export": "Xuất CSV",
+            "searchPlaceholder": "Tìm kiếm giao dịch...",
+            "stats": {
+                "totalRebates": "Tổng Hoàn Phí",
+                "totalWithdrawals": "Đã Rút",
+                "pending": "Đang Xử Lý"
+            },
+            "filter": {
+                "all": "Tất cả",
+                "rebate": "Hoàn phí",
+                "withdrawal": "Rút tiền"
+            },
+            "table": {
+                "type": "Loại",
+                "description": "Mô tả",
+                "exchange": "Sàn",
+                "amount": "Số tiền",
+                "status": "Trạng thái",
+                "date": "Ngày"
+            },
+            "type": {
+                "rebate": "Hoàn phí",
+                "withdrawal": "Rút tiền"
+            },
+            "status": {
+                "completed": "Hoàn thành",
+                "pending": "Chờ xử lý",
+                "processing": "Đang xử lý"
+            },
+            "noResults": "Không tìm thấy giao dịch nào"
+        },
+        "withdrawal": {
+            "title": "Rút Tiền",
+            "subtitle": "Rút tiền hoàn phí về ví của bạn",
+            "availableBalance": "Số Dư Khả Dụng",
+            "amount": "Số tiền rút",
+            "network": "Chọn mạng",
+            "walletAddress": "Địa chỉ ví",
+            "walletPlaceholder": "Nhập địa chỉ ví USDT của bạn",
+            "walletWarning": "Vui lòng kiểm tra kỹ địa chỉ ví. Chúng tôi không thể hoàn tiền nếu bạn nhập sai địa chỉ.",
+            "withdrawAmount": "Số tiền rút",
+            "networkFee": "Phí mạng",
+            "youReceive": "Bạn nhận được",
+            "submit": "Tiếp tục rút tiền",
+            "confirmTitle": "Xác nhận rút tiền",
+            "back": "Quay lại",
+            "confirm": "Xác nhận",
+            "successTitle": "Yêu cầu thành công!",
+            "successDesc": "Yêu cầu rút tiền của bạn đang được xử lý. Thời gian xử lý thường từ 5-30 phút.",
+            "newWithdrawal": "Rút tiền mới"
+        },
+        "referrals": {
+            "title": "Chương Trình Giới Thiệu",
+            "subtitle": "Mời bạn bè và nhận hoa hồng từ mỗi giao dịch của họ",
+            "stats": {
+                "totalEarnings": "Tổng Thu Nhập",
+                "pending": "Đang Chờ",
+                "totalReferrals": "Tổng Giới Thiệu",
+                "active": "Đang Hoạt Động"
+            },
+            "yourCode": "Mã Giới Thiệu",
+            "yourLink": "Link Giới Thiệu",
+            "commission": "hoa hồng",
+            "howItWorks": "Cách thức hoạt động",
+            "step1Title": "Chia sẻ link",
+            "step1Desc": "Gửi link giới thiệu cho bạn bè",
+            "step2Title": "Họ đăng ký",
+            "step2Desc": "Bạn bè đăng ký qua link của bạn",
+            "step3Title": "Nhận hoa hồng",
+            "step3Desc": "Bạn nhận 20% hoa hồng từ hoàn phí của họ",
+            "yourReferrals": "Danh Sách Giới Thiệu",
+            "table": {
+                "user": "Người dùng",
+                "joined": "Ngày tham gia",
+                "status": "Trạng thái",
+                "earnings": "Thu nhập"
+            },
+            "status": {
+                "active": "Hoạt động",
+                "inactive": "Không hoạt động"
+            },
+            "noReferrals": "Chưa có ai được giới thiệu"
+        },
+        "settings": {
+            "title": "Cài Đặt",
+            "subtitle": "Quản lý thông tin cá nhân và bảo mật tài khoản",
+            "tabs": {
+                "profile": "Hồ sơ",
+                "security": "Bảo mật",
+                "notifications": "Thông báo"
+            },
+            "save": "Lưu thay đổi",
+            "saved": "Đã lưu!",
+            "profile": {
+                "title": "Thông Tin Cá Nhân",
+                "firstName": "Tên",
+                "lastName": "Họ",
+                "email": "Email",
+                "phone": "Số điện thoại",
+                "verified": "Đã xác thực"
+            },
+            "security": {
+                "changePassword": "Đổi Mật Khẩu",
+                "currentPassword": "Mật khẩu hiện tại",
+                "newPassword": "Mật khẩu mới",
+                "confirmPassword": "Xác nhận mật khẩu",
+                "updatePassword": "Cập nhật mật khẩu",
+                "twoFactor": "Xác thực 2 bước (2FA)",
+                "twoFactorDesc": "Thêm lớp bảo mật bổ sung cho tài khoản",
+                "enable": "Bật",
+                "disable": "Tắt"
+            },
+            "notifications": {
+                "title": "Tùy Chọn Thông Báo",
+                "email": "Thông báo qua Email",
+                "emailDesc": "Nhận thông báo quan trọng qua email",
+                "push": "Thông báo đẩy",
+                "pushDesc": "Nhận thông báo trên trình duyệt",
+                "rebateAlerts": "Cảnh báo hoàn phí",
+                "rebateAlertsDesc": "Thông báo khi nhận được hoàn phí mới",
+                "withdrawalAlerts": "Cảnh báo rút tiền",
+                "withdrawalAlertsDesc": "Thông báo về trạng thái rút tiền",
+                "marketingEmails": "Email tiếp thị",
+                "marketingEmailsDesc": "Nhận tin tức và ưu đãi đặc biệt"
+            }
+        }
     }
 }

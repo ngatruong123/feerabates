@@ -440,5 +440,207 @@
             "benefit2": "Auto Payout 24h",
             "benefit3": "10,000+ Traders"
         }
+    },
+    "dashboard": {
+        "sidebar": {
+            "overview": "Overview",
+            "accounts": "Accounts",
+            "history": "History",
+            "withdrawal": "Withdrawal",
+            "referrals": "Referrals",
+            "settings": "Settings",
+            "upgradeTitle": "Upgrade Premium",
+            "upgradeDesc": "Unlock more features",
+            "upgradeBtn": "Upgrade Now"
+        },
+        "header": {
+            "balance": "Available Balance",
+            "noNotifications": "No notifications",
+            "logout": "Logout",
+            "welcome": "Welcome back",
+            "subtitle": "Manage your rebates and transactions"
+        },
+        "stats": {
+            "totalRebate": "Total Rebate",
+            "pending": "Pending Withdrawal",
+            "withdrawn": "Total Withdrawn",
+            "exchanges": "Connected Exchanges",
+            "exchangesDesc": "Exchanges"
+        },
+        "actions": {
+            "connect": "Connect Exchange",
+            "withdraw": "Withdraw",
+            "history": "History",
+            "referrals": "Referrals"
+        },
+        "emptyState": {
+            "title": "No Activity Yet",
+            "desc": "Connect an exchange to start earning rebates",
+            "cta": "Connect Exchange Now"
+        },
+        "accounts": {
+            "title": "Connect Exchange",
+            "subtitle": "Link your exchange accounts to start earning automatic rebates",
+            "searchPlaceholder": "Search exchanges...",
+            "stats": {
+                "connected": "Connected",
+                "avgRebate": "Avg Rebate Rate",
+                "available": "Available"
+            },
+            "connectedTitle": "Connected Exchanges",
+            "moreExchanges": "More Exchanges",
+            "availableExchanges": "Available Exchanges",
+            "noResults": "No exchanges found",
+            "allConnected": "You've connected all exchanges!"
+        },
+        "connection": {
+            "title": "Connect {exchange}",
+            "subtitle": "Complete the steps to start earning rebates",
+            "step1": "Register",
+            "step2": "Enter UID",
+            "step3": "Complete",
+            "registerTip": "Register through our referral link to get the highest rebate rate",
+            "rebateRate": "rebate",
+            "referralLink": "Referral Link",
+            "openExchange": "Open {exchange}",
+            "alreadyRegistered": "Already have an account? Continue",
+            "enterUid": "Enter your {exchange} UID",
+            "uidHint": "You can find your UID in the Profile or Account Settings section on {exchange}",
+            "back": "Back",
+            "verify": "Verify",
+            "success": "Connection Successful!",
+            "successDesc": "Your {exchange} account is now connected. You'll earn rebates on every trade.",
+            "yourUid": "Your UID",
+            "done": "Done"
+        },
+        "history": {
+            "title": "Transaction History",
+            "subtitle": "View all your rebates and withdrawals",
+            "export": "Export CSV",
+            "searchPlaceholder": "Search transactions...",
+            "stats": {
+                "totalRebates": "Total Rebates",
+                "totalWithdrawals": "Withdrawn",
+                "pending": "Processing"
+            },
+            "filter": {
+                "all": "All",
+                "rebate": "Rebates",
+                "withdrawal": "Withdrawals"
+            },
+            "table": {
+                "type": "Type",
+                "description": "Description",
+                "exchange": "Exchange",
+                "amount": "Amount",
+                "status": "Status",
+                "date": "Date"
+            },
+            "type": {
+                "rebate": "Rebate",
+                "withdrawal": "Withdrawal"
+            },
+            "status": {
+                "completed": "Completed",
+                "pending": "Pending",
+                "processing": "Processing"
+            },
+            "noResults": "No transactions found"
+        },
+        "withdrawal": {
+            "title": "Withdraw",
+            "subtitle": "Withdraw your rebates to your wallet",
+            "availableBalance": "Available Balance",
+            "amount": "Withdrawal amount",
+            "network": "Select network",
+            "walletAddress": "Wallet address",
+            "walletPlaceholder": "Enter your USDT wallet address",
+            "walletWarning": "Please double-check your wallet address. We cannot refund if you enter the wrong address.",
+            "withdrawAmount": "Withdrawal amount",
+            "networkFee": "Network fee",
+            "youReceive": "You receive",
+            "submit": "Continue withdrawal",
+            "confirmTitle": "Confirm withdrawal",
+            "back": "Back",
+            "confirm": "Confirm",
+            "successTitle": "Request Successful!",
+            "successDesc": "Your withdrawal is being processed. Processing time is usually 5-30 minutes.",
+            "newWithdrawal": "New withdrawal"
+        },
+        "referrals": {
+            "title": "Referral Program",
+            "subtitle": "Invite friends and earn commission from their trades",
+            "stats": {
+                "totalEarnings": "Total Earnings",
+                "pending": "Pending",
+                "totalReferrals": "Total Referrals",
+                "active": "Active"
+            },
+            "yourCode": "Referral Code",
+            "yourLink": "Referral Link",
+            "commission": "commission",
+            "howItWorks": "How it works",
+            "step1Title": "Share your link",
+            "step1Desc": "Send your referral link to friends",
+            "step2Title": "They sign up",
+            "step2Desc": "Friends register through your link",
+            "step3Title": "Earn commission",
+            "step3Desc": "You earn 20% commission from their rebates",
+            "yourReferrals": "Your Referrals",
+            "table": {
+                "user": "User",
+                "joined": "Joined",
+                "status": "Status",
+                "earnings": "Earnings"
+            },
+            "status": {
+                "active": "Active",
+                "inactive": "Inactive"
+            },
+            "noReferrals": "No referrals yet"
+        },
+        "settings": {
+            "title": "Settings",
+            "subtitle": "Manage your personal information and account security",
+            "tabs": {
+                "profile": "Profile",
+                "security": "Security",
+                "notifications": "Notifications"
+            },
+            "save": "Save changes",
+            "saved": "Saved!",
+            "profile": {
+                "title": "Personal Information",
+                "firstName": "First Name",
+                "lastName": "Last Name",
+                "email": "Email",
+                "phone": "Phone number",
+                "verified": "Verified"
+            },
+            "security": {
+                "changePassword": "Change Password",
+                "currentPassword": "Current password",
+                "newPassword": "New password",
+                "confirmPassword": "Confirm password",
+                "updatePassword": "Update password",
+                "twoFactor": "Two-Factor Authentication (2FA)",
+                "twoFactorDesc": "Add an extra layer of security to your account",
+                "enable": "Enable",
+                "disable": "Disable"
+            },
+            "notifications": {
+                "title": "Notification Preferences",
+                "email": "Email notifications",
+                "emailDesc": "Receive important updates via email",
+                "push": "Push notifications",
+                "pushDesc": "Receive notifications in your browser",
+                "rebateAlerts": "Rebate alerts",
+                "rebateAlertsDesc": "Get notified when you receive new rebates",
+                "withdrawalAlerts": "Withdrawal alerts",
+                "withdrawalAlertsDesc": "Get notified about withdrawal status",
+                "marketingEmails": "Marketing emails",
+                "marketingEmailsDesc": "Receive news and special offers"
+            }
+        }
     }
 }

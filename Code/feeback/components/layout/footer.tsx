@@ -27,7 +27,7 @@ export function Footer() {
     };
 
     return (
-        <footer className="border-t border-white/10 bg-black/40 backdrop-blur-xl">
+        <footer className="global-footer border-t border-white/10 bg-black/40 backdrop-blur-xl">
             <div className="container mx-auto px-4 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                     {/* Brand */}

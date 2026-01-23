@@ -1,0 +1,224 @@
+'use client'
+
+import { useState, useEffect, useCallback } from 'react'
+import * as api from '@/lib/api'
+import type { Dashboard, Wallet, Profile, Exchange, ExchangeConnection, Trade, Withdrawal } from '@/types/api'
+
+// ===== useDashboard =====
+export function useDashboard() {
+    const [data, setData] = useState<Dashboard | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    const refresh = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getDashboard()
+            if (res.error) throw new Error(res.error)
+            setData(res.dashboard)
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    useEffect(() => { refresh() }, [refresh])
+
+    return { data, loading, error, refresh }
+}
+
+// ===== useWallet =====
+export function useWallet() {
+    const [data, setData] = useState<Wallet | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    const refresh = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getWallet()
+            if (res.error) throw new Error(res.error)
+            setData(res.balance)
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    useEffect(() => { refresh() }, [refresh])
+
+    return { data, loading, error, refresh }
+}
+
+// ===== useProfile =====
+export function useProfile() {
+    const [data, setData] = useState<Profile | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    const refresh = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getProfile()
+            if (res.error) throw new Error(res.error)
+            setData(res.profile)
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    const update = async (updates: { first_name?: string; last_name?: string; phone_number?: string }) => {
+        const res = await api.updateProfile(updates)
+        if (res.error) throw new Error(res.error)
+        setData(res.profile)
+        return res.profile
+    }
+
+    useEffect(() => { refresh() }, [refresh])
+
+    return { data, loading, error, refresh, update }
+}
+
+// ===== useExchanges =====
+export function useExchanges() {
+    const [data, setData] = useState<Exchange[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    const refresh = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getExchanges()
+            if (res.error) throw new Error(res.error)
+            setData(res.exchanges || [])
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    useEffect(() => { refresh() }, [refresh])
+
+    return { data, loading, error, refresh }
+}
+
+// ===== useConnections =====
+export function useConnections() {
+    const [data, setData] = useState<ExchangeConnection[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    const refresh = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getConnections()
+            if (res.error) throw new Error(res.error)
+            setData(res.connections || [])
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    const connect = async (exchangeId: string, apiKey: string, apiSecret: string, passphrase?: string) => {
+        const res = await api.connectExchange({ exchange_id: exchangeId, api_key: apiKey, api_secret: apiSecret, passphrase })
+        if (res.error) throw new Error(res.error)
+        await refresh()
+        return res.connection
+    }
+
+    useEffect(() => { refresh() }, [refresh])
+
+    return { data, loading, error, refresh, connect }
+}
+
+// ===== useTrades =====
+export function useTrades(pageSize = 20) {
+    const [data, setData] = useState<Trade[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+    const [hasMore, setHasMore] = useState(false)
+    const [total, setTotal] = useState(0)
+    const [offset, setOffset] = useState(0)
+
+    const load = useCallback(async (newOffset = 0, exchangeId?: string) => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getTrades({ limit: pageSize, offset: newOffset, exchange_id: exchangeId })
+            if (res.error) throw new Error(res.error)
+            setData(prev => newOffset === 0 ? res.trades : [...prev, ...res.trades])
+            setHasMore(res.pagination?.has_more || false)
+            setTotal(res.pagination?.total || 0)
+            setOffset(newOffset)
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [pageSize])
+
+    const loadMore = () => load(offset + pageSize)
+    const refresh = () => { setOffset(0); load(0) }
+
+    useEffect(() => { load(0) }, [load])
+
+    return { data, loading, error, hasMore, total, loadMore, refresh }
+}
+
+// ===== useWithdrawals =====
+export function useWithdrawals(pageSize = 20) {
+    const [data, setData] = useState<Withdrawal[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+    const [hasMore, setHasMore] = useState(false)
+    const [total, setTotal] = useState(0)
+    const [offset, setOffset] = useState(0)
+
+    const load = useCallback(async (newOffset = 0, status?: string) => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getWithdrawals({ limit: pageSize, offset: newOffset, status: status as 'pending' | 'processing' | 'completed' | 'rejected' })
+            if (res.error) throw new Error(res.error)
+            setData(prev => newOffset === 0 ? res.withdrawals : [...prev, ...res.withdrawals])
+            setHasMore(res.pagination?.has_more || false)
+            setTotal(res.pagination?.total || 0)
+            setOffset(newOffset)
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [pageSize])
+
+    const loadMore = () => load(offset + pageSize)
+    const refresh = () => { setOffset(0); load(0) }
+
+    const request = async (amount: number, walletAddress: string, otpCode: string, network = 'USDT-TRC20') => {
+        const res = await api.requestWithdrawal({
+            amount,
+            wallet_address: walletAddress,
+            wallet_network: network,
+            otp_code: otpCode
+        })
+        if (res.error) throw new Error(res.error)
+        await refresh()
+        return res.withdrawal
+    }
+
+    useEffect(() => { load(0) }, [load])
+
+    return { data, loading, error, hasMore, total, loadMore, refresh, request }
+}

@@ -7,13 +7,18 @@ import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import { Mail, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/hooks/useAuth';
 
 export function LoginForm() {
     const t = useTranslations('auth.login');
+    const router = useRouter();
+    const { signin } = useAuth();
+
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
-    const [errors, setErrors] = useState({ email: '', password: '' });
+    const [errors, setErrors] = useState({ email: '', password: '', general: '' });
     const [isLoading, setIsLoading] = useState(false);
 
     // Memoize icons to prevent recreation
@@ -27,11 +32,13 @@ export function LoginForm() {
     // Memoize event handlers
     const handleEmailChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
         setEmail(e.target.value);
-    }, []);
+        if (errors.general) setErrors(prev => ({ ...prev, general: '' }));
+    }, [errors.general]);
 
     const handlePasswordChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
         setPassword(e.target.value);
-    }, []);
+        if (errors.general) setErrors(prev => ({ ...prev, general: '' }));
+    }, [errors.general]);
 
     const handleRememberMeChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
         setRememberMe(e.target.checked);
@@ -41,7 +48,7 @@ export function LoginForm() {
         e.preventDefault();
 
         // Reset errors
-        setErrors({ email: '', password: '' });
+        setErrors({ email: '', password: '', general: '' });
 
         // Validation
         let hasError = false;
@@ -60,19 +67,29 @@ export function LoginForm() {
 
         if (hasError) return;
 
-        // TODO: Implement actual authentication
+        // Real authentication
         setIsLoading(true);
-        console.log('Login attempt:', { email, password, rememberMe });
 
-        // Simulate API call
-        setTimeout(() => {
+        try {
+            await signin(email, password, rememberMe);
+            router.push('/dashboard');
+        } catch (error: unknown) {
+            const message = error instanceof Error ? error.message : 'Login failed';
+            setErrors(prev => ({ ...prev, general: message }));
+        } finally {
             setIsLoading(false);
-            alert('Login functionality will be implemented with Supabase!');
-        }, 1000);
-    }, [email, password, rememberMe, validateEmail]);
+        }
+    }, [email, password, rememberMe, validateEmail, signin, router]);
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
+            {/* General Error */}
+            {errors.general && (
+                <div className="p-3 rounded-lg bg-red-500/20 border border-red-500/30 text-red-400 text-sm">
+                    {errors.general}
+                </div>
+            )}
+
             {/* Email */}
             <Input
                 type="email"
@@ -119,7 +136,7 @@ export function LoginForm() {
                 className="w-full"
                 disabled={isLoading}
             >
-                {isLoading ? 'Loading...' : t('submit')}
+                {isLoading ? 'Logging in...' : t('submit')}
             </Button>
 
             {/* Sign Up Link */}

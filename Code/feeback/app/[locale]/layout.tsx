@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import '../globals.css';
-import { Navbar, Footer } from '@/components/layout';
+import { Navbar, Footer, ConditionalLayout } from '@/components/layout';
 import { LazyMotion, domAnimation } from '@/lib/motion';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { use } from 'react';
+import { AuthProvider } from '@/hooks/useAuth';
 
 export const metadata: Metadata = {
     title: 'FeeBack - Track Every Fee, Maximize Every Rebate',
@@ -34,13 +35,16 @@ export default function LocaleLayout({
             </head>
             <body className="antialiased" suppressHydrationWarning>
                 <NextIntlClientProvider messages={use(messagesPromise)} locale={locale}>
-                    <LazyMotion features={domAnimation} strict>
-                        <Navbar />
-                        <main className="min-h-screen">
-                            {children}
-                        </main>
-                        <Footer />
-                    </LazyMotion>
+                    <AuthProvider>
+                        <LazyMotion features={domAnimation} strict>
+                            <ConditionalLayout
+                                navbar={<Navbar />}
+                                footer={<Footer />}
+                            >
+                                {children}
+                            </ConditionalLayout>
+                        </LazyMotion>
+                    </AuthProvider>
                 </NextIntlClientProvider>
             </body>
         </html>

@@ -30,7 +30,7 @@ export function Navbar() {
     }, [pathname]);
 
     return (
-        <nav className="sticky top-0 z-50 border-b border-lime-400/20 bg-black/20 backdrop-blur-xl">
+        <nav className="global-navbar sticky top-0 z-50 border-b border-lime-400/20 bg-black/20 backdrop-blur-xl">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo with Breathing Glow */}
