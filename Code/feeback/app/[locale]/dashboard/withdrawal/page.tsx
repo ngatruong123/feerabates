@@ -3,8 +3,10 @@
 import { useState, useCallback, useMemo } from 'react';
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
 import { useTranslations } from 'next-intl';
-import { Wallet, AlertCircle, Check, Copy, ChevronDown } from 'lucide-react';
+import { Wallet, AlertCircle, Check, ChevronDown, Loader2, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useWallet, useWithdrawals } from '@/hooks/useApi';
+import * as api from '@/lib/api';
 
 // Network options for withdrawal
 const NETWORKS = [
@@ -24,10 +26,17 @@ export default function WithdrawalPage() {
     const [selectedNetwork, setSelectedNetwork] = useState(NETWORKS[0]);
     const [isNetworkOpen, setIsNetworkOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [step, setStep] = useState<'form' | 'confirm' | 'success'>('form');
+    const [step, setStep] = useState<'form' | 'otp' | 'confirm' | 'success'>('form');
+    const [otpCode, setOtpCode] = useState('');
+    const [otpSent, setOtpSent] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
-    // Mock user balance
-    const availableBalance = 125.50;
+    // Real wallet balance from API
+    const { data: walletData, loading: walletLoading, refresh: refreshWallet } = useWallet();
+    const { refresh: refreshWithdrawals } = useWithdrawals();
+
+    // Extract available balance
+    const availableBalance = (walletData as any)?.available || 0;
 
     const handleQuickAmount = useCallback((value: number) => {
         if (value <= availableBalance) {
@@ -49,36 +58,113 @@ export default function WithdrawalPage() {
         );
     }, [amount, selectedNetwork.minAmount, availableBalance, walletAddress]);
 
+    const handleRequestOtp = useCallback(async () => {
+        setError(null);
+        setIsSubmitting(true);
+        try {
+            const res = await api.generateOtp('withdrawal');
+            if (res.error) throw new Error(res.error);
+            setOtpSent(true);
+            setStep('otp');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Failed to send OTP');
+        } finally {
+            setIsSubmitting(false);
+        }
+    }, []);
+
     const handleSubmit = useCallback(async () => {
         if (!isValid) return;
+        setError(null);
 
         if (step === 'form') {
+            // First step: request OTP
+            await handleRequestOtp();
+            return;
+        }
+
+        if (step === 'otp') {
+            // Verify OTP and move to confirm
+            if (otpCode.length < 6) {
+                setError('Please enter a valid OTP code');
+                return;
+            }
             setStep('confirm');
             return;
         }
 
+        // Final step: submit withdrawal
         setIsSubmitting(true);
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        setStep('success');
-        setIsSubmitting(false);
-    }, [isValid, step]);
+        try {
+            const res = await api.requestWithdrawal({
+                amount: parseFloat(amount),
+                wallet_address: walletAddress,
+                wallet_network: selectedNetwork.name,
+                otp_code: otpCode
+            });
+
+            if (res.error) throw new Error(res.error);
+
+            setStep('success');
+            // Refresh wallet and withdrawals
+            refreshWallet();
+            refreshWithdrawals();
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Withdrawal failed');
+        } finally {
+            setIsSubmitting(false);
+        }
+    }, [isValid, step, amount, walletAddress, selectedNetwork, otpCode, handleRequestOtp, refreshWallet, refreshWithdrawals]);
 
     const handleReset = useCallback(() => {
         setAmount('');
         setWalletAddress('');
         setSelectedNetwork(NETWORKS[0]);
         setStep('form');
+        setOtpCode('');
+        setOtpSent(false);
+        setError(null);
     }, []);
+
+    // Loading state
+    if (walletLoading) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-lime-400" />
+                        <p className="text-muted">Loading wallet...</p>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
 
     return (
         <DashboardLayout>
             <div className="max-w-2xl mx-auto space-y-8">
                 {/* Page Header */}
-                <div>
-                    <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
-                    <p className="text-muted">{t('subtitle')}</p>
+                <div className="flex items-center justify-between">
+                    <div>
+                        <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
+                        <p className="text-muted">{t('subtitle')}</p>
+                    </div>
+                    <button
+                        onClick={refreshWallet}
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                        title="Refresh"
+                    >
+                        <RefreshCw className="w-5 h-5" />
+                    </button>
                 </div>
+
+                {/* Error Display */}
+                {error && (
+                    <div className="p-4 rounded-xl bg-red-400/10 border border-red-400/20 text-red-400 flex items-center gap-3">
+                        <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                        {error}
+                    </div>
+                )}
 
                 {/* Balance Card */}
                 <div className="p-6 rounded-2xl bg-gradient-to-br from-lime-400/10 to-cyan-400/10 border border-lime-400/20">
@@ -132,7 +218,8 @@ export default function WithdrawalPage() {
                                 ))}
                                 <button
                                     onClick={() => setAmount(availableBalance.toString())}
-                                    className="px-4 py-2 rounded-lg border border-lime-400/30 text-lime-400 hover:bg-lime-400/5 transition-colors"
+                                    disabled={availableBalance <= 0}
+                                    className="px-4 py-2 rounded-lg border border-lime-400/30 text-lime-400 hover:bg-lime-400/5 transition-colors disabled:opacity-50"
                                 >
                                     MAX
                                 </button>
@@ -216,12 +303,51 @@ export default function WithdrawalPage() {
                         {/* Submit Button */}
                         <button
                             onClick={handleSubmit}
-                            disabled={!isValid}
-                            className="w-full py-4 rounded-xl bg-gradient-to-r from-lime-400 to-cyan-400 text-black font-bold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled={!isValid || isSubmitting}
+                            className="w-full py-4 rounded-xl bg-gradient-to-r from-lime-400 to-cyan-400 text-black font-bold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
-                            {t('submit')}
+                            {isSubmitting ? (
+                                <>
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                    Sending OTP...
+                                </>
+                            ) : (
+                                t('submit')
+                            )}
                         </button>
                     </>
+                )}
+
+                {step === 'otp' && (
+                    <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-6">
+                        <h2 className="text-xl font-bold">Enter OTP Code</h2>
+                        <p className="text-muted">We've sent a verification code to your email. Please enter it below.</p>
+
+                        <input
+                            type="text"
+                            value={otpCode}
+                            onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                            placeholder="000000"
+                            className="w-full px-4 py-4 text-2xl font-bold text-center tracking-widest rounded-xl bg-white/5 border border-white/10 focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 outline-none transition-all"
+                            maxLength={6}
+                        />
+
+                        <div className="flex gap-4">
+                            <button
+                                onClick={() => { setStep('form'); setOtpCode(''); }}
+                                className="flex-1 py-3 rounded-xl border border-white/20 hover:bg-white/5 transition-colors font-semibold"
+                            >
+                                {t('back')}
+                            </button>
+                            <button
+                                onClick={handleSubmit}
+                                disabled={otpCode.length < 6}
+                                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-400 to-cyan-400 text-black font-bold hover:opacity-90 transition-opacity disabled:opacity-50"
+                            >
+                                Continue
+                            </button>
+                        </div>
+                    </div>
                 )}
 
                 {step === 'confirm' && (
@@ -247,7 +373,7 @@ export default function WithdrawalPage() {
                         </div>
                         <div className="flex gap-4">
                             <button
-                                onClick={() => setStep('form')}
+                                onClick={() => setStep('otp')}
                                 className="flex-1 py-3 rounded-xl border border-white/20 hover:bg-white/5 transition-colors font-semibold"
                             >
                                 {t('back')}
@@ -255,10 +381,10 @@ export default function WithdrawalPage() {
                             <button
                                 onClick={handleSubmit}
                                 disabled={isSubmitting}
-                                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-400 to-cyan-400 text-black font-bold hover:opacity-90 transition-opacity disabled:opacity-50"
+                                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-lime-400 to-cyan-400 text-black font-bold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center"
                             >
                                 {isSubmitting ? (
-                                    <div className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin mx-auto" />
+                                    <Loader2 className="w-5 h-5 animate-spin" />
                                 ) : (
                                     t('confirm')
                                 )}

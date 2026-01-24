@@ -394,6 +394,23 @@
         "ctaButton1": "Bắt đầu miễn phí",
         "ctaButton2": "So sánh các sàn khác"
     },
+    "errors": {
+        "networkError": "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối internet và thử lại.",
+        "signupFailed": "Đăng ký thất bại. Vui lòng thử lại.",
+        "loginFailed": "Đăng nhập thất bại. Vui lòng thử lại.",
+        "emailExists": "Email này đã được đăng ký. Vui lòng sử dụng email khác hoặc đăng nhập.",
+        "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
+        "weakPassword": "Mật khẩu quá yếu. Vui lòng sử dụng mật khẩu mạnh hơn với chữ cái, số và ký tự đặc biệt.",
+        "rateLimited": "Quá nhiều lần thử. Vui lòng đợi vài phút và thử lại.",
+        "invalidCredentials": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
+        "emailNotVerified": "Vui lòng xác thực email trước khi đăng nhập. Kiểm tra hộp thư đến của bạn.",
+        "emailRequired": "Vui lòng nhập email",
+        "passwordRequired": "Vui lòng nhập mật khẩu",
+        "firstNameRequired": "Vui lòng nhập tên",
+        "lastNameRequired": "Vui lòng nhập họ",
+        "passwordMismatch": "Mật khẩu không khớp",
+        "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự"
+    },
     "common": {
         "loading": "Đang tải...",
         "error": "Đã xảy ra lỗi",
@@ -431,6 +448,19 @@
             "loginLink": "Đăng nhập ngay",
             "emailWarning": "Vui lòng sử dụng địa chỉ email chính xác. Mã xác thực OTP qua email sẽ được gửi sau khi bạn đăng ký.",
             "phoneOptional": "(Tùy chọn)"
+        },
+        "forgotPassword": {
+            "title": "Đặt lại Mật khẩu",
+            "subtitle": "Nhập email và chúng tôi sẽ gửi link đặt lại mật khẩu",
+            "email": "Địa chỉ Email",
+            "emailPlaceholder": "your@email.com",
+            "submit": "Gửi Link Đặt lại",
+            "sending": "Đang gửi...",
+            "backToLogin": "Quay lại Đăng nhập",
+            "successTitle": "Kiểm tra Email",
+            "successSubtitle": "Chúng tôi đã gửi link đặt lại mật khẩu cho bạn",
+            "emailSent": "Link đặt lại mật khẩu đã được gửi!",
+            "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra thư mục spam"
         },
         "layout": {
             "serviceTitle": "Giao Dịch Thông Minh",

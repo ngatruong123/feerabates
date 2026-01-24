@@ -131,8 +131,8 @@ export function useConnections() {
         }
     }, [])
 
-    const connect = async (exchangeId: string, apiKey: string, apiSecret: string, passphrase?: string) => {
-        const res = await api.connectExchange({ exchange_id: exchangeId, api_key: apiKey, api_secret: apiSecret, passphrase })
+    const connect = async (exchangeId: string, uid: string) => {
+        const res = await api.connectExchange({ exchange_id: exchangeId, uid: uid })
         if (res.error) throw new Error(res.error)
         await refresh()
         return res.connection

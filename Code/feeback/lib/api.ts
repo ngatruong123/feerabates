@@ -1,8 +1,30 @@
-// FeeBack API Client - Complete Implementation
+// FeeBack API Client - Complete Implementation with Remember Me support
 const BASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL + '/functions/v1'
 const API_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
-// ===== HELPERS =====
+// ===== STORAGE HELPERS =====
+// Determines which storage to use based on rememberMe setting
+let useLocalStorage = true // Default to localStorage
+
+export function setRememberMe(remember: boolean) {
+    useLocalStorage = remember
+    // Store the preference for page reload
+    if (typeof window !== 'undefined') {
+        if (remember) {
+            localStorage.setItem('remember_me', 'true')
+        } else {
+            localStorage.removeItem('remember_me')
+        }
+    }
+}
+
+function getStorage() {
+    if (typeof window === 'undefined') return null
+    // Check if user chose to be remembered
+    const remembered = localStorage.getItem('remember_me')
+    return remembered === 'true' ? localStorage : sessionStorage
+}
+
 function getHeaders(token?: string) {
     return {
         'Content-Type': 'application/json',
@@ -13,21 +35,50 @@ function getHeaders(token?: string) {
 
 function getToken() {
     if (typeof window === 'undefined') return null
-    return localStorage.getItem('access_token')
+    // Try localStorage first (for remembered users), then sessionStorage
+    return localStorage.getItem('access_token') || sessionStorage.getItem('access_token')
 }
 
-export function saveTokens(accessToken: string, refreshToken: string) {
-    localStorage.setItem('access_token', accessToken)
-    localStorage.setItem('refresh_token', refreshToken)
+export function saveTokens(accessToken: string, refreshToken: string, rememberMe: boolean = true) {
+    if (typeof window === 'undefined') return
+
+    setRememberMe(rememberMe)
+    const storage = rememberMe ? localStorage : sessionStorage
+
+    // Clear from both storages first
+    localStorage.removeItem('access_token')
+    localStorage.removeItem('refresh_token')
+    sessionStorage.removeItem('access_token')
+    sessionStorage.removeItem('refresh_token')
+
+    // Save to appropriate storage
+    storage.setItem('access_token', accessToken)
+    storage.setItem('refresh_token', refreshToken)
 }
 
 export function clearTokens() {
+    if (typeof window === 'undefined') return
+    // Clear from both storages
     localStorage.removeItem('access_token')
     localStorage.removeItem('refresh_token')
+    localStorage.removeItem('remember_me')
+    sessionStorage.removeItem('access_token')
+    sessionStorage.removeItem('refresh_token')
 }
 
 export function getAccessToken() {
     return getToken()
+}
+
+export function isEmailVerified(): boolean {
+    const token = getToken()
+    if (!token) return false
+    try {
+        const payload = JSON.parse(atob(token.split('.')[1]))
+        return payload.email_confirmed_at !== null
+    } catch {
+        return false
+    }
 }
 
 // ===== AUTH APIs =====
@@ -74,6 +125,42 @@ export async function login(data: {
     return res.json()
 }
 
+export async function resendVerificationEmail() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/resend-verification`, {
+        method: 'POST',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+export async function verifyEmail(verificationToken: string) {
+    const res = await fetch(`${BASE_URL}/verify-email`, {
+        method: 'POST',
+        headers: getHeaders(),
+        body: JSON.stringify({ token: verificationToken })
+    })
+    return res.json()
+}
+
+export async function forgotPassword(email: string) {
+    const res = await fetch(`${BASE_URL}/forgot-password`, {
+        method: 'POST',
+        headers: getHeaders(),
+        body: JSON.stringify({ email })
+    })
+    return res.json()
+}
+
+export async function resetPassword(token: string, password: string) {
+    const res = await fetch(`${BASE_URL}/reset-password`, {
+        method: 'POST',
+        headers: getHeaders(),
+        body: JSON.stringify({ token, password })
+    })
+    return res.json()
+}
+
 export async function generateOtp(purpose: 'withdrawal' | 'verification' = 'withdrawal') {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/generate-otp`, {
@@ -103,7 +190,7 @@ export async function getExchanges() {
     return res.json()
 }
 
-// ===== PROFILE APIs =====
+// ===== AUTHENTICATED APIs =====
 export async function getProfile() {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/get-profile`, {
@@ -117,6 +204,8 @@ export async function updateProfile(data: {
     first_name?: string
     last_name?: string
     phone_number?: string
+    preferred_language?: string
+    timezone?: string
 }) {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/update-profile`, {
@@ -127,7 +216,6 @@ export async function updateProfile(data: {
     return res.json()
 }
 
-// ===== WALLET APIs =====
 export async function getWallet() {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/get-wallet`, {
@@ -137,7 +225,6 @@ export async function getWallet() {
     return res.json()
 }
 
-// ===== DASHBOARD APIs =====
 export async function getDashboard() {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/get-dashboard`, {
@@ -147,21 +234,22 @@ export async function getDashboard() {
     return res.json()
 }
 
-// ===== EXCHANGE CONNECTIONS APIs =====
 export async function getConnections() {
     const token = getToken()
+    // Return empty connections if no token (not logged in)
+    if (!token) {
+        return { connections: [], count: 0, error: null }
+    }
     const res = await fetch(`${BASE_URL}/get-connections`, {
         method: 'GET',
-        headers: getHeaders(token!)
+        headers: getHeaders(token)
     })
     return res.json()
 }
 
 export async function connectExchange(data: {
     exchange_id: string
-    api_key: string
-    api_secret: string
-    passphrase?: string
+    uid: string
 }) {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/connect-exchange`, {
@@ -172,38 +260,28 @@ export async function connectExchange(data: {
     return res.json()
 }
 
-// ===== TRADES APIs =====
-export async function getTrades(params?: {
-    limit?: number
-    offset?: number
-    exchange_id?: string
-}) {
+export async function getTrades(params?: { limit?: number; offset?: number; exchange_id?: string }) {
     const token = getToken()
-    const searchParams = new URLSearchParams()
-    if (params?.limit) searchParams.set('limit', params.limit.toString())
-    if (params?.offset) searchParams.set('offset', params.offset.toString())
-    if (params?.exchange_id) searchParams.set('exchange_id', params.exchange_id)
+    const queryParams = new URLSearchParams()
+    if (params?.limit) queryParams.set('limit', params.limit.toString())
+    if (params?.offset) queryParams.set('offset', params.offset.toString())
+    if (params?.exchange_id) queryParams.set('exchange_id', params.exchange_id)
 
-    const res = await fetch(`${BASE_URL}/get-trades?${searchParams}`, {
+    const res = await fetch(`${BASE_URL}/get-trades?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
     return res.json()
 }
 
-// ===== WITHDRAWAL APIs =====
-export async function getWithdrawals(params?: {
-    limit?: number
-    offset?: number
-    status?: 'pending' | 'processing' | 'completed' | 'rejected'
-}) {
+export async function getWithdrawals(params?: { limit?: number; offset?: number; status?: 'pending' | 'processing' | 'completed' | 'rejected' }) {
     const token = getToken()
-    const searchParams = new URLSearchParams()
-    if (params?.limit) searchParams.set('limit', params.limit.toString())
-    if (params?.offset) searchParams.set('offset', params.offset.toString())
-    if (params?.status) searchParams.set('status', params.status)
+    const queryParams = new URLSearchParams()
+    if (params?.limit) queryParams.set('limit', params.limit.toString())
+    if (params?.offset) queryParams.set('offset', params.offset.toString())
+    if (params?.status) queryParams.set('status', params.status)
 
-    const res = await fetch(`${BASE_URL}/get-withdrawals?${searchParams}`, {
+    const res = await fetch(`${BASE_URL}/get-withdrawals?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -213,7 +291,7 @@ export async function getWithdrawals(params?: {
 export async function requestWithdrawal(data: {
     amount: number
     wallet_address: string
-    wallet_network?: string
+    wallet_network: string
     otp_code: string
 }) {
     const token = getToken()

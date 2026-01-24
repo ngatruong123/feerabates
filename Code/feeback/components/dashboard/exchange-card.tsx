@@ -17,8 +17,15 @@ export const ExchangeCard = memo(function ExchangeCard({
     isConnected = false,
     onConnect
 }: ExchangeCardProps) {
-    const isAvailable = exchange.status === 'active';
-    const isComingSoon = exchange.status === 'coming_soon';
+    // Add null-safety for API data
+    const status = exchange.status || 'active';
+    const features = exchange.features || [];
+    const color = exchange.color || '#22c55e';
+    const minWithdraw = exchange.minWithdraw ?? 10;
+    const rebateRate = exchange.rebateRate ?? 0;
+
+    const isAvailable = status === 'active';
+    const isComingSoon = status === 'coming_soon';
 
     return (
         <div
@@ -50,18 +57,22 @@ export const ExchangeCard = memo(function ExchangeCard({
             <div className="flex items-center gap-4 mb-4">
                 <div
                     className="w-14 h-14 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${exchange.color}15` }}
+                    style={{ backgroundColor: `${color}15` }}
                 >
                     <ExchangeLogo slug={exchange.id} className="w-8 h-8" />
                 </div>
                 <div>
                     <h3 className="text-lg font-bold">{exchange.name}</h3>
                     <div className="flex items-center gap-2 text-sm text-muted">
-                        {exchange.features.slice(0, 2).map((feature) => (
-                            <span key={feature} className="px-2 py-0.5 rounded bg-white/5">
-                                {feature}
-                            </span>
-                        ))}
+                        {features.length > 0 ? (
+                            features.slice(0, 2).map((feature) => (
+                                <span key={feature} className="px-2 py-0.5 rounded bg-white/5">
+                                    {feature}
+                                </span>
+                            ))
+                        ) : (
+                            <span className="px-2 py-0.5 rounded bg-white/5">Trading</span>
+                        )}
                     </div>
                 </div>
             </div>
@@ -73,13 +84,13 @@ export const ExchangeCard = memo(function ExchangeCard({
                     <div className="flex items-center gap-1">
                         <Zap className="w-4 h-4 text-lime-400" />
                         <span className="text-xl font-bold text-lime-400">
-                            {exchange.rebateRate}%
+                            {rebateRate}%
                         </span>
                     </div>
                 </div>
                 <div className="text-right">
                     <p className="text-sm text-muted mb-1">Min. Withdraw</p>
-                    <span className="text-lg font-semibold">${exchange.minWithdraw}</span>
+                    <span className="text-lg font-semibold">${minWithdraw}</span>
                 </div>
             </div>
 
@@ -98,3 +109,4 @@ export const ExchangeCard = memo(function ExchangeCard({
         </div>
     );
 });
+

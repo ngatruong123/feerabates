@@ -1,28 +1,12 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
 import { useTranslations } from 'next-intl';
-import { User, Lock, Bell, Shield, Globe, Check, Eye, EyeOff } from 'lucide-react';
+import { User, Lock, Bell, Shield, Check, Eye, EyeOff, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-// Mock user data
-const MOCK_USER = {
-    firstName: 'Nga',
-    lastName: 'Trương',
-    email: 'nga.truong@email.com',
-    phone: '+84 123 456 789',
-    emailVerified: true,
-    twoFactorEnabled: false,
-    language: 'vi',
-    notifications: {
-        email: true,
-        push: false,
-        rebateAlerts: true,
-        withdrawalAlerts: true,
-        marketingEmails: false,
-    }
-};
+import { useProfile } from '@/hooks/useApi';
+import * as api from '@/lib/api';
 
 export default function SettingsPage() {
     const t = useTranslations('dashboard.settings');
@@ -30,23 +14,59 @@ export default function SettingsPage() {
     const [showPassword, setShowPassword] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [saved, setSaved] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
+
+    // Fetch profile data from API
+    const { data: profileData, loading, error, refresh } = useProfile();
 
     // Form states
     const [profile, setProfile] = useState({
-        firstName: MOCK_USER.firstName,
-        lastName: MOCK_USER.lastName,
-        phone: MOCK_USER.phone,
+        firstName: '',
+        lastName: '',
+        phone: '',
     });
 
-    const [notifications, setNotifications] = useState(MOCK_USER.notifications);
+    const [notifications, setNotifications] = useState({
+        email: true,
+        push: false,
+        rebateAlerts: true,
+        withdrawalAlerts: true,
+        marketingEmails: false,
+    });
+
+    // Update form when profile data loads
+    useEffect(() => {
+        if (profileData) {
+            setProfile({
+                firstName: profileData.first_name || '',
+                lastName: profileData.last_name || '',
+                phone: profileData.phone_number || '',
+            });
+        }
+    }, [profileData]);
 
     const handleSave = useCallback(async () => {
         setIsSaving(true);
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        setIsSaving(false);
-        setSaved(true);
-        setTimeout(() => setSaved(false), 2000);
-    }, []);
+        setSaveError(null);
+
+        try {
+            await api.updateProfile({
+                first_name: profile.firstName,
+                last_name: profile.lastName,
+                phone_number: profile.phone,
+            });
+
+            setSaved(true);
+            setTimeout(() => setSaved(false), 2000);
+
+            // Refresh profile data
+            await refresh();
+        } catch (err) {
+            setSaveError(err instanceof Error ? err.message : 'Failed to save');
+        } finally {
+            setIsSaving(false);
+        }
+    }, [profile, refresh]);
 
     const tabs = [
         { id: 'profile', label: t('tabs.profile'), icon: User },
@@ -54,13 +74,59 @@ export default function SettingsPage() {
         { id: 'notifications', label: t('tabs.notifications'), icon: Bell },
     ];
 
+    // Loading state
+    if (loading) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-lime-400" />
+                        <p className="text-muted">Loading settings...</p>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
+
+    // Error state
+    if (error) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <AlertCircle className="w-12 h-12 mx-auto mb-4 text-red-400" />
+                        <p className="text-red-400 mb-4">{error}</p>
+                        <button
+                            onClick={refresh}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                            Retry
+                        </button>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
+
+    const userProfile = profileData;
+
     return (
         <DashboardLayout>
             <div className="space-y-8">
                 {/* Page Header */}
-                <div>
-                    <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
-                    <p className="text-muted">{t('subtitle')}</p>
+                <div className="flex items-center justify-between">
+                    <div>
+                        <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
+                        <p className="text-muted">{t('subtitle')}</p>
+                    </div>
+                    <button
+                        onClick={refresh}
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                        title="Refresh"
+                    >
+                        <RefreshCw className="w-5 h-5" />
+                    </button>
                 </div>
 
                 {/* Tabs */}
@@ -114,11 +180,11 @@ export default function SettingsPage() {
                                 <div className="flex items-center gap-3">
                                     <input
                                         type="email"
-                                        value={MOCK_USER.email}
+                                        value={userProfile?.email || ''}
                                         disabled
                                         className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-muted cursor-not-allowed"
                                     />
-                                    {MOCK_USER.emailVerified && (
+                                    {userProfile?.email_verified && (
                                         <span className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-green-400/10 text-green-400 text-sm">
                                             <Check className="w-4 h-4" />
                                             {t('profile.verified')}
@@ -136,7 +202,31 @@ export default function SettingsPage() {
                                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 outline-none transition-all"
                                 />
                             </div>
+
+                            {/* VIP Tier Display */}
+                            {userProfile?.current_tier && (
+                                <div className="p-4 rounded-xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20">
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <p className="text-sm text-muted">VIP Tier</p>
+                                            <p className="text-xl font-bold text-purple-400">{userProfile.current_tier.tier_name}</p>
+                                        </div>
+                                        {userProfile.current_tier.rebate_boost_pct > 0 && (
+                                            <div className="text-right">
+                                                <p className="text-sm text-muted">Bonus</p>
+                                                <p className="text-xl font-bold text-lime-400">+{userProfile.current_tier.rebate_boost_pct}%</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
                         </div>
+
+                        {saveError && (
+                            <div className="p-4 rounded-xl bg-red-400/10 border border-red-400/20 text-red-400">
+                                {saveError}
+                            </div>
+                        )}
 
                         <button
                             onClick={handleSave}
@@ -217,15 +307,8 @@ export default function SettingsPage() {
                                         <p className="text-sm text-muted">{t('security.twoFactorDesc')}</p>
                                     </div>
                                 </div>
-                                <button
-                                    className={cn(
-                                        "px-4 py-2 rounded-lg font-semibold transition-colors",
-                                        MOCK_USER.twoFactorEnabled
-                                            ? "bg-red-400/10 text-red-400 hover:bg-red-400/20"
-                                            : "bg-lime-400/10 text-lime-400 hover:bg-lime-400/20"
-                                    )}
-                                >
-                                    {MOCK_USER.twoFactorEnabled ? t('security.disable') : t('security.enable')}
+                                <button className="px-4 py-2 rounded-lg font-semibold bg-lime-400/10 text-lime-400 hover:bg-lime-400/20 transition-colors">
+                                    {t('security.enable')}
                                 </button>
                             </div>
                         </div>

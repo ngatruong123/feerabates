@@ -4,18 +4,30 @@ import { Bell, LogOut } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/layout/language-switcher';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/useAuth';
+import { useWallet } from '@/hooks/useApi';
 
 export function DashboardHeader() {
     const t = useTranslations('dashboard.header');
     const [showNotifications, setShowNotifications] = useState(false);
 
-    // Mock user data (will be replaced with real auth)
-    const user = {
-        name: 'Nga Trường',
-        email: 'ngatruong@gmail.com',
+    // Get real user from auth context
+    const { user, signout } = useAuth();
+
+    // Get real wallet balance
+    const { data: wallet } = useWallet();
+
+    // User data from auth context or defaults
+    const displayUser = {
+        name: user?.full_name || user?.email?.split('@')[0] || 'User',
+        email: user?.email || '',
         avatar: '👨‍💼',
-        balance: 0.00
+        balance: (wallet as any)?.available || 0
+    };
+
+    const handleLogout = () => {
+        signout();
+        window.location.href = '/login';
     };
 
     return (
@@ -30,7 +42,7 @@ export function DashboardHeader() {
                     <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10">
                         <span className="text-sm text-muted">{t('balance')}:</span>
                         <span className="text-lg font-bold text-lime-400">
-                            ${user.balance.toFixed(2)}
+                            ${displayUser.balance.toFixed(2)}
                         </span>
                     </div>
 
@@ -61,20 +73,17 @@ export function DashboardHeader() {
                     {/* User Menu */}
                     <div className="flex items-center gap-3 pl-4 border-l border-white/10">
                         <div className="hidden md:block text-right">
-                            <p className="text-sm font-semibold">{user.name}</p>
-                            <p className="text-xs text-muted">{user.email}</p>
+                            <p className="text-sm font-semibold">{displayUser.name}</p>
+                            <p className="text-xs text-muted">{displayUser.email}</p>
                         </div>
 
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-lime-400/20 to-cyan-400/20 flex items-center justify-center text-2xl border-2 border-lime-400/20">
-                            {user.avatar}
+                            {displayUser.avatar}
                         </div>
 
                         {/* Logout button */}
                         <button
-                            onClick={() => {
-                                // TODO: Implement logout
-                                window.location.href = '/';
-                            }}
+                            onClick={handleLogout}
                             className="p-2 rounded-lg hover:bg-white/5 text-muted hover:text-red-400 transition-all"
                             title={t('logout')}
                         >

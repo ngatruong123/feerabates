@@ -4,59 +4,140 @@ import { useState, useCallback, useMemo } from 'react';
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
 import { ExchangeCard } from '@/components/dashboard/exchange-card';
 import { ConnectionWizard } from '@/components/dashboard/connection-wizard';
-import { MOCK_EXCHANGES, Exchange, ConnectedAccount } from '@/lib/mock-data';
 import { useTranslations } from 'next-intl';
-import { Search, Filter, Plus, Link as LinkIcon, TrendingUp } from 'lucide-react';
+import { Search, Plus, Link as LinkIcon, TrendingUp, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { useExchanges, useConnections } from '@/hooks/useApi';
+import * as api from '@/lib/api';
+
+// Transform API exchange to component format
+interface ExchangeDisplay {
+    id: string;
+    name: string;
+    logo: string;
+    rebateRate: number;
+    description: string;
+    isPopular: boolean;
+}
 
 export default function AccountsPage() {
     const t = useTranslations('dashboard.accounts');
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedExchange, setSelectedExchange] = useState<Exchange | null>(null);
-    const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
+    const [selectedExchange, setSelectedExchange] = useState<ExchangeDisplay | null>(null);
+    const [connecting, setConnecting] = useState(false);
+    const [connectError, setConnectError] = useState<string | null>(null);
+
+    // Fetch real data from API
+    const { data: exchangesData, loading: exchangesLoading, error: exchangesError, refresh: refreshExchanges } = useExchanges();
+    const { data: connectionsData, loading: connectionsLoading, error: connectionsError, refresh: refreshConnections } = useConnections();
+
+    const loading = exchangesLoading || connectionsLoading;
+    const error = exchangesError || connectionsError;
+
+    // Transform exchanges from API format
+    const exchanges: ExchangeDisplay[] = useMemo(() => {
+        if (!exchangesData || !Array.isArray(exchangesData)) return [];
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return (exchangesData as any[]).map((ex) => ({
+            id: ex.id,
+            name: ex.exchange_name,
+            logo: ex.logo_url || `/exchanges/${(ex.exchange_name || '').toLowerCase()}.svg`,
+            rebateRate: Math.max(ex.spot_rebate_pct || 0, ex.futures_rebate_pct || 0),
+            description: `Up to ${Math.max(ex.spot_rebate_pct || 0, ex.futures_rebate_pct || 0)}% rebate on trading fees`,
+            isPopular: ex.is_active,
+        }));
+    }, [exchangesData]);
+
+    // Get connected exchange IDs
+    const connectedIds = useMemo(() => {
+        if (!connectionsData || !Array.isArray(connectionsData)) return [];
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return (connectionsData as any[]).map((conn) => conn.exchange_id);
+    }, [connectionsData]);
 
     // Filter exchanges based on search
     const filteredExchanges = useMemo(() => {
-        if (!searchQuery.trim()) return MOCK_EXCHANGES;
-        return MOCK_EXCHANGES.filter(ex =>
+        if (!searchQuery.trim()) return exchanges;
+        return exchanges.filter(ex =>
             ex.name.toLowerCase().includes(searchQuery.toLowerCase())
         );
-    }, [searchQuery]);
-
-    // Get connected exchange IDs
-    const connectedIds = useMemo(() =>
-        connectedAccounts.map(acc => acc.exchangeId),
-        [connectedAccounts]
-    );
+    }, [searchQuery, exchanges]);
 
     // Handle exchange connection
-    const handleConnect = useCallback((exchange: Exchange) => {
+    const handleConnect = useCallback((exchange: ExchangeDisplay) => {
         setSelectedExchange(exchange);
+        setConnectError(null);
     }, []);
 
     // Handle connection complete
-    const handleConnectionComplete = useCallback((uid: string) => {
+    const handleConnectionComplete = useCallback(async (uid: string) => {
         if (!selectedExchange) return;
 
-        const newAccount: ConnectedAccount = {
-            id: `acc_${Date.now()}`,
-            exchangeId: selectedExchange.id,
-            uid,
-            connectedAt: new Date().toISOString(),
-            status: 'active',
-            totalRebate: 0,
-            lastSync: new Date().toISOString(),
-        };
+        setConnecting(true);
+        setConnectError(null);
 
-        setConnectedAccounts(prev => [...prev, newAccount]);
-        setSelectedExchange(null);
-    }, [selectedExchange]);
+        try {
+            const token = localStorage.getItem('access_token');
+            if (!token) throw new Error('Not authenticated');
+
+            // Connect exchange via API
+            await api.connectExchange({
+                exchange_id: selectedExchange.id,
+                uid: uid,
+            });
+
+            // Refresh connections list
+            await refreshConnections();
+            setSelectedExchange(null);
+        } catch (err) {
+            setConnectError(err instanceof Error ? err.message : 'Failed to connect exchange');
+        } finally {
+            setConnecting(false);
+        }
+    }, [selectedExchange, refreshConnections]);
 
     // Stats
     const stats = useMemo(() => ({
-        totalExchanges: MOCK_EXCHANGES.length,
-        connected: connectedAccounts.length,
-        avgRebate: Math.round(MOCK_EXCHANGES.reduce((acc, ex) => acc + ex.rebateRate, 0) / MOCK_EXCHANGES.length),
-    }), [connectedAccounts.length]);
+        totalExchanges: exchanges.length,
+        connected: connectedIds.length,
+        avgRebate: exchanges.length > 0
+            ? Math.round(exchanges.reduce((acc, ex) => acc + ex.rebateRate, 0) / exchanges.length)
+            : 0,
+    }), [exchanges, connectedIds.length]);
+
+    // Loading state
+    if (loading) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-lime-400" />
+                        <p className="text-muted">Loading exchanges...</p>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
+
+    // Error state
+    if (error) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <AlertCircle className="w-12 h-12 mx-auto mb-4 text-red-400" />
+                        <p className="text-red-400 mb-4">{error}</p>
+                        <button
+                            onClick={() => { refreshExchanges(); refreshConnections(); }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                            Retry
+                        </button>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
 
     return (
         <DashboardLayout>
@@ -68,6 +149,13 @@ export default function AccountsPage() {
                         <p className="text-muted">{t('subtitle')}</p>
                     </div>
                     <div className="flex items-center gap-3">
+                        <button
+                            onClick={() => { refreshExchanges(); refreshConnections(); }}
+                            className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                            title="Refresh"
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                        </button>
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                             <input
@@ -119,17 +207,19 @@ export default function AccountsPage() {
                 </div>
 
                 {/* Connected Accounts Section */}
-                {connectedAccounts.length > 0 && (
+                {connectedIds.length > 0 && (
                     <div>
                         <h2 className="text-xl font-bold mb-4">{t('connectedTitle')}</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {connectedAccounts.map((account) => {
-                                const exchange = MOCK_EXCHANGES.find(ex => ex.id === account.exchangeId);
+                            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                            {((connectionsData || []) as any[]).map((connection) => {
+                                const exchange = exchanges.find(ex => ex.id === connection.exchange_id);
                                 if (!exchange) return null;
                                 return (
                                     <ExchangeCard
-                                        key={account.id}
-                                        exchange={exchange}
+                                        key={connection.id}
+                                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                        exchange={exchange as any}
                                         isConnected={true}
                                     />
                                 );
@@ -141,7 +231,7 @@ export default function AccountsPage() {
                 {/* Available Exchanges */}
                 <div>
                     <h2 className="text-xl font-bold mb-4">
-                        {connectedAccounts.length > 0 ? t('moreExchanges') : t('availableExchanges')}
+                        {connectedIds.length > 0 ? t('moreExchanges') : t('availableExchanges')}
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {filteredExchanges
@@ -149,8 +239,8 @@ export default function AccountsPage() {
                             .map((exchange) => (
                                 <ExchangeCard
                                     key={exchange.id}
-                                    exchange={exchange}
-                                    onConnect={handleConnect}
+                                    exchange={exchange as any}
+                                    onConnect={handleConnect as any}
                                 />
                             ))}
                     </div>
@@ -165,7 +255,7 @@ export default function AccountsPage() {
             {/* Connection Wizard Modal */}
             {selectedExchange && (
                 <ConnectionWizard
-                    exchange={selectedExchange}
+                    exchange={selectedExchange as any}
                     onClose={() => setSelectedExchange(null)}
                     onComplete={handleConnectionComplete}
                 />

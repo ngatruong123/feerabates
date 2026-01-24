@@ -13,6 +13,7 @@ type Step = 'info' | 'password';
 
 export function SignupForm() {
     const t = useTranslations('auth.signup');
+    const tErrors = useTranslations('errors');
     const router = useRouter();
     const { signup } = useAuth();
 
@@ -141,12 +142,30 @@ export function SignupForm() {
             await signup(formData.firstName, formData.lastName, formData.email, formData.password);
             router.push('/dashboard');
         } catch (error: unknown) {
-            const message = error instanceof Error ? error.message : 'Signup failed';
+            let message = tErrors('signupFailed');
+
+            if (error instanceof Error) {
+                // Handle specific error types
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    message = tErrors('networkError');
+                } else if (error.message.includes('already registered') || error.message.includes('already exists') || error.message.includes('duplicate')) {
+                    message = tErrors('emailExists');
+                } else if (error.message.includes('invalid email') || error.message.includes('Invalid email')) {
+                    message = tErrors('invalidEmail');
+                } else if (error.message.includes('password') && error.message.includes('weak')) {
+                    message = tErrors('weakPassword');
+                } else if (error.message.includes('Too many requests') || error.message.includes('rate_limit')) {
+                    message = tErrors('rateLimited');
+                } else if (error.message) {
+                    message = error.message;
+                }
+            }
+
             setErrors(prev => ({ ...prev, general: message }));
         } finally {
             setIsLoading(false);
         }
-    }, [formData, signup, router]);
+    }, [formData, signup, router, tErrors]);
 
     // Step 1: User Info
     if (step === 'info') {

@@ -12,6 +12,7 @@ import { useAuth } from '@/hooks/useAuth';
 
 export function LoginForm() {
     const t = useTranslations('auth.login');
+    const tErrors = useTranslations('errors');
     const router = useRouter();
     const { signin } = useAuth();
 
@@ -74,12 +75,28 @@ export function LoginForm() {
             await signin(email, password, rememberMe);
             router.push('/dashboard');
         } catch (error: unknown) {
-            const message = error instanceof Error ? error.message : 'Login failed';
+            let message = tErrors('loginFailed');
+
+            if (error instanceof Error) {
+                // Handle specific error types
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    message = tErrors('networkError');
+                } else if (error.message.includes('Invalid login credentials') || error.message.includes('invalid_credentials')) {
+                    message = tErrors('invalidCredentials');
+                } else if (error.message.includes('Email not confirmed')) {
+                    message = tErrors('emailNotVerified');
+                } else if (error.message.includes('Too many requests') || error.message.includes('rate_limit')) {
+                    message = tErrors('rateLimited');
+                } else if (error.message) {
+                    message = error.message;
+                }
+            }
+
             setErrors(prev => ({ ...prev, general: message }));
         } finally {
             setIsLoading(false);
         }
-    }, [email, password, rememberMe, validateEmail, signin, router]);
+    }, [email, password, rememberMe, validateEmail, signin, router, tErrors]);
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">

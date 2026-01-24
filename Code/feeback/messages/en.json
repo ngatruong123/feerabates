@@ -393,6 +393,23 @@
         "ctaButton1": "Get Started Free",
         "ctaButton2": "Compare Other Exchanges"
     },
+    "errors": {
+        "networkError": "Unable to connect to server. Please check your internet connection and try again.",
+        "signupFailed": "Signup failed. Please try again.",
+        "loginFailed": "Login failed. Please try again.",
+        "emailExists": "This email is already registered. Please use a different email or try logging in.",
+        "invalidEmail": "Please enter a valid email address.",
+        "weakPassword": "Password is too weak. Please use a stronger password with letters, numbers, and symbols.",
+        "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+        "invalidCredentials": "Incorrect email or password. Please try again.",
+        "emailNotVerified": "Please verify your email before logging in. Check your inbox for a verification link.",
+        "emailRequired": "Email is required",
+        "passwordRequired": "Password is required",
+        "firstNameRequired": "First name is required",
+        "lastNameRequired": "Last name is required",
+        "passwordMismatch": "Passwords do not match",
+        "passwordTooShort": "Password must be at least 8 characters"
+    },
     "common": {
         "loading": "Loading...",
         "error": "An error occurred",
@@ -430,6 +447,19 @@
             "loginLink": "Login now",
             "emailWarning": "Please use an accurate email address. OTP verification code via email will be sent after you register.",
             "phoneOptional": "(Optional)"
+        },
+        "forgotPassword": {
+            "title": "Reset Password",
+            "subtitle": "Enter your email and we'll send you a reset link",
+            "email": "Email Address",
+            "emailPlaceholder": "your@email.com",
+            "submit": "Send Reset Link",
+            "sending": "Sending...",
+            "backToLogin": "Back to Login",
+            "successTitle": "Check Your Email",
+            "successSubtitle": "We've sent you a password reset link",
+            "emailSent": "Password reset link sent!",
+            "checkSpam": "If you don't see the email, check your spam folder"
         },
         "layout": {
             "serviceTitle": "Smart Trading",

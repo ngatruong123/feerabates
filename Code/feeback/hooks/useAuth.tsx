@@ -1,21 +1,26 @@
 'use client'
 
-import { useState, useEffect, createContext, useContext, ReactNode } from 'react'
+import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from 'react'
 import * as api from '@/lib/api'
 
 interface User {
     id: string
     email: string
     full_name?: string
+    email_verified?: boolean
 }
 
 interface AuthContextType {
     user: User | null
     isLoading: boolean
     isAuthenticated: boolean
-    signup: (firstName: string, lastName: string, email: string, password: string) => Promise<User>
+    isEmailVerified: boolean
+    signup: (firstName: string, lastName: string, email: string, password: string) => Promise<{ user: User; needsVerification: boolean }>
     signin: (email: string, password: string, rememberMe?: boolean) => Promise<User>
     signout: () => void
+    resendVerificationEmail: () => Promise<void>
+    updateUser: (updates: Partial<User>) => void
+    refreshUser: () => void
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
@@ -25,7 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
-        const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null
+        // Check both localStorage and sessionStorage for token
+        const token = typeof window !== 'undefined'
+            ? (localStorage.getItem('access_token') || sessionStorage.getItem('access_token'))
+            : null
+
         if (token) {
             try {
                 const payload = JSON.parse(atob(token.split('.')[1]))
@@ -35,7 +44,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                         email: payload.email,
                         full_name: payload.user_metadata?.first_name
                             ? `${payload.user_metadata.first_name} ${payload.user_metadata.last_name || ''}`.trim()
-                            : undefined
+                            : undefined,
+                        email_verified: !!payload.email_confirmed_at
                     })
                 } else {
                     api.clearTokens()
@@ -47,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsLoading(false)
     }, [])
 
-    const signup = async (firstName: string, lastName: string, email: string, password: string): Promise<User> => {
+    const signup = async (firstName: string, lastName: string, email: string, password: string) => {
         const step1 = await api.signupStep1({ first_name: firstName, last_name: lastName, email })
         if (!step1.success) throw new Error(step1.error || 'Email validation failed')
 
@@ -62,19 +72,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (step2.error) throw new Error(step2.error)
 
-        api.saveTokens(step2.access_token, step2.refresh_token)
-        const newUser = { ...step2.user, full_name: `${firstName} ${lastName}`.trim() }
-        setUser(newUser)
-        return newUser
+        // Check if email verification is required
+        const needsVerification = step2.needs_verification === true
+
+        if (!needsVerification && step2.access_token) {
+            // Auto-login if email is auto-confirmed
+            api.saveTokens(step2.access_token, step2.refresh_token, true)
+            const newUser = {
+                ...step2.user,
+                full_name: `${firstName} ${lastName}`.trim(),
+                email_verified: true
+            }
+            setUser(newUser)
+            return { user: newUser, needsVerification: false }
+        }
+
+        // Email verification needed
+        return {
+            user: { id: '', email, full_name: `${firstName} ${lastName}`.trim(), email_verified: false },
+            needsVerification: true
+        }
     }
 
     const signin = async (email: string, password: string, rememberMe = false): Promise<User> => {
         const res = await api.login({ email, password, remember_me: rememberMe })
         if (res.error) throw new Error(res.error)
 
-        api.saveTokens(res.access_token, res.refresh_token)
-        setUser(res.user)
-        return res.user
+        // Check if email is verified
+        if (res.needs_verification) {
+            throw new Error('Please verify your email before logging in. Check your inbox for the verification link.')
+        }
+
+        // Save tokens with rememberMe preference
+        api.saveTokens(res.access_token, res.refresh_token, rememberMe)
+
+        const userWithVerification = {
+            ...res.user,
+            email_verified: true
+        }
+        setUser(userWithVerification)
+        return userWithVerification
     }
 
     const signout = () => {
@@ -82,14 +119,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null)
     }
 
+    const resendVerificationEmail = async () => {
+        const res = await api.resendVerificationEmail()
+        if (res.error) throw new Error(res.error)
+    }
+
+    // Update user info in context (e.g., after profile update)
+    const updateUser = useCallback((updates: Partial<User>) => {
+        setUser(prev => prev ? { ...prev, ...updates } : null)
+    }, [])
+
+    // Refresh user from token
+    const refreshUser = useCallback(() => {
+        const token = typeof window !== 'undefined'
+            ? (localStorage.getItem('access_token') || sessionStorage.getItem('access_token'))
+            : null
+
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]))
+                if (payload.exp * 1000 > Date.now()) {
+                    setUser({
+                        id: payload.sub,
+                        email: payload.email,
+                        full_name: payload.user_metadata?.first_name
+                            ? `${payload.user_metadata.first_name} ${payload.user_metadata.last_name || ''}`.trim()
+                            : undefined,
+                        email_verified: !!payload.email_confirmed_at
+                    })
+                }
+            } catch {
+                // Token parse error
+            }
+        }
+    }, [])
+
     return (
         <AuthContext.Provider value={{
             user,
             isLoading,
             isAuthenticated: !!user,
+            isEmailVerified: user?.email_verified ?? false,
             signup,
             signin,
-            signout
+            signout,
+            resendVerificationEmail,
+            updateUser,
+            refreshUser
         }}>
             {children}
         </AuthContext.Provider>

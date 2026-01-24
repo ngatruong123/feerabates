@@ -3,77 +3,71 @@
 import { useState, useMemo } from 'react';
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
 import { useTranslations } from 'next-intl';
-import { Search, Filter, Download, ArrowUpRight, ArrowDownRight, Clock } from 'lucide-react';
+import { Search, Download, ArrowUpRight, ArrowDownRight, Clock, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-// Mock transaction data
-interface Transaction {
-    id: string;
-    type: 'rebate' | 'withdrawal';
-    exchange: string;
-    amount: number;
-    status: 'completed' | 'pending' | 'processing';
-    date: string;
-    description: string;
-}
-
-const MOCK_TRANSACTIONS: Transaction[] = [
-    {
-        id: 'txn_001',
-        type: 'rebate',
-        exchange: 'Binance',
-        amount: 12.50,
-        status: 'completed',
-        date: '2026-01-22T10:30:00Z',
-        description: 'Weekly rebate - Spot trading'
-    },
-    {
-        id: 'txn_002',
-        type: 'rebate',
-        exchange: 'Bybit',
-        amount: 8.75,
-        status: 'completed',
-        date: '2026-01-21T15:45:00Z',
-        description: 'Weekly rebate - Futures trading'
-    },
-    {
-        id: 'txn_003',
-        type: 'withdrawal',
-        exchange: '-',
-        amount: -50.00,
-        status: 'processing',
-        date: '2026-01-20T09:00:00Z',
-        description: 'Withdrawal to USDT TRC-20'
-    },
-    {
-        id: 'txn_004',
-        type: 'rebate',
-        exchange: 'OKX',
-        amount: 5.30,
-        status: 'pending',
-        date: '2026-01-19T14:20:00Z',
-        description: 'Weekly rebate - Margin trading'
-    },
-];
+import { useTrades, useWithdrawals } from '@/hooks/useApi';
 
 export default function HistoryPage() {
     const t = useTranslations('dashboard.history');
     const [filter, setFilter] = useState<'all' | 'rebate' | 'withdrawal'>('all');
     const [searchQuery, setSearchQuery] = useState('');
 
+    // Fetch real data from API
+    const { data: tradesData, loading: tradesLoading, error: tradesError, refresh: refreshTrades } = useTrades();
+    const { data: withdrawalsData, loading: withdrawalsLoading, error: withdrawalsError, refresh: refreshWithdrawals } = useWithdrawals();
+
+    const loading = tradesLoading || withdrawalsLoading;
+    const error = tradesError || withdrawalsError;
+
+    const refresh = () => {
+        refreshTrades();
+        refreshWithdrawals();
+    };
+
+    // Combine trades and withdrawals into transactions
+    const transactions = useMemo(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const trades = ((tradesData || []) as any[]).map((trade) => ({
+            id: trade.id,
+            type: 'rebate' as const,
+            exchange: trade.exchange?.exchange_name || 'Unknown',
+            amount: trade.rebate?.rebate_amount || 0,
+            status: trade.rebate?.rebate_status === 'settled' ? 'completed' :
+                trade.rebate?.rebate_status === 'pending' ? 'pending' : 'processing',
+            date: trade.executed_at || trade.created_at,
+            description: `Trade rebate - ${trade.symbol || 'Trading'}`,
+        }));
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const withdrawals = ((withdrawalsData || []) as any[]).map((w) => ({
+            id: w.id,
+            type: 'withdrawal' as const,
+            exchange: '-',
+            amount: -w.amount,
+            status: w.status === 'completed' ? 'completed' :
+                w.status === 'rejected' ? 'rejected' : 'processing',
+            date: w.requested_at || w.created_at,
+            description: `Withdrawal to ${w.wallet_network || 'USDT'}`,
+        }));
+
+        return [...trades, ...withdrawals].sort((a, b) =>
+            new Date(b.date).getTime() - new Date(a.date).getTime()
+        );
+    }, [tradesData, withdrawalsData]);
+
     const filteredTransactions = useMemo(() => {
-        return MOCK_TRANSACTIONS.filter(txn => {
+        return transactions.filter(txn => {
             if (filter !== 'all' && txn.type !== filter) return false;
             if (searchQuery && !txn.description.toLowerCase().includes(searchQuery.toLowerCase())) return false;
             return true;
         });
-    }, [filter, searchQuery]);
+    }, [filter, searchQuery, transactions]);
 
     const stats = useMemo(() => ({
-        totalRebates: MOCK_TRANSACTIONS.filter(t => t.type === 'rebate').reduce((sum, t) => sum + t.amount, 0),
-        totalWithdrawals: Math.abs(MOCK_TRANSACTIONS.filter(t => t.type === 'withdrawal').reduce((sum, t) => sum + t.amount, 0)),
-        pendingCount: MOCK_TRANSACTIONS.filter(t => t.status === 'pending' || t.status === 'processing').length,
-    }), []);
+        totalRebates: transactions.filter(t => t.type === 'rebate').reduce((sum, t) => sum + t.amount, 0),
+        totalWithdrawals: Math.abs(transactions.filter(t => t.type === 'withdrawal').reduce((sum, t) => sum + t.amount, 0)),
+        pendingCount: transactions.filter(t => t.status === 'pending' || t.status === 'processing').length,
+    }), [transactions]);
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('vi-VN', {
@@ -85,6 +79,41 @@ export default function HistoryPage() {
         });
     };
 
+    // Loading state
+    if (loading) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-lime-400" />
+                        <p className="text-muted">Loading history...</p>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
+
+    // Error state
+    if (error) {
+        return (
+            <DashboardLayout>
+                <div className="flex items-center justify-center min-h-[400px]">
+                    <div className="text-center">
+                        <AlertCircle className="w-12 h-12 mx-auto mb-4 text-red-400" />
+                        <p className="text-red-400 mb-4">{error}</p>
+                        <button
+                            onClick={refresh}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                            Retry
+                        </button>
+                    </div>
+                </div>
+            </DashboardLayout>
+        );
+    }
+
     return (
         <DashboardLayout>
             <div className="space-y-8">
@@ -94,10 +123,19 @@ export default function HistoryPage() {
                         <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
                         <p className="text-muted">{t('subtitle')}</p>
                     </div>
-                    <button className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                        <Download className="w-4 h-4" />
-                        {t('export')}
-                    </button>
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={refresh}
+                            className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                            title="Refresh"
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                        </button>
+                        <button className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                            <Download className="w-4 h-4" />
+                            {t('export')}
+                        </button>
+                    </div>
                 </div>
 
                 {/* Stats Summary */}
@@ -226,7 +264,7 @@ export default function HistoryPage() {
 
                     {filteredTransactions.length === 0 && (
                         <div className="text-center py-12 text-muted">
-                            {t('noResults')}
+                            {transactions.length === 0 ? 'No transactions yet' : t('noResults')}
                         </div>
                     )}
                 </div>
