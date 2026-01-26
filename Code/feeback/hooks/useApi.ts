@@ -222,3 +222,53 @@ export function useWithdrawals(pageSize = 20) {
 
     return { data, loading, error, hasMore, total, loadMore, refresh, request }
 }
+
+// ===== useReferrals =====
+export interface ReferralStats {
+    total_referrals: number
+    active_referrals: number
+    total_earnings: number
+    pending_earnings: number
+    commission_rate: number
+}
+
+export interface ReferralItem {
+    id: string
+    email_masked: string
+    name_initial: string
+    status: 'pending' | 'active' | 'inactive'
+    joined_at: string
+    total_earnings: number
+    pending_earnings: number
+}
+
+export interface ReferralsData {
+    referral_code: string
+    referral_link: string
+    stats: ReferralStats
+    referrals: ReferralItem[]
+}
+
+export function useReferrals() {
+    const [data, setData] = useState<ReferralsData | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    const refresh = useCallback(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const res = await api.getReferrals()
+            if (res.error) throw new Error(res.error)
+            setData(res)
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'Unknown error')
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    useEffect(() => { refresh() }, [refresh])
+
+    return { data, loading, error, refresh }
+}

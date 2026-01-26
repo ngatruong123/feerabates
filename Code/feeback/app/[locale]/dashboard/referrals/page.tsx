@@ -1,56 +1,47 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback } from 'react';
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
 import { useTranslations } from 'next-intl';
-import { Copy, Check, Gift, Users, TrendingUp, Share2, Loader2, AlertCircle } from 'lucide-react';
+import { Copy, Check, Gift, Users, TrendingUp, Share2, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useProfile } from '@/hooks/useApi';
-import { useAuth } from '@/hooks/useAuth';
+import { useReferrals, ReferralItem } from '@/hooks/useApi';
 
 export default function ReferralsPage() {
     const t = useTranslations('dashboard.referrals');
     const [copiedCode, setCopiedCode] = useState(false);
     const [copiedLink, setCopiedLink] = useState(false);
 
-    // Get real user data
-    const { user } = useAuth();
-    const { data: profile, loading: profileLoading } = useProfile();
+    // Get real referral data from API
+    const { data: referralsData, loading } = useReferrals();
 
-    // Generate referral code from user ID (first 8 chars uppercase)
-    const referralCode = useMemo(() => {
-        const userId = user?.id || '';
-        return userId.slice(0, 8).toUpperCase() || 'FEEBACK00';
-    }, [user?.id]);
-
-    // Generate referral link
-    const referralLink = useMemo(() => {
-        return `https://feeback.io/ref/${referralCode}`;
-    }, [referralCode]);
-
-    // Referral stats - these would come from a dedicated API in the future
-    const referralStats = {
-        totalReferrals: 0,
-        activeReferrals: 0,
-        totalEarnings: 0,
-        pendingEarnings: 0,
-        commissionRate: 20, // 20% of referred users' rebates
+    const referralCode = referralsData?.referral_code || '';
+    const referralLink = referralsData?.referral_link || '';
+    const stats = referralsData?.stats || {
+        total_referrals: 0,
+        active_referrals: 0,
+        total_earnings: 0,
+        pending_earnings: 0,
+        commission_rate: 20,
     };
+    const referralsList = referralsData?.referrals || [];
 
     const handleCopyCode = useCallback(async () => {
+        if (!referralCode) return;
         await navigator.clipboard.writeText(referralCode);
         setCopiedCode(true);
         setTimeout(() => setCopiedCode(false), 2000);
     }, [referralCode]);
 
     const handleCopyLink = useCallback(async () => {
+        if (!referralLink) return;
         await navigator.clipboard.writeText(referralLink);
         setCopiedLink(true);
         setTimeout(() => setCopiedLink(false), 2000);
     }, [referralLink]);
 
     const handleShare = useCallback(async () => {
-        if (navigator.share) {
+        if (navigator.share && referralLink) {
             try {
                 await navigator.share({
                     title: 'Join FeeBack',
@@ -66,7 +57,7 @@ export default function ReferralsPage() {
     }, [handleCopyLink, referralLink]);
 
     // Loading state
-    if (profileLoading) {
+    if (loading) {
         return (
             <DashboardLayout>
                 <div className="flex items-center justify-center min-h-[400px]">
@@ -97,7 +88,7 @@ export default function ReferralsPage() {
                             </div>
                             <div>
                                 <p className="text-sm text-muted">{t('stats.totalEarnings')}</p>
-                                <p className="text-2xl font-bold text-lime-400">${referralStats.totalEarnings.toFixed(2)}</p>
+                                <p className="text-2xl font-bold text-lime-400">${stats.total_earnings?.toFixed(2) || '0.00'}</p>
                             </div>
                         </div>
                     </div>
@@ -108,7 +99,7 @@ export default function ReferralsPage() {
                             </div>
                             <div>
                                 <p className="text-sm text-muted">{t('stats.pending')}</p>
-                                <p className="text-2xl font-bold">${referralStats.pendingEarnings.toFixed(2)}</p>
+                                <p className="text-2xl font-bold">${stats.pending_earnings?.toFixed(2) || '0.00'}</p>
                             </div>
                         </div>
                     </div>
@@ -119,7 +110,7 @@ export default function ReferralsPage() {
                             </div>
                             <div>
                                 <p className="text-sm text-muted">{t('stats.totalReferrals')}</p>
-                                <p className="text-2xl font-bold">{referralStats.totalReferrals}</p>
+                                <p className="text-2xl font-bold">{stats.total_referrals || 0}</p>
                             </div>
                         </div>
                     </div>
@@ -130,7 +121,7 @@ export default function ReferralsPage() {
                             </div>
                             <div>
                                 <p className="text-sm text-muted">{t('stats.active')}</p>
-                                <p className="text-2xl font-bold">{referralStats.activeReferrals}</p>
+                                <p className="text-2xl font-bold">{stats.active_referrals || 0}</p>
                             </div>
                         </div>
                     </div>
@@ -143,15 +134,16 @@ export default function ReferralsPage() {
                         <div className="flex items-center justify-between">
                             <h3 className="font-semibold">{t('yourCode')}</h3>
                             <span className="px-2.5 py-1 rounded-full bg-lime-400/10 text-lime-400 text-xs font-medium">
-                                {referralStats.commissionRate}% {t('commission')}
+                                {stats.commission_rate || 20}% {t('commission')}
                             </span>
                         </div>
                         <div className="flex items-center gap-3">
                             <div className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xl font-bold text-center">
-                                {referralCode}
+                                {referralCode || '--------'}
                             </div>
                             <button
                                 onClick={handleCopyCode}
+                                disabled={!referralCode}
                                 className={cn(
                                     "p-3 rounded-xl border transition-colors",
                                     copiedCode
@@ -169,10 +161,11 @@ export default function ReferralsPage() {
                         <h3 className="font-semibold">{t('yourLink')}</h3>
                         <div className="flex items-center gap-3">
                             <div className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm truncate">
-                                {referralLink}
+                                {referralLink || 'Loading...'}
                             </div>
                             <button
                                 onClick={handleCopyLink}
+                                disabled={!referralLink}
                                 className={cn(
                                     "p-3 rounded-xl border transition-colors",
                                     copiedLink
@@ -184,23 +177,12 @@ export default function ReferralsPage() {
                             </button>
                             <button
                                 onClick={handleShare}
+                                disabled={!referralLink}
                                 className="p-3 rounded-xl bg-gradient-to-r from-lime-400 to-cyan-400 text-black hover:opacity-90 transition-opacity"
                             >
                                 <Share2 className="w-5 h-5" />
                             </button>
                         </div>
-                    </div>
-                </div>
-
-                {/* Coming Soon Notice */}
-                <div className="p-4 rounded-xl bg-cyan-400/5 border border-cyan-400/20 flex items-start gap-3">
-                    <AlertCircle className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                    <div>
-                        <p className="font-semibold text-cyan-400 mb-1">Referral Tracking Coming Soon</p>
-                        <p className="text-sm text-muted">
-                            Full referral tracking with earnings and referral list will be available in a future update.
-                            For now, you can share your referral code/link with friends.
-                        </p>
                     </div>
                 </div>
 
@@ -238,16 +220,49 @@ export default function ReferralsPage() {
                     </div>
                 </div>
 
-                {/* Empty Referral List */}
+                {/* Referrals List */}
                 <div className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
                     <div className="px-6 py-4 border-b border-white/10">
                         <h3 className="font-bold">{t('yourReferrals')}</h3>
                     </div>
-                    <div className="text-center py-12 text-muted">
-                        <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                        <p>{t('noReferrals')}</p>
-                        <p className="text-sm mt-2">Share your referral link to start earning!</p>
-                    </div>
+                    {referralsList.length === 0 ? (
+                        <div className="text-center py-12 text-muted">
+                            <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                            <p>{t('noReferrals')}</p>
+                            <p className="text-sm mt-2">Share your referral link to start earning!</p>
+                        </div>
+                    ) : (
+                        <div className="divide-y divide-white/5">
+                            {referralsList.map((referral: ReferralItem) => (
+                                <div key={referral.id} className="px-6 py-4 flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-lime-400/20 to-cyan-400/20 flex items-center justify-center font-bold text-lime-400">
+                                            {referral.name_initial}
+                                        </div>
+                                        <div>
+                                            <p className="font-medium">{referral.email_masked}</p>
+                                            <p className="text-sm text-muted">
+                                                Joined {new Date(referral.joined_at).toLocaleDateString()}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="text-right">
+                                        <span className={cn(
+                                            "px-2 py-1 rounded-full text-xs font-medium",
+                                            referral.status === 'active' ? "bg-green-400/10 text-green-400" :
+                                                referral.status === 'pending' ? "bg-yellow-400/10 text-yellow-400" :
+                                                    "bg-gray-400/10 text-gray-400"
+                                        )}>
+                                            {referral.status}
+                                        </span>
+                                        <p className="text-sm text-lime-400 mt-1">
+                                            ${referral.total_earnings.toFixed(2)} earned
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </DashboardLayout>

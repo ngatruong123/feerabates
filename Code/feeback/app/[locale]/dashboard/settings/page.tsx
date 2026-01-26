@@ -5,19 +5,31 @@ import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
 import { useTranslations } from 'next-intl';
 import { User, Lock, Bell, Shield, Check, Eye, EyeOff, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useProfile } from '@/hooks/useApi';
+import { useProfileContext } from '@/contexts/ProfileContext';
+import { useAuth } from '@/hooks/useAuth';
 import * as api from '@/lib/api';
 
 export default function SettingsPage() {
     const t = useTranslations('dashboard.settings');
+    const { updateUser } = useAuth();
     const [activeTab, setActiveTab] = useState<'profile' | 'security' | 'notifications'>('profile');
     const [showPassword, setShowPassword] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [saved, setSaved] = useState(false);
     const [saveError, setSaveError] = useState<string | null>(null);
 
-    // Fetch profile data from API
-    const { data: profileData, loading, error, refresh } = useProfile();
+    // Password form state
+    const [passwordForm, setPasswordForm] = useState({
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: '',
+    });
+    const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+    const [passwordUpdated, setPasswordUpdated] = useState(false);
+    const [passwordError, setPasswordError] = useState<string | null>(null);
+
+    // Shared profile context (syncs with navbar)
+    const { profile: profileData, loading, error, refresh, updateProfile: contextUpdateProfile } = useProfileContext();
 
     // Form states
     const [profile, setProfile] = useState({
@@ -45,28 +57,72 @@ export default function SettingsPage() {
         }
     }, [profileData]);
 
+    const handlePasswordUpdate = useCallback(async () => {
+        setIsUpdatingPassword(true);
+        setPasswordError(null);
+
+        // Validation
+        if (!passwordForm.currentPassword || !passwordForm.newPassword) {
+            setPasswordError('Please fill in all password fields');
+            setIsUpdatingPassword(false);
+            return;
+        }
+
+        if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+            setPasswordError('New passwords do not match');
+            setIsUpdatingPassword(false);
+            return;
+        }
+
+        if (passwordForm.newPassword.length < 8) {
+            setPasswordError('Password must be at least 8 characters');
+            setIsUpdatingPassword(false);
+            return;
+        }
+
+        try {
+            const result = await api.updatePassword({
+                current_password: passwordForm.currentPassword,
+                new_password: passwordForm.newPassword,
+            });
+
+            if (result.error) {
+                throw new Error(result.error);
+            }
+
+            setPasswordUpdated(true);
+            setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+            setTimeout(() => setPasswordUpdated(false), 3000);
+        } catch (err) {
+            setPasswordError(err instanceof Error ? err.message : 'Failed to update password');
+        } finally {
+            setIsUpdatingPassword(false);
+        }
+    }, [passwordForm]);
+
     const handleSave = useCallback(async () => {
         setIsSaving(true);
         setSaveError(null);
 
         try {
-            await api.updateProfile({
+            // Use shared context update (updates both API and local state)
+            await contextUpdateProfile({
                 first_name: profile.firstName,
                 last_name: profile.lastName,
                 phone_number: profile.phone,
             });
 
+            // Update auth context too
+            updateUser({ full_name: `${profile.firstName} ${profile.lastName}`.trim() });
+
             setSaved(true);
             setTimeout(() => setSaved(false), 2000);
-
-            // Refresh profile data
-            await refresh();
         } catch (err) {
             setSaveError(err instanceof Error ? err.message : 'Failed to save');
         } finally {
             setIsSaving(false);
         }
-    }, [profile, refresh]);
+    }, [profile, contextUpdateProfile, updateUser]);
 
     const tabs = [
         { id: 'profile', label: t('tabs.profile'), icon: User },
@@ -259,6 +315,8 @@ export default function SettingsPage() {
                                 <div className="relative">
                                     <input
                                         type={showPassword ? 'text' : 'password'}
+                                        value={passwordForm.currentPassword}
+                                        onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
                                         placeholder="••••••••"
                                         className="w-full px-4 py-3 pr-12 rounded-xl bg-white/5 border border-white/10 focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 outline-none transition-all"
                                     />
@@ -276,6 +334,8 @@ export default function SettingsPage() {
                                 <label className="block text-sm text-muted mb-2">{t('security.newPassword')}</label>
                                 <input
                                     type="password"
+                                    value={passwordForm.newPassword}
+                                    onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
                                     placeholder="••••••••"
                                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 outline-none transition-all"
                                 />
@@ -285,12 +345,36 @@ export default function SettingsPage() {
                                 <label className="block text-sm text-muted mb-2">{t('security.confirmPassword')}</label>
                                 <input
                                     type="password"
+                                    value={passwordForm.confirmPassword}
+                                    onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
                                     placeholder="••••••••"
                                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 outline-none transition-all"
                                 />
                             </div>
 
-                            <button className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition-colors font-semibold">
+                            {passwordError && (
+                                <div className="p-3 rounded-lg bg-red-400/10 border border-red-400/20 text-red-400 text-sm">
+                                    {passwordError}
+                                </div>
+                            )}
+
+                            {passwordUpdated && (
+                                <div className="p-3 rounded-lg bg-green-400/10 border border-green-400/20 text-green-400 text-sm flex items-center gap-2">
+                                    <Check className="w-4 h-4" />
+                                    Password updated successfully!
+                                </div>
+                            )}
+
+                            <button
+                                onClick={handlePasswordUpdate}
+                                disabled={isUpdatingPassword}
+                                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition-colors font-semibold disabled:opacity-50 flex items-center gap-2"
+                            >
+                                {isUpdatingPassword ? (
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                ) : passwordUpdated ? (
+                                    <Check className="w-5 h-5" />
+                                ) : null}
                                 {t('security.updatePassword')}
                             </button>
                         </div>

@@ -87,6 +87,7 @@ export async function signupStep1(data: {
     last_name: string
     email: string
     phone_number?: string
+    referral_code?: string
 }) {
     const res = await fetch(`${BASE_URL}/auth-signup-step1`, {
         method: 'POST',
@@ -101,6 +102,7 @@ export async function signupStep2(data: {
     first_name: string
     last_name: string
     email: string
+    referrer_id?: string
     password: string
     password_confirmation: string
 }) {
@@ -225,6 +227,15 @@ export async function getWallet() {
     return res.json()
 }
 
+export async function getReferrals() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/get-referrals`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
 export async function getDashboard() {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/get-dashboard`, {
@@ -296,6 +307,19 @@ export async function requestWithdrawal(data: {
 }) {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/request-withdrawal`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function updatePassword(data: {
+    current_password: string
+    new_password: string
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/update-password`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)

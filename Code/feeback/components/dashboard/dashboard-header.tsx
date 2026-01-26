@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useWallet } from '@/hooks/useApi';
+import { useProfileContext } from '@/contexts/ProfileContext';
 
 export function DashboardHeader() {
     const t = useTranslations('dashboard.header');
@@ -17,9 +18,12 @@ export function DashboardHeader() {
     // Get real wallet balance
     const { data: wallet } = useWallet();
 
-    // User data from auth context or defaults
+    // Get shared profile from context (syncs across all components)
+    const { profile } = useProfileContext();
+
+    // Use profile name from shared context, fallback to JWT, then email
     const displayUser = {
-        name: user?.full_name || user?.email?.split('@')[0] || 'User',
+        name: profile?.full_name || profile?.first_name || user?.full_name || user?.email?.split('@')[0] || 'User',
         email: user?.email || '',
         avatar: '👨‍💼',
         balance: (wallet as any)?.available || 0
