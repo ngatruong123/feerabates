@@ -4,7 +4,7 @@ import { FadeIn } from '@/components/ui/animations';
 import { SectionTag } from '@/components/ui/section-tag';
 import { GlassCard } from '@/components/ui/glass-card';
 import { ExchangeLogo } from '@/components/ui/exchange-logo';
-import { Badge } from '@/components/ui/badge';
+// Badge removed - unused
 import { EXCHANGES } from '@/lib/data/exchanges';
 import { TrendingUp, CheckCircle, Shield } from 'lucide-react';
 import { motion } from '@/lib/motion';

@@ -1,8 +1,7 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
-import { GlassCard } from '@/components/ui/glass-card';
-import { TrendingUp, ArrowUpRight } from 'lucide-react';
+// Badge, GlassCard removed - unused
+import { TrendingUp } from 'lucide-react';
 
 export function DashboardMockup() {
     return (

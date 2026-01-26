@@ -4,7 +4,7 @@ import { useState, useMemo, useCallback } from 'react';
 import { SectionTag } from '@/components/ui/section-tag';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+// Badge removed - unused
 import { ExchangeLogo } from '@/components/ui/exchange-logo';
 import { getExchangesByCategory, getTotalRebate, type ExchangeData } from '@/lib/data/exchanges';
 import { ChevronRight, ExternalLink } from 'lucide-react';

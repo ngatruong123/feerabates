@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue } from 'react';
+// useDeferredValue removed - unused
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 // import { TrustBadges } from '@/components/ui/trust-badges'; // TODO: Fix import issue

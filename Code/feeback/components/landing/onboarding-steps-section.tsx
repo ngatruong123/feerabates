@@ -9,29 +9,7 @@ import { motion } from '@/lib/motion';
 import { ArrowRight, UserPlus, Link2, TrendingUp, Gift } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const STEPS = [
-    {
-        icon: UserPlus,
-        number: '01',
-        title: 'Create Account',
-        description: 'Sign up with FeeBack and connect your exchange accounts through our secure referral links or transfer existing accounts.',
-        gradient: 'from-cyan-400 to-blue-500'
-    },
-    {
-        icon: Link2,
-        number: '02',
-        title: 'Link Your UID',
-        description: 'Connect your exchange User ID (UID) to our platform. Your trading activity will be automatically tracked for rebates.',
-        gradient: 'from-lime-400 to-green-500'
-    },
-    {
-        icon: TrendingUp,
-        number: '03',
-        title: 'Trade & Receive Rebates',
-        description: 'Start trading normally on your exchanges. Rebates are calculated automatically and paid out within 24 hours.',
-        gradient: 'from-purple-400 to-pink-500'
-    }
-];
+// STEPS is dynamically created inside OnboardingStepsSection component from translations
 
 export function OnboardingStepsSection() {
     const t = useTranslations('landing.onboarding');

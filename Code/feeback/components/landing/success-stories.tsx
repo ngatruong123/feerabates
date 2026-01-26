@@ -41,11 +41,7 @@ const SUCCESS_STORIES = [
     }
 ];
 
-const LIVE_STATS = [
-    { label: 'Total Rebates Paid', value: '$8.1M+', icon: DollarSign, color: 'lime' },
-    { label: 'Active Traders', value: '12.5K+', icon: TrendingUp, color: 'cyan' },
-    { label: 'Average Rebate', value: '45%', icon: Star, color: 'purple' }
-];
+// LIVE_STATS is dynamically created inside SuccessStories component from translations
 
 export function SuccessStories() {
     const t = useTranslations('landing.successStories');

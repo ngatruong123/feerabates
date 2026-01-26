@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
+// cn removed - unused
 
 export function ReadingProgressBar() {
     const [progress, setProgress] = useState(0);

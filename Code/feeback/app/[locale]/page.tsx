@@ -18,9 +18,7 @@ const FaqSection = dynamic(() => import('@/components/landing/faq-section').then
     loading: () => <div className="h-96 animate-pulse bg-white/5 rounded-lg" />
 });
 
-const CTASection = dynamic(() => import('@/components/landing/cta-section').then(mod => ({ default: mod.CTASection })), {
-    loading: () => <div className="h-64 animate-pulse bg-white/5 rounded-lg" />
-});
+// CTASection removed - unused (commented out in JSX)
 
 // Backcom.io-style enhanced components
 const RealTimeRebateTicker = dynamic(() => import('@/components/landing/real-time-rebate-ticker').then(mod => ({ default: mod.RealTimeRebateTicker })), {

@@ -165,7 +165,12 @@ export default function SettingsPage() {
         );
     }
 
-    const userProfile = profileData;
+    const userProfile = profileData as (typeof profileData & {
+        current_tier?: {
+            tier_name: string;
+            rebate_boost_pct: number
+        }
+    });
 
     return (
         <DashboardLayout>

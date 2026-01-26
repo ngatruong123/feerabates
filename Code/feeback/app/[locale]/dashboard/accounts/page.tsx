@@ -23,8 +23,8 @@ export default function AccountsPage() {
     const t = useTranslations('dashboard.accounts');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedExchange, setSelectedExchange] = useState<ExchangeDisplay | null>(null);
-    const [connecting, setConnecting] = useState(false);
-    const [connectError, setConnectError] = useState<string | null>(null);
+    const [_connecting, setConnecting] = useState(false);
+    const [_connectError, setConnectError] = useState<string | null>(null);
 
     // Fetch real data from API
     const { data: exchangesData, loading: exchangesLoading, error: exchangesError, refresh: refreshExchanges } = useExchanges();

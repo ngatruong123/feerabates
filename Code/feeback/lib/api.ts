@@ -4,10 +4,10 @@ const API_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
 // ===== STORAGE HELPERS =====
 // Determines which storage to use based on rememberMe setting
-let useLocalStorage = true // Default to localStorage
+let _useLocalStorage = true // Default to localStorage
 
 export function setRememberMe(remember: boolean) {
-    useLocalStorage = remember
+    _useLocalStorage = remember
     // Store the preference for page reload
     if (typeof window !== 'undefined') {
         if (remember) {
@@ -18,7 +18,7 @@ export function setRememberMe(remember: boolean) {
     }
 }
 
-function getStorage() {
+function _getStorage() {
     if (typeof window === 'undefined') return null
     // Check if user chose to be remembered
     const remembered = localStorage.getItem('remember_me')

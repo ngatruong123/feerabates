@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+// useMemo removed - unused
 import { SectionTag } from '@/components/ui/section-tag';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';

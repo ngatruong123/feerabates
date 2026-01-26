@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { GlassCard } from '@/components/ui/glass-card';
 import { SectionTag } from '@/components/ui/section-tag';
 import { Button } from '@/components/ui/button';

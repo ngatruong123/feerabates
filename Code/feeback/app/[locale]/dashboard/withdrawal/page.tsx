@@ -28,7 +28,7 @@ export default function WithdrawalPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [step, setStep] = useState<'form' | 'otp' | 'confirm' | 'success'>('form');
     const [otpCode, setOtpCode] = useState('');
-    const [otpSent, setOtpSent] = useState(false);
+    const [_otpSent, setOtpSent] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     // Real wallet balance from API

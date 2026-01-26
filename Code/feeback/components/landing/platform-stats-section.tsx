@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatedCounter } from '@/components/ui/animated-counter';
+// AnimatedCounter removed - unused
 import { StatPill } from '@/components/ui/stat-pill';
 import { TrendingUp, Users, DollarSign, Zap } from 'lucide-react';
 import { motion } from '@/lib/motion';

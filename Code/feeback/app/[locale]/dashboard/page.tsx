@@ -8,7 +8,7 @@ import { Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 
 export default function DashboardPage() {
     const t = useTranslations('dashboard');
-    const { isAuthenticated, isLoading: authLoading } = useAuth();
+    const { isAuthenticated: _isAuthenticated, isLoading: authLoading } = useAuth();
     const { data, loading, error, refresh } = useDashboard();
 
     // Show loading state
