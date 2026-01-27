@@ -11,6 +11,7 @@ interface Profile {
     full_name: string
     phone_number?: string
     email_verified?: boolean
+    is_admin?: boolean
 }
 
 interface ProfileContextType {

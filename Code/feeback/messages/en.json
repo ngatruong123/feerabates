@@ -6,7 +6,8 @@
         "blog": "Blog",
         "about": "About",
         "login": "Login",
-        "getStarted": "Get Started"
+        "getStarted": "Get Started",
+        "dashboard": "Dashboard"
     },
     "hero": {
         "badge": "Trusted by 10,000+ Traders",

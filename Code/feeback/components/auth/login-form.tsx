@@ -18,7 +18,7 @@ export function LoginForm() {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [rememberMe, setRememberMe] = useState(false);
+    const [rememberMe, setRememberMe] = useState(true);
     const [errors, setErrors] = useState({ email: '', password: '', general: '' });
     const [isLoading, setIsLoading] = useState(false);
 
@@ -99,7 +99,7 @@ export function LoginForm() {
     }, [email, password, rememberMe, validateEmail, signin, router, tErrors]);
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6" autoComplete="off">
             {/* General Error */}
             {errors.general && (
                 <div className="p-3 rounded-lg bg-red-500/20 border border-red-500/30 text-red-400 text-sm">
@@ -117,6 +117,7 @@ export function LoginForm() {
                 error={errors.email}
                 leftIcon={mailIcon}
                 disabled={isLoading}
+                autoComplete="off"
             />
 
             {/* Password */}
@@ -129,6 +130,7 @@ export function LoginForm() {
                 error={errors.password}
                 leftIcon={lockIcon}
                 disabled={isLoading}
+                autoComplete="new-password"
             />
 
             {/* Remember Me & Forgot Password */}

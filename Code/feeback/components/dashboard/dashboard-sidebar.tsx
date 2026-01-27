@@ -11,26 +11,33 @@ import {
     Settings,
     Gift,
     X,
-    Menu
+    Menu,
+    Shield
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-const NAVIGATION_ITEMS = [
-    { href: '/dashboard', icon: LayoutDashboard, labelKey: 'overview' },
-    { href: '/dashboard/accounts', icon: Link2, labelKey: 'accounts' },
-    { href: '/dashboard/history', icon: History, labelKey: 'history' },
-    { href: '/dashboard/withdrawal', icon: Wallet, labelKey: 'withdrawal' },
-    { href: '/dashboard/referrals', icon: Gift, labelKey: 'referrals' },
-    { href: '/dashboard/settings', icon: Settings, labelKey: 'settings' },
-];
+import { useAdmin } from '@/hooks/useAdmin';
 
 export function DashboardSidebar() {
     const t = useTranslations('dashboard.sidebar');
     const pathname = usePathname();
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const { isAdmin } = useAdmin();
+
+    // Build navigation items dynamically based on user role
+    const navItems = [
+        { href: '/dashboard', icon: LayoutDashboard, labelKey: 'overview' },
+        { href: '/dashboard/accounts', icon: Link2, labelKey: 'accounts' },
+        { href: '/dashboard/history', icon: History, labelKey: 'history' },
+        { href: '/dashboard/withdrawal', icon: Wallet, labelKey: 'withdrawal' },
+        { href: '/dashboard/referrals', icon: Gift, labelKey: 'referrals' },
+        { href: '/dashboard/settings', icon: Settings, labelKey: 'settings' },
+        // Admin menu - only visible for admins
+        ...(isAdmin ? [{ href: '/admin', icon: Shield, labelKey: 'admin', isSpecial: true }] : []),
+    ];
 
     const isActive = (href: string) => {
         if (href === '/dashboard') return pathname === '/dashboard';
+        if (href === '/admin') return pathname === '/admin' || pathname?.startsWith('/admin/');
         return pathname?.startsWith(href);
     };
 
@@ -85,9 +92,10 @@ export function DashboardSidebar() {
 
                 {/* Navigation */}
                 <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-                    {NAVIGATION_ITEMS.map((item) => {
+                    {navItems.map((item) => {
                         const Icon = item.icon;
                         const active = isActive(item.href);
+                        const isSpecial = 'isSpecial' in item && item.isSpecial;
 
                         return (
                             <Link
@@ -97,14 +105,22 @@ export function DashboardSidebar() {
                                 className={cn(
                                     "flex items-center gap-3 px-4 py-3 rounded-xl",
                                     "transition-all duration-200 group relative",
+                                    isSpecial && "border border-orange-400/30 bg-orange-400/5",
                                     active
-                                        ? "bg-lime-400/10 text-lime-400 border border-lime-400/20"
-                                        : "text-muted hover:text-foreground hover:bg-white/5"
+                                        ? isSpecial
+                                            ? "bg-orange-400/20 text-orange-400 border-orange-400/40"
+                                            : "bg-lime-400/10 text-lime-400 border border-lime-400/20"
+                                        : isSpecial
+                                            ? "text-orange-400 hover:bg-orange-400/10"
+                                            : "text-muted hover:text-foreground hover:bg-white/5"
                                 )}
                             >
                                 {/* Active indicator */}
                                 {active && (
-                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-lime-400 rounded-r" />
+                                    <div className={cn(
+                                        "absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r",
+                                        isSpecial ? "bg-orange-400" : "bg-lime-400"
+                                    )} />
                                 )}
 
                                 <Icon className={cn(
@@ -112,7 +128,9 @@ export function DashboardSidebar() {
                                     active ? "scale-110" : "group-hover:scale-105"
                                 )} />
 
-                                <span className="font-medium">{t(item.labelKey)}</span>
+                                <span className="font-medium">
+                                    {isSpecial ? 'Admin' : t(item.labelKey)}
+                                </span>
                             </Link>
                         );
                     })}

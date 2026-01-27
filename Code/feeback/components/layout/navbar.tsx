@@ -5,14 +5,16 @@ import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from '@/components/layout/language-switcher';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, LayoutDashboard } from 'lucide-react';
 import { motion } from '@/lib/motion';
 import { useTranslations } from 'next-intl';
+import { useAuth } from '@/hooks/useAuth';
 
 export function Navbar() {
     const t = useTranslations('nav');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const pathname = usePathname();
+    const { isAuthenticated, isLoading } = useAuth();
 
     // Memoize nav links to prevent recreation on every render
     const NAV_LINKS = useMemo(() => [
@@ -75,16 +77,29 @@ export function Navbar() {
                     {/* CTA Buttons - Desktop */}
                     <div className="hidden md:flex items-center gap-4">
                         <LanguageSwitcher />
-                        <Link href="/login">
-                            <Button variant="ghost" size="sm">
-                                {t('login')}
-                            </Button>
-                        </Link>
-                        <Link href="/signup">
-                            <Button size="sm" className="btn-neon-gradient">
-                                {t('getStarted')}
-                            </Button>
-                        </Link>
+                        {!isLoading && (
+                            isAuthenticated ? (
+                                <Link href="/dashboard">
+                                    <Button size="sm" className="btn-neon-gradient flex items-center gap-2">
+                                        <LayoutDashboard className="w-4 h-4" />
+                                        {t('dashboard') || 'Dashboard'}
+                                    </Button>
+                                </Link>
+                            ) : (
+                                <>
+                                    <Link href="/login">
+                                        <Button variant="ghost" size="sm">
+                                            {t('login')}
+                                        </Button>
+                                    </Link>
+                                    <Link href="/signup">
+                                        <Button size="sm" className="btn-neon-gradient">
+                                            {t('getStarted')}
+                                        </Button>
+                                    </Link>
+                                </>
+                            )
+                        )}
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -126,16 +141,29 @@ export function Navbar() {
                             <div className="mb-3">
                                 <LanguageSwitcher />
                             </div>
-                            <Link href="/login" className="block" onClick={() => setMobileMenuOpen(false)}>
-                                <Button variant="ghost" size="sm" className="w-full">
-                                    {t('login')}
-                                </Button>
-                            </Link>
-                            <Link href="/signup" className="block" onClick={() => setMobileMenuOpen(false)}>
-                                <Button size="sm" className="btn-neon-gradient w-full">
-                                    {t('getStarted')}
-                                </Button>
-                            </Link>
+                            {!isLoading && (
+                                isAuthenticated ? (
+                                    <Link href="/dashboard" className="block" onClick={() => setMobileMenuOpen(false)}>
+                                        <Button size="sm" className="btn-neon-gradient w-full flex items-center justify-center gap-2">
+                                            <LayoutDashboard className="w-4 h-4" />
+                                            {t('dashboard') || 'Dashboard'}
+                                        </Button>
+                                    </Link>
+                                ) : (
+                                    <>
+                                        <Link href="/login" className="block" onClick={() => setMobileMenuOpen(false)}>
+                                            <Button variant="ghost" size="sm" className="w-full">
+                                                {t('login')}
+                                            </Button>
+                                        </Link>
+                                        <Link href="/signup" className="block" onClick={() => setMobileMenuOpen(false)}>
+                                            <Button size="sm" className="btn-neon-gradient w-full">
+                                                {t('getStarted')}
+                                            </Button>
+                                        </Link>
+                                    </>
+                                )
+                            )}
                         </div>
                     </div>
                 </motion.div>
@@ -143,3 +171,4 @@ export function Navbar() {
         </nav>
     );
 }
+

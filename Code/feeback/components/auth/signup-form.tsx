@@ -170,7 +170,7 @@ export function SignupForm() {
     // Step 1: User Info
     if (step === 'info') {
         return (
-            <form onSubmit={handleInfoSubmit} className="space-y-6">
+            <form onSubmit={handleInfoSubmit} className="space-y-6" autoComplete="off">
                 {/* General Error */}
                 {errors.general && (
                     <div className="p-3 rounded-lg bg-red-500/20 border border-red-500/30 text-red-400 text-sm">
@@ -189,6 +189,7 @@ export function SignupForm() {
                         error={errors.firstName}
                         leftIcon={userIcon}
                         disabled={isLoading}
+                        autoComplete="off"
                     />
                     <Input
                         type="text"
@@ -198,6 +199,7 @@ export function SignupForm() {
                         onChange={handleLastNameChange}
                         error={errors.lastName}
                         disabled={isLoading}
+                        autoComplete="off"
                     />
                 </div>
 
@@ -211,6 +213,7 @@ export function SignupForm() {
                     error={errors.email}
                     leftIcon={mailIcon}
                     disabled={isLoading}
+                    autoComplete="off"
                 />
 
                 {/* Email Warning */}
@@ -266,7 +269,7 @@ export function SignupForm() {
 
     // Step 2: Password
     return (
-        <form onSubmit={handlePasswordSubmit} className="space-y-6">
+        <form onSubmit={handlePasswordSubmit} className="space-y-6" autoComplete="off">
             {/* Step Indicator */}
             <div className="flex items-center gap-2 text-sm text-muted mb-4">
                 <div className="flex items-center gap-1 text-lime-400">
@@ -299,6 +302,7 @@ export function SignupForm() {
                 error={errors.password}
                 leftIcon={lockIcon}
                 disabled={isLoading}
+                autoComplete="new-password"
             />
 
             {/* Confirm Password */}
@@ -311,6 +315,7 @@ export function SignupForm() {
                 error={errors.confirmPassword}
                 leftIcon={lockIcon}
                 disabled={isLoading}
+                autoComplete="new-password"
             />
 
             {/* Password Requirements */}

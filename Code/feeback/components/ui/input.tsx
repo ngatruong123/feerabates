@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { forwardRef, useState } from 'react';
+import { forwardRef, useState, useId } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import React from 'react';
 
@@ -11,10 +11,17 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
-    ({ className, error, label, leftIcon, rightIcon, type, ...props }, ref) => {
+    ({ className, error, label, leftIcon, rightIcon, type, autoComplete, name, ...props }, ref) => {
         const [showPassword, setShowPassword] = useState(false);
         const isPassword = type === 'password';
         const inputType = isPassword && showPassword ? 'text' : type;
+
+        // Use React's useId for consistent server/client IDs (prevents hydration mismatch)
+        const generatedId = useId();
+        const preventAutocomplete = autoComplete === 'off' || autoComplete === 'new-password';
+        const inputName = preventAutocomplete && !name
+            ? `field_${generatedId.replace(/:/g, '_')}`
+            : name;
 
         return (
             <div className="space-y-2">
@@ -35,6 +42,8 @@ const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
                     <input
                         ref={ref}
                         type={inputType}
+                        name={inputName}
+                        autoComplete={autoComplete}
                         className={cn(
                             'w-full bg-white/5 border rounded-lg px-4 py-3 text-base',
                             'backdrop-blur-xl',

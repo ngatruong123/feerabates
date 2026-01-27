@@ -11,13 +11,13 @@ interface ConditionalLayoutProps {
 
 /**
  * Conditionally renders navbar and footer based on the current route.
- * Dashboard routes (starting with /dashboard) will hide the global navbar and footer.
+ * Dashboard and Admin routes will hide the global navbar and footer.
  */
 export function ConditionalLayout({ children, navbar, footer }: ConditionalLayoutProps) {
     const pathname = usePathname();
 
-    // Check if current route is a dashboard route (hide navbar/footer for dashboard)
-    const isDashboardRoute = pathname?.includes('/dashboard');
+    // Check if current route is a dashboard or admin route (hide navbar/footer)
+    const isDashboardRoute = pathname?.includes('/dashboard') || pathname?.includes('/admin');
 
     return (
         <>

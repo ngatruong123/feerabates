@@ -326,3 +326,235 @@ export async function updatePassword(data: {
     })
     return res.json()
 }
+
+// ===== ADMIN API =====
+
+export async function getAdminDashboard() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-dashboard`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+export async function syncTrades(userId?: string) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/sync-trades`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ user_id: userId })
+    })
+    return res.json()
+}
+
+export async function adminSettleRebates(data: {
+    user_id?: string
+    batch_all?: boolean
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-settle-rebates`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function adminProcessWithdrawal(data: {
+    withdrawal_id: string
+    action: 'approve' | 'reject'
+    tx_hash?: string
+    rejection_reason?: string
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-process-withdrawal`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function getAdminUsers(params?: {
+    page?: number
+    limit?: number
+    search?: string
+    user_id?: string
+}) {
+    const token = getToken()
+    const queryParams = new URLSearchParams()
+    if (params?.page) queryParams.set('page', params.page.toString())
+    if (params?.limit) queryParams.set('limit', params.limit.toString())
+    if (params?.search) queryParams.set('search', params.search)
+    if (params?.user_id) queryParams.set('user_id', params.user_id)
+
+    const res = await fetch(`${BASE_URL}/admin-users?${queryParams}`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+export async function createAdminUser(data: {
+    email: string
+    password: string
+    full_name?: string
+    is_admin?: boolean
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-users`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function updateAdminUser(data: {
+    user_id: string
+    full_name?: string
+    email?: string
+    is_admin?: boolean
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-users`, {
+        method: 'PUT',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function deleteAdminUser(user_id: string) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-users`, {
+        method: 'DELETE',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ user_id })
+    })
+    return res.json()
+}
+
+export async function toggleAdminStatus(user_id: string, is_admin: boolean) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-users`, {
+        method: 'PATCH',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ user_id, is_admin })
+    })
+    return res.json()
+}
+
+export async function getAdminPayments(params?: {
+    page?: number
+    limit?: number
+    status?: string
+    date_from?: string
+    date_to?: string
+}) {
+    const token = getToken()
+    const queryParams = new URLSearchParams()
+    if (params?.page) queryParams.set('page', params.page.toString())
+    if (params?.limit) queryParams.set('limit', params.limit.toString())
+    if (params?.status) queryParams.set('status', params.status)
+    if (params?.date_from) queryParams.set('date_from', params.date_from)
+    if (params?.date_to) queryParams.set('date_to', params.date_to)
+
+    const res = await fetch(`${BASE_URL}/admin-payments?${queryParams}`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+// Admin Exchange CRUD
+export async function getAdminExchanges() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+export async function createAdminExchange(data: {
+    slug: string
+    name: string
+    rebate_rate?: number
+    status?: string
+    logo_url?: string
+    referral_link?: string
+    api_supported?: boolean
+    description?: string
+    features?: string[]
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function updateAdminExchange(data: {
+    id: string
+    name?: string
+    rebate_rate?: number
+    status?: string
+    logo_url?: string
+    referral_link?: string
+    api_supported?: boolean
+    description?: string
+    features?: string[]
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+        method: 'PUT',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+export async function deleteAdminExchange(id: string) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+        method: 'DELETE',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ id })
+    })
+    return res.json()
+}
+
+// Admin Settings
+export async function getAdminSettings() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-settings`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+export async function updateAdminSetting(key: string, value: any) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-settings`, {
+        method: 'PUT',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ key, value })
+    })
+    return res.json()
+}
+
+// Admin Reports
+export async function getAdminReports(period: number = 30) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-reports?period=${period}`, {
+        method: 'GET',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+

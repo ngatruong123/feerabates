@@ -6,7 +6,8 @@
         "blog": "Blog",
         "about": "Giới Thiệu",
         "login": "Đăng Nhập",
-        "getStarted": "Bắt Đầu Ngay"
+        "getStarted": "Bắt Đầu Ngay",
+        "dashboard": "Bảng Điều Khiển"
     },
     "hero": {
         "badge": "Được tin tưởng bởi 10,000+ Nhà giao dịch",
