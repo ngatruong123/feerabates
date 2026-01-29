@@ -572,3 +572,39 @@ export async function getAdminReports(period: number = 30) {
     return res.json()
 }
 
+// Admin Process Withdrawal
+export async function processWithdrawal(data: {
+    withdrawal_id: string
+    action: 'approve' | 'reject'
+    tx_hash?: string
+    rejection_reason?: string
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/admin-process-withdrawal`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
+// Calculate Rebates (Admin/Manual trigger)
+export async function calculateRebates(user_id?: string) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/calculate-rebates`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ user_id })
+    })
+    return res.json()
+}
+
+// Settle Rebates (Admin/Manual trigger)
+export async function settleRebates() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/settle-rebates`, {
+        method: 'POST',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
