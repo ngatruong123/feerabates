@@ -20,6 +20,7 @@ export function Navbar() {
     const NAV_LINKS = useMemo(() => [
         { href: '/exchanges', label: t('exchanges') },
         { href: '/crypto-rebates', label: t('cryptoRebates') },
+        { href: '/forex-rebates', label: t('forexRebates') },
         { href: '/how-it-works', label: t('howItWorks') },
         { href: '/blog', label: t('blog') },
         { href: '/about', label: t('about') },
