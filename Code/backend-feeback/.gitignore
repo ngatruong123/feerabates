@@ -1,0 +1,22 @@
+# Environment variables (never commit)
+.env
+.env.local
+.env.production
+
+# Supabase
+.supabase/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
