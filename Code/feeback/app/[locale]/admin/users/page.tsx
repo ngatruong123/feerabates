@@ -4,9 +4,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { AdminLayout } from '@/components/admin';
 import { Link } from '@/i18n/routing';
 import {
-    Users, Search, ChevronLeft, ChevronRight, Plus,
+    Users, Search, ChevronLeft, ChevronRight,
     Loader2, AlertCircle, ArrowLeft, Shield, ShieldOff,
-    Wallet, Link2, Mail, Calendar, Edit, Trash2, X, CheckCircle, UserPlus
+    Wallet, Mail, Calendar, Edit, Trash2, X, CheckCircle, UserPlus
 } from 'lucide-react';
 import * as api from '@/lib/api';
 import { useTranslations } from 'next-intl';

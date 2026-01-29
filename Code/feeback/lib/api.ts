@@ -102,6 +102,7 @@ export async function signupStep2(data: {
     first_name: string
     last_name: string
     email: string
+    phone_number?: string
     referrer_id?: string
     password: string
     password_confirmation: string
@@ -603,6 +604,48 @@ export async function calculateRebates(user_id?: string) {
 export async function settleRebates() {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/settle-rebates`, {
+        method: 'POST',
+        headers: getHeaders(token!)
+    })
+    return res.json()
+}
+
+// ===== NOTIFICATION APIs =====
+
+export async function getNotifications(params?: {
+    limit?: number
+    offset?: number
+    unread_only?: boolean
+}) {
+    const token = getToken()
+    if (!token) {
+        return { success: false, notifications: [], unread_count: 0 }
+    }
+    const queryParams = new URLSearchParams()
+    if (params?.limit) queryParams.set('limit', params.limit.toString())
+    if (params?.offset) queryParams.set('offset', params.offset.toString())
+    if (params?.unread_only) queryParams.set('unread_only', 'true')
+
+    const res = await fetch(`${BASE_URL}/get-notifications?${queryParams}`, {
+        method: 'GET',
+        headers: getHeaders(token)
+    })
+    return res.json()
+}
+
+export async function markNotificationRead(notificationId: string) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/mark-notification-read`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify({ notification_id: notificationId })
+    })
+    return res.json()
+}
+
+export async function markAllNotificationsRead() {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/mark-all-notifications-read`, {
         method: 'POST',
         headers: getHeaders(token!)
     })

@@ -5,7 +5,7 @@ import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from '@/components/layout/language-switcher';
-import { Menu, X, LayoutDashboard } from 'lucide-react';
+import { Menu, X, LayoutDashboard, ChevronDown } from 'lucide-react';
 import { motion } from '@/lib/motion';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/hooks/useAuth';
@@ -13,17 +13,22 @@ import { useAuth } from '@/hooks/useAuth';
 export function Navbar() {
     const t = useTranslations('nav');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [resourcesOpen, setResourcesOpen] = useState(false);
     const pathname = usePathname();
     const { isAuthenticated, isLoading } = useAuth();
 
-    // Memoize nav links to prevent recreation on every render
+    // Main navigation links (without How It Works and Blog)
     const NAV_LINKS = useMemo(() => [
         { href: '/exchanges', label: t('exchanges') },
         { href: '/crypto-rebates', label: t('cryptoRebates') },
         { href: '/forex-rebates', label: t('forexRebates') },
+        { href: '/about', label: t('about') },
+    ], [t]);
+
+    // Resources dropdown items
+    const RESOURCES_LINKS = useMemo(() => [
         { href: '/how-it-works', label: t('howItWorks') },
         { href: '/blog', label: t('blog') },
-        { href: '/about', label: t('about') },
     ], [t]);
 
     // Memoize active check function
@@ -31,6 +36,8 @@ export function Navbar() {
         if (href === '/') return pathname === '/';
         return pathname?.startsWith(href);
     }, [pathname]);
+
+    const isResourcesActive = RESOURCES_LINKS.some(link => isActive(link.href));
 
     return (
         <nav className="global-navbar sticky top-0 z-50 border-b border-lime-400/20 bg-black/20 backdrop-blur-xl">
@@ -60,19 +67,62 @@ export function Navbar() {
                                     'text-sm font-medium transition-colors relative group',
                                     isActive(link.href)
                                         ? 'text-lime-400'
-                                        : 'text-muted hover:text-foreground'
+                                        : 'text-muted hover:text-lime-400'
                                 )}
                             >
                                 {link.label}
                                 {isActive(link.href) && (
-                                    <motion.div
-                                        layoutId="navbar-indicator"
-                                        className="absolute -bottom-[21px] left-0 right-0 h-0.5 bg-lime-400"
-                                        transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                                    />
+                                    <div className="absolute -bottom-[21px] left-0 right-0 h-0.5 bg-lime-400" />
                                 )}
                             </Link>
                         ))}
+
+                        {/* Resources Dropdown */}
+                        <div
+                            className="relative"
+                            onMouseEnter={() => setResourcesOpen(true)}
+                            onMouseLeave={() => setResourcesOpen(false)}
+                        >
+                            <button
+                                className={cn(
+                                    'text-sm font-medium transition-colors flex items-center gap-1',
+                                    isResourcesActive || resourcesOpen
+                                        ? 'text-lime-400'
+                                        : 'text-muted hover:text-lime-400'
+                                )}
+                            >
+                                {t('resources') || 'Tài nguyên'}
+                                <ChevronDown className={cn(
+                                    'w-4 h-4 transition-transform',
+                                    resourcesOpen && 'rotate-180'
+                                )} />
+                            </button>
+                            {isResourcesActive && (
+                                <div className="absolute -bottom-[21px] left-0 right-0 h-0.5 bg-lime-400" />
+                            )}
+
+                            {/* Dropdown Menu */}
+                            {resourcesOpen && (
+                                <div className="absolute top-full left-0 pt-3 min-w-max">
+                                    <div className="bg-black/95 backdrop-blur-xl border border-lime-400/20 rounded-xl shadow-2xl shadow-lime-400/10 overflow-hidden">
+                                        {RESOURCES_LINKS.map((link) => (
+                                            <Link
+                                                key={link.href}
+                                                href={link.href}
+                                                className={cn(
+                                                    'block px-5 py-3.5 text-sm font-medium transition-all',
+                                                    isActive(link.href)
+                                                        ? 'text-lime-400 bg-lime-400/10 border-l-2 border-lime-400'
+                                                        : 'text-white/80 hover:text-lime-400 hover:bg-lime-400/5 border-l-2 border-transparent hover:border-lime-400/50'
+                                                )}
+                                            >
+                                                {link.label}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                     {/* CTA Buttons - Desktop */}
@@ -138,6 +188,44 @@ export function Navbar() {
                                 {link.label}
                             </Link>
                         ))}
+
+                        {/* Resources Section - Mobile */}
+                        <div className="py-2">
+                            <button
+                                onClick={() => setResourcesOpen(!resourcesOpen)}
+                                className={cn(
+                                    'w-full flex items-center justify-between text-base font-medium transition-colors',
+                                    isResourcesActive
+                                        ? 'text-lime-400'
+                                        : 'text-muted hover:text-foreground'
+                                )}
+                            >
+                                {t('resources') || 'Tài nguyên'}
+                                <ChevronDown className={cn(
+                                    'w-4 h-4 transition-transform',
+                                    resourcesOpen && 'rotate-180'
+                                )} />
+                            </button>
+                            {resourcesOpen && (
+                                <div className="mt-2 ml-4 space-y-2 border-l border-white/10 pl-4">
+                                    {RESOURCES_LINKS.map((link) => (
+                                        <Link
+                                            key={link.href}
+                                            href={link.href}
+                                            onClick={() => setMobileMenuOpen(false)}
+                                            className={cn(
+                                                'block py-2 text-sm transition-colors',
+                                                isActive(link.href)
+                                                    ? 'text-lime-400'
+                                                    : 'text-muted hover:text-foreground'
+                                            )}
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                         <div className="pt-4 space-y-2 border-t border-white/10">
                             <div className="mb-3">
                                 <LanguageSwitcher />

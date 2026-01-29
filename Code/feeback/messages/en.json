@@ -6,6 +6,7 @@
         "howItWorks": "How It Works",
         "blog": "Blog",
         "about": "About",
+        "resources": "Resources",
         "login": "Login",
         "getStarted": "Get Started",
         "dashboard": "Dashboard"
@@ -223,7 +224,9 @@
         "subtitle": "Latest guides, tips, and updates on maximizing your trading rebates",
         "allPosts": "All Posts",
         "readMore": "Read More",
-        "minRead": "min read"
+        "minRead": "min read",
+        "backToBlog": "Back to Blog",
+        "relatedPosts": "Related Posts"
     },
     "exchanges": {
         "tag": "TRADING PLATFORMS",
@@ -797,5 +800,20 @@
         "ctaSubtitle": "Join 10,000+ traders who are already saving on trading fees. It only takes 30 seconds to get started.",
         "ctaButton1": "Create Free Account",
         "ctaButton2": "View All Exchanges"
+    },
+    "notifications": {
+        "title": "Notifications",
+        "empty": "No notifications",
+        "noUnread": "You have read all notifications",
+        "noNotifications": "You have no notifications yet",
+        "markAllRead": "Mark all read",
+        "markRead": "Mark as read",
+        "viewAll": "View all notifications",
+        "back": "Back",
+        "unread": "unread",
+        "allRead": "All caught up!",
+        "loading": "Loading...",
+        "filterAll": "All",
+        "filterUnread": "Unread"
     }
 }

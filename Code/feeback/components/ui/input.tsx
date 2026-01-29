@@ -36,7 +36,7 @@ const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
                 <div className="relative">
                     {/* Left Icon */}
                     {leftIcon && (
-                        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">
+                        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white/70 z-10" aria-hidden="true">
                             {leftIcon}
                         </div>
                     )}

@@ -5,7 +5,6 @@ import { SectionTag } from '@/components/ui/section-tag';
 import { GlassCard } from '@/components/ui/glass-card';
 import { ExchangeLogo } from '@/components/ui/exchange-logo';
 import { EXCHANGES } from '@/lib/data/exchanges';
-import { motion } from '@/lib/motion';
 import { TrendingUp, Users, CheckCircle, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -41,12 +40,7 @@ export function PartnerShowcaseEnhanced() {
                 </FadeIn>
 
                 {/* Stats Overview Bar */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mb-12"
-                >
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mb-12">
                     <div className="bg-white/5 border border-white/10 rounded-lg p-4 text-center">
                         <div className="text-3xl font-bold text-lime-400 mb-1">6+</div>
                         <div className="text-xs text-muted">{t('topExchanges')}</div>
@@ -63,20 +57,14 @@ export function PartnerShowcaseEnhanced() {
                         <div className="text-3xl font-bold text-orange-400 mb-1">$28.3K</div>
                         <div className="text-xs text-muted">{t('dailyPayouts')}</div>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Exchange Cards Grid */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-                    {TOP_EXCHANGES.map((item, index) => {
+                    {TOP_EXCHANGES.map((item) => {
                         const exchange = EXCHANGES[item.slug];
                         return (
-                            <motion.div
-                                key={item.slug}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                            >
+                            <div key={item.slug}>
                                 <GlassCard className="p-6 hover:border-cyan-400/40 transition-all group">
                                     {/* Header */}
                                     <div className="flex items-center gap-4 mb-4 pb-4 border-b border-white/10">
@@ -129,7 +117,7 @@ export function PartnerShowcaseEnhanced() {
                                         </div>
                                     </div>
                                 </GlassCard>
-                            </motion.div>
+                            </div>
                         );
                     })}
                 </div>

@@ -22,7 +22,7 @@ export function ConnectionWizard({ exchange, onClose, onComplete }: ConnectionWi
     const [copied, setCopied] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [verificationStatus, setVerificationStatus] = useState<'pending' | 'verified' | 'invalid_format' | null>(null);
+    const [_verificationStatus, setVerificationStatus] = useState<'pending' | 'verified' | 'invalid_format' | null>(null);
 
     // Referral link for the exchange
     const referralLink = `https://${exchange.id}.com/register?ref=FEEBACK`;

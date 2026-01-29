@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { AdminLayout } from '@/components/admin';
 import {
     Building2, ArrowLeft, Plus, Loader2, AlertCircle,
-    Edit, Trash2, CheckCircle, X, ExternalLink
+    Edit, Trash2, CheckCircle, X
 } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import * as api from '@/lib/api';

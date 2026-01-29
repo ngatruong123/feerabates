@@ -6,6 +6,24 @@ import { useDashboard } from '@/hooks/useApi';
 import { useAuth } from '@/hooks/useAuth';
 import { Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 
+interface DashboardData {
+    wallet?: {
+        total_earned?: number;
+        pending?: number;
+        available?: number;
+    };
+    stats?: {
+        connected_exchanges?: number;
+        monthly_volume?: number;
+        monthly_trades?: number;
+    };
+    profile?: {
+        full_name?: string;
+        tier?: string;
+        tier_boost?: number;
+    };
+}
+
 export default function DashboardPage() {
     const t = useTranslations('dashboard');
     const { isAuthenticated: _isAuthenticated, isLoading: authLoading } = useAuth();
@@ -46,17 +64,18 @@ export default function DashboardPage() {
         );
     }
 
-    // Extract data from API response - hook returns Dashboard directly
+    // Extract data from API response with typed interface
+    const dashboardData = data as DashboardData | null;
     const stats = {
-        totalRebate: (data as any)?.wallet?.total_earned || 0,
-        pendingRebate: (data as any)?.wallet?.pending || 0,
-        available: (data as any)?.wallet?.available || 0,
-        connectedExchanges: (data as any)?.stats?.connected_exchanges || 0,
-        monthlyVolume: (data as any)?.stats?.monthly_volume || 0,
-        monthlyTrades: (data as any)?.stats?.monthly_trades || 0,
+        totalRebate: dashboardData?.wallet?.total_earned || 0,
+        pendingRebate: dashboardData?.wallet?.pending || 0,
+        available: dashboardData?.wallet?.available || 0,
+        connectedExchanges: dashboardData?.stats?.connected_exchanges || 0,
+        monthlyVolume: dashboardData?.stats?.monthly_volume || 0,
+        monthlyTrades: dashboardData?.stats?.monthly_trades || 0,
     };
 
-    const profile = (data as any)?.profile;
+    const profile = dashboardData?.profile;
 
     return (
         <DashboardLayout>
@@ -201,7 +220,7 @@ export default function DashboardPage() {
                                 <p className="text-sm text-muted mb-1">Your VIP Tier</p>
                                 <p className="text-2xl font-bold text-purple-400">{profile.tier}</p>
                             </div>
-                            {profile.tier_boost > 0 && (
+                            {(profile.tier_boost ?? 0) > 0 && (
                                 <div className="text-right">
                                     <p className="text-sm text-muted mb-1">Rebate Boost</p>
                                     <p className="text-2xl font-bold text-lime-400">+{profile.tier_boost}%</p>

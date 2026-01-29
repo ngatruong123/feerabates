@@ -4,8 +4,9 @@
         "cryptoRebates": "Hoàn Phí Crypto",
         "forexRebates": "Hoàn Phí Forex",
         "howItWorks": "Hướng Dẫn",
-        "blog": "Blog",
+        "blog": "Bài Viết",
         "about": "Giới Thiệu",
+        "resources": "Tài Nguyên",
         "login": "Đăng Nhập",
         "getStarted": "Bắt Đầu Ngay",
         "dashboard": "Bảng Điều Khiển"
@@ -207,7 +208,7 @@
         "exchanges": "Sàn giao dịch",
         "cryptoRebates": "Hoàn phí Crypto",
         "forexRebates": "Hoàn phí Forex",
-        "blog": "Blog",
+        "blog": "Bài Viết",
         "about": "Về chúng tôi",
         "contactLink": "Liên hệ",
         "careers": "Tuyển dụng",
@@ -224,7 +225,9 @@
         "subtitle": "Các hướng dẫn, mẹo và cập nhật mới nhất để tối đa hóa tiền hoàn phí của bạn",
         "allPosts": "Tất cả bài viết",
         "readMore": "Đọc thêm",
-        "minRead": "phút đọc"
+        "minRead": "phút đọc",
+        "backToBlog": "Quay lại Blog",
+        "relatedPosts": "Bài viết liên quan"
     },
     "exchanges": {
         "tag": "NỀN TẢNG GIAO DỊCH",
@@ -890,5 +893,20 @@
         "ctaSubtitle": "Tham gia cùng 10,000+ trader đang tiết kiệm phí giao dịch. Chỉ mất 30 giây để bắt đầu.",
         "ctaButton1": "Tạo Tài Khoản Miễn Phí",
         "ctaButton2": "Xem Tất Cả Sàn"
+    },
+    "notifications": {
+        "title": "Thông Báo",
+        "empty": "Không có thông báo",
+        "noUnread": "Bạn đã đọc tất cả thông báo",
+        "noNotifications": "Bạn chưa có thông báo nào",
+        "markAllRead": "Đánh dấu đã đọc tất cả",
+        "markRead": "Đánh dấu đã đọc",
+        "viewAll": "Xem tất cả thông báo",
+        "back": "Quay lại",
+        "unread": "chưa đọc",
+        "allRead": "Đã đọc hết!",
+        "loading": "Đang tải...",
+        "filterAll": "Tất cả",
+        "filterUnread": "Chưa đọc"
     }
 }

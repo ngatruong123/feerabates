@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from '@/lib/motion';
 import { TrendingUp } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -40,22 +39,9 @@ export function RealTimeRebateTicker() {
                 </div>
             </div>
 
-            {/* Infinite scrolling ticker */}
-            <div className="relative">
-                <motion.div
-                    className="flex gap-4"
-                    animate={{
-                        x: [0, -50 * LIVE_REBATES.length] // Move by half the total width
-                    }}
-                    transition={{
-                        x: {
-                            repeat: Infinity,
-                            repeatType: 'loop',
-                            duration: 40,
-                            ease: 'linear'
-                        }
-                    }}
-                >
+            {/* Infinite scrolling ticker - CSS Animation */}
+            <div className="relative overflow-hidden">
+                <div className="flex gap-4 animate-marquee">
                     {doubledRebates.map((rebate, index) => (
                         <div
                             key={`${rebate.uid}-${index}`}
@@ -75,7 +61,7 @@ export function RealTimeRebateTicker() {
                             </div>
                         </div>
                     ))}
-                </motion.div>
+                </div>
 
                 {/* Gradient fade edges */}
                 <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-black to-transparent pointer-events-none" />

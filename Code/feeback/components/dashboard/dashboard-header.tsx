@@ -1,16 +1,15 @@
 'use client';
 
-import { Bell, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/layout/language-switcher';
+import { NotificationBell } from '@/components/notifications';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useWallet } from '@/hooks/useApi';
 import { useProfileContext } from '@/contexts/ProfileContext';
 
 export function DashboardHeader() {
     const t = useTranslations('dashboard.header');
-    const [showNotifications, setShowNotifications] = useState(false);
 
     // Get real user from auth context
     const { user, signout } = useAuth();
@@ -53,26 +52,8 @@ export function DashboardHeader() {
                     {/* Language Switcher */}
                     <LanguageSwitcher />
 
-                    {/* Notifications */}
-                    <div className="relative">
-                        <button
-                            onClick={() => setShowNotifications(!showNotifications)}
-                            className="relative p-2 rounded-lg hover:bg-white/5 transition-colors"
-                        >
-                            <Bell className="w-5 h-5" />
-                            {/* Notification badge */}
-                            <span className="absolute top-1 right-1 w-2 h-2 bg-lime-400 rounded-full" />
-                        </button>
-
-                        {/* Notifications dropdown (placeholder) */}
-                        {showNotifications && (
-                            <div className="absolute right-0 top-full mt-2 w-80 p-4 rounded-xl bg-black/95 backdrop-blur-xl border border-white/10 shadow-2xl">
-                                <p className="text-sm text-muted text-center">
-                                    {t('noNotifications')}
-                                </p>
-                            </div>
-                        )}
-                    </div>
+                    {/* Notifications - using real NotificationBell component */}
+                    <NotificationBell />
 
                     {/* User Menu */}
                     <div className="flex items-center gap-3 pl-4 border-l border-white/10">

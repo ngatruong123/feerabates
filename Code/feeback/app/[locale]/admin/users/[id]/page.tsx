@@ -7,7 +7,7 @@ import {
     User, ArrowLeft, Loader2, AlertCircle,
     Mail, Phone, Calendar, Gift, Wallet,
     Link2, TrendingUp, Clock, CheckCircle,
-    XCircle, History, DollarSign
+    History, DollarSign
 } from 'lucide-react';
 import * as api from '@/lib/api';
 
@@ -202,8 +202,8 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
                                         <p className="text-sm text-muted">UID: {conn.exchange_uid}</p>
                                     </div>
                                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${conn.status === 'active'
-                                            ? 'bg-green-500/20 text-green-400'
-                                            : 'bg-yellow-500/20 text-yellow-400'
+                                        ? 'bg-green-500/20 text-green-400'
+                                        : 'bg-yellow-500/20 text-yellow-400'
                                         }`}>
                                         {conn.status}
                                     </span>
@@ -289,8 +289,8 @@ export default function AdminUserDetailPage({ params }: { params: Promise<{ id: 
                                     </div>
                                     <div className="text-right">
                                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${w.status === 'completed' ? 'bg-green-500/20 text-green-400' :
-                                                w.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
-                                                    'bg-red-500/20 text-red-400'
+                                            w.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
+                                                'bg-red-500/20 text-red-400'
                                             }`}>
                                             {w.status}
                                         </span>

@@ -35,8 +35,11 @@ export default function WithdrawalPage() {
     const { data: walletData, loading: walletLoading, refresh: refreshWallet } = useWallet();
     const { refresh: refreshWithdrawals } = useWithdrawals();
 
-    // Extract available balance
-    const availableBalance = (walletData as any)?.available || 0;
+    // Extract available balance with typed interface
+    interface WalletData {
+        available?: number;
+    }
+    const availableBalance = (walletData as WalletData | null)?.available || 0;
 
     const handleQuickAmount = useCallback((value: number) => {
         if (value <= availableBalance) {

@@ -35,19 +35,11 @@ export function InteractiveCalculator() {
 
             {/* Header */}
             <div className="text-center space-y-3 relative z-10">
-                <motion.div
-                    className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-lime-400/20 to-cyan-400/20 border-2 border-lime-400/30"
-                    animate={{
-                        boxShadow: [
-                            '0 0 20px rgba(163, 255, 0, 0.3)',
-                            '0 0 40px rgba(163, 255, 0, 0.5)',
-                            '0 0 20px rgba(163, 255, 0, 0.3)'
-                        ]
-                    }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                <div
+                    className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-lime-400/20 to-cyan-400/20 border-2 border-lime-400/30 animate-glow-pulse"
                 >
                     <DollarSign className="w-8 h-8 text-lime-400" strokeWidth={2.5} />
-                </motion.div>
+                </div>
                 <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
                     {t('title')} <span className="text-gradient">{t('titleHighlight')}</span>
                 </h3>
@@ -157,12 +149,9 @@ export function InteractiveCalculator() {
                                     className="text-4xl font-bold text-emerald-400"
                                 />
                             </div>
-                            <motion.div
-                                animate={{ rotate: [0, 10, -10, 0] }}
-                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                            >
+                            <div className="animate-wiggle">
                                 <Sparkles className="w-12 h-12 text-emerald-400" />
-                            </motion.div>
+                            </div>
                         </div>
                     </GlassCard>
                 </motion.div>

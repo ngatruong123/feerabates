@@ -15,7 +15,7 @@ interface AuthContextType {
     isLoading: boolean
     isAuthenticated: boolean
     isEmailVerified: boolean
-    signup: (firstName: string, lastName: string, email: string, password: string) => Promise<{ user: User; needsVerification: boolean }>
+    signup: (firstName: string, lastName: string, email: string, password: string, phone?: string) => Promise<{ user: User; needsVerification: boolean }>
     signin: (email: string, password: string, rememberMe?: boolean) => Promise<User>
     signout: () => void
     resendVerificationEmail: () => Promise<void>
@@ -57,8 +57,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsLoading(false)
     }, [])
 
-    const signup = async (firstName: string, lastName: string, email: string, password: string) => {
-        const step1 = await api.signupStep1({ first_name: firstName, last_name: lastName, email })
+    const signup = async (firstName: string, lastName: string, email: string, password: string, phone?: string) => {
+        const step1 = await api.signupStep1({ first_name: firstName, last_name: lastName, email, phone_number: phone })
         if (!step1.success) throw new Error(step1.error || 'Email validation failed')
 
         const step2 = await api.signupStep2({
@@ -66,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             first_name: firstName,
             last_name: lastName,
             email,
+            phone_number: phone,
             password,
             password_confirmation: password
         })

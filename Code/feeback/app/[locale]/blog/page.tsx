@@ -1,21 +1,28 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useParams } from 'next/navigation';
 import { SectionTag } from '@/components/ui/section-tag';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Badge } from '@/components/ui/badge';
 import { BLOG_POSTS } from '@/lib/data/blog-posts';
+import { BLOG_POSTS_VI } from '@/lib/data/blog-posts-vi';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 
 export default function BlogPage() {
     const t = useTranslations('blog');
+    const params = useParams();
+    const locale = params.locale as string;
+
+    // Select posts based on locale
+    const posts = locale === 'vi' ? BLOG_POSTS_VI : BLOG_POSTS;
 
     // Memoize category extraction
     const categories = useMemo(() =>
-        Array.from(new Set(BLOG_POSTS.map(p => p.category))),
-        []
+        Array.from(new Set(posts.map(p => p.category))),
+        [posts]
     );
 
     return (
@@ -70,7 +77,7 @@ export default function BlogPage() {
             <section className="py-12 pb-24">
                 <div className="container mx-auto px-4">
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-                        {BLOG_POSTS.map(post => (
+                        {posts.map(post => (
                             <BlogCard key={post.slug} post={post} />
                         ))}
                     </div>
@@ -80,7 +87,7 @@ export default function BlogPage() {
     );
 }
 
-function BlogCard({ post }: { post: typeof BLOG_POSTS[0] }) {
+function BlogCard({ post }: { post: typeof BLOG_POSTS[0] | typeof BLOG_POSTS_VI[0] }) {
     const t = useTranslations('blog');
     return (
         <Link href={`/blog/${post.slug}`}>

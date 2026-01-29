@@ -74,4 +74,67 @@
   .card-glow:hover {
     box-shadow: 0 0 40px rgba(163, 255, 0, 0.25);
   }
+
+  /* Performance-optimized animations (CSS instead of JS) */
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+}
+
+/* Keyframes for CSS animations (outside of @layer for better performance) */
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(163, 255, 0, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(163, 255, 0, 0.5);
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(10deg);
+  }
+
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect user's motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-glow-pulse,
+  .animate-wiggle,
+  .animate-marquee,
+  .animate-pulse {
+    animation: none;
+  }
 }

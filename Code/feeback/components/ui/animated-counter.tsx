@@ -1,8 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { motion } from '@/lib/motion';
-import { useSpring, useTransform } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface AnimatedCounterProps {
@@ -11,7 +9,7 @@ export interface AnimatedCounterProps {
     prefix?: string;
     suffix?: string;
     className?: string;
-    formatCompact?: boolean; // New prop for K/M formatting
+    formatCompact?: boolean;
 }
 
 export function AnimatedCounter({
@@ -22,31 +20,60 @@ export function AnimatedCounter({
     className,
     formatCompact = false
 }: AnimatedCounterProps) {
-    const spring = useSpring(value, {
-        stiffness: 120,
-        damping: 14,
-    });
+    const [displayValue, setDisplayValue] = useState(value);
+    const previousValue = useRef(value);
+    const animationRef = useRef<number | null>(null);
 
     useEffect(() => {
-        spring.set(value);
-    }, [value, spring]);
+        const startValue = previousValue.current;
+        const endValue = value;
+        const duration = 500; // 500ms animation
+        const startTime = performance.now();
 
-    const display = useTransform(spring, (latest) => {
+        const animate = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Ease out cubic
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            const currentValue = startValue + (endValue - startValue) * easeOut;
+
+            setDisplayValue(currentValue);
+
+            if (progress < 1) {
+                animationRef.current = requestAnimationFrame(animate);
+            } else {
+                previousValue.current = endValue;
+            }
+        };
+
+        if (animationRef.current) {
+            cancelAnimationFrame(animationRef.current);
+        }
+        animationRef.current = requestAnimationFrame(animate);
+
+        return () => {
+            if (animationRef.current) {
+                cancelAnimationFrame(animationRef.current);
+            }
+        };
+    }, [value]);
+
+    const formatValue = (val: number) => {
         if (formatCompact) {
-            // Use Intl.NumberFormat for compact notation (K, M)
-            const formatted = new Intl.NumberFormat('en-US', {
+            return new Intl.NumberFormat('en-US', {
                 notation: 'compact',
                 compactDisplay: 'short',
                 maximumFractionDigits: 1
-            }).format(latest);
-            return `${prefix}${formatted}${suffix}`;
+            }).format(val);
         }
-        return `${prefix}${latest.toFixed(decimals)}${suffix}`;
-    });
+        return val.toFixed(decimals);
+    };
 
     return (
-        <motion.span className={cn('font-mono font-semibold', className)}>
-            {display}
-        </motion.span>
+        <span className={cn('font-mono font-semibold', className)}>
+            {prefix}{formatValue(displayValue)}{suffix}
+        </span>
     );
 }
+

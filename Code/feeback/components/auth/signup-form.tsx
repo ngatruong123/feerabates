@@ -139,7 +139,7 @@ export function SignupForm() {
         setIsLoading(true);
 
         try {
-            await signup(formData.firstName, formData.lastName, formData.email, formData.password);
+            await signup(formData.firstName, formData.lastName, formData.email, formData.password, formData.phone || undefined);
             router.push('/dashboard');
         } catch (error: unknown) {
             let message = tErrors('signupFailed');

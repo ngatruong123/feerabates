@@ -24,7 +24,7 @@ const nextConfig = {
 
     // Optimize package imports (tree-shaking)
     experimental: {
-        optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
+        optimizePackageImports: ['lucide-react', '@radix-ui/react-icons', 'framer-motion'],
     },
 
     // Headers for caching static assets

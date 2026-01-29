@@ -12,7 +12,6 @@ import { Link } from '@/i18n/routing';
 import {
     UserPlus,
     Link2,
-    TrendingUp,
     Wallet,
     ArrowRight,
     CheckCircle,
