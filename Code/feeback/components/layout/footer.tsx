@@ -48,25 +48,28 @@ export function Footer() {
                                 href="https://twitter.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Follow us on Twitter"
                                 className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
                             >
-                                <Twitter className="w-5 h-5" />
+                                <Twitter className="w-5 h-5" aria-hidden="true" />
                             </a>
                             <a
                                 href="https://github.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="View our GitHub"
                                 className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
                             >
-                                <Github className="w-5 h-5" />
+                                <Github className="w-5 h-5" aria-hidden="true" />
                             </a>
                             <a
                                 href="https://linkedin.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Connect on LinkedIn"
                                 className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
                             >
-                                <Linkedin className="w-5 h-5" />
+                                <Linkedin className="w-5 h-5" aria-hidden="true" />
                             </a>
                         </div>
                     </div>

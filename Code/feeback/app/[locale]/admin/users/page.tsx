@@ -9,6 +9,7 @@ import {
     Wallet, Link2, Mail, Calendar, Edit, Trash2, X, CheckCircle, UserPlus
 } from 'lucide-react';
 import * as api from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 interface User {
     id: string;
@@ -42,6 +43,7 @@ const EMPTY_FORM = {
 };
 
 export default function AdminUsersPage() {
+    const t = useTranslations('admin');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
@@ -98,11 +100,11 @@ export default function AdminUsersPage() {
 
     const handleAddSubmit = async () => {
         if (!form.email || !form.password) {
-            setModalError('Email and password are required');
+            setModalError('Email và mật khẩu là bắt buộc');
             return;
         }
         if (form.password.length < 8) {
-            setModalError('Password must be at least 8 characters');
+            setModalError('Mật khẩu phải có ít nhất 8 ký tự');
             return;
         }
         setSaving(true);
@@ -111,7 +113,7 @@ export default function AdminUsersPage() {
             const res = await api.createAdminUser(form);
             if (res.error) throw new Error(res.error);
             setShowAddModal(false);
-            setSuccess('User created successfully');
+            setSuccess('Tạo người dùng thành công');
             fetchUsers(pagination.page, search);
             setTimeout(() => setSuccess(null), 3000);
         } catch (err) {
@@ -148,7 +150,7 @@ export default function AdminUsersPage() {
             });
             if (res.error) throw new Error(res.error);
             setShowEditModal(false);
-            setSuccess('User updated successfully');
+            setSuccess('Cập nhật người dùng thành công');
             fetchUsers(pagination.page, search);
             setTimeout(() => setSuccess(null), 3000);
         } catch (err) {
@@ -173,7 +175,7 @@ export default function AdminUsersPage() {
             const res = await api.deleteAdminUser(selectedUser.id);
             if (res.error) throw new Error(res.error);
             setShowDeleteModal(false);
-            setSuccess('User deleted successfully');
+            setSuccess('Xóa người dùng thành công');
             fetchUsers(pagination.page, search);
             setTimeout(() => setSuccess(null), 3000);
         } catch (err) {
@@ -190,7 +192,7 @@ export default function AdminUsersPage() {
         try {
             const res = await api.toggleAdminStatus(user.id, !user.is_admin);
             if (res.error) throw new Error(res.error);
-            setSuccess(user.is_admin ? 'Admin status removed' : 'User promoted to admin');
+            setSuccess(user.is_admin ? 'Đã xóa quyền Admin' : 'Đã thăng cấp thành Admin');
             fetchUsers(pagination.page, search);
             setTimeout(() => setSuccess(null), 3000);
         } catch (err) {
@@ -213,10 +215,10 @@ export default function AdminUsersPage() {
                         <div>
                             <h1 className="text-2xl font-bold flex items-center gap-2">
                                 <Users className="w-6 h-6 text-lime-400" />
-                                User Management
+                                {t('users.title')}
                             </h1>
                             <p className="text-muted text-sm">
-                                {pagination.total} total users
+                                {pagination.total} {t('users.totalUsers')}
                             </p>
                         </div>
                     </div>
@@ -225,7 +227,7 @@ export default function AdminUsersPage() {
                         className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-500/20 text-lime-400 hover:bg-lime-500/30 transition-colors"
                     >
                         <UserPlus className="w-4 h-4" />
-                        Add User
+                        Thêm Người Dùng
                     </button>
                 </div>
 
@@ -237,7 +239,7 @@ export default function AdminUsersPage() {
                             type="text"
                             value={searchInput}
                             onChange={(e) => setSearchInput(e.target.value)}
-                            placeholder="Search by email or name..."
+                            placeholder={t('users.searchPlaceholder')}
                             className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/5 border border-white/10 focus:border-lime-400/50 outline-none"
                         />
                     </div>
@@ -245,7 +247,7 @@ export default function AdminUsersPage() {
                         type="submit"
                         className="px-4 py-2.5 rounded-lg bg-lime-400/20 text-lime-400 hover:bg-lime-400/30 transition-colors"
                     >
-                        Search
+                        Tìm Kiếm
                     </button>
                 </form>
 
@@ -273,16 +275,16 @@ export default function AdminUsersPage() {
                             <Loader2 className="w-8 h-8 animate-spin text-lime-400" />
                         </div>
                     ) : users.length === 0 ? (
-                        <div className="text-center py-12 text-muted">No users found</div>
+                        <div className="text-center py-12 text-muted">{t('users.noUsers')}</div>
                     ) : (
                         <>
                             {/* Table Header */}
                             <div className="grid grid-cols-12 gap-4 p-4 border-b border-white/10 bg-white/5 text-sm text-muted font-medium">
-                                <div className="col-span-4">User</div>
-                                <div className="col-span-2 text-center">Balance</div>
-                                <div className="col-span-2 text-center">Role</div>
-                                <div className="col-span-2 text-center">Joined</div>
-                                <div className="col-span-2 text-center">Actions</div>
+                                <div className="col-span-4">{t('users.name')}</div>
+                                <div className="col-span-2 text-center">{t('users.balance')}</div>
+                                <div className="col-span-2 text-center">Vai Trò</div>
+                                <div className="col-span-2 text-center">{t('users.joined')}</div>
+                                <div className="col-span-2 text-center">{t('users.actions')}</div>
                             </div>
 
                             {/* Table Body */}
@@ -370,7 +372,7 @@ export default function AdminUsersPage() {
                 {pagination.total_pages > 1 && (
                     <div className="flex items-center justify-between">
                         <p className="text-sm text-muted">
-                            Showing {((pagination.page - 1) * pagination.limit) + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
+                            Hiển thị {((pagination.page - 1) * pagination.limit) + 1} đến {Math.min(pagination.page * pagination.limit, pagination.total)} trong {pagination.total}
                         </p>
                         <div className="flex items-center gap-2">
                             <button
@@ -381,7 +383,7 @@ export default function AdminUsersPage() {
                                 <ChevronLeft className="w-5 h-5" />
                             </button>
                             <span className="px-4 py-2 text-sm">
-                                Page {pagination.page} of {pagination.total_pages}
+                                Trang {pagination.page} / {pagination.total_pages}
                             </span>
                             <button
                                 onClick={() => handlePageChange(pagination.page + 1)}
@@ -401,7 +403,7 @@ export default function AdminUsersPage() {
                             <div className="flex items-center justify-between p-4 border-b border-white/10">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
                                     <UserPlus className="w-5 h-5 text-lime-400" />
-                                    Add New User
+                                    Thêm Người Dùng Mới
                                 </h2>
                                 <button onClick={() => setShowAddModal(false)} className="p-2 rounded-lg hover:bg-white/10">
                                     <X className="w-5 h-5" />
@@ -426,7 +428,7 @@ export default function AdminUsersPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Password *</label>
+                                    <label className="text-sm text-muted block mb-2">Mật Khẩu *</label>
                                     <input
                                         key={`password-${formKey}`}
                                         type="password"
@@ -437,7 +439,7 @@ export default function AdminUsersPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Full Name</label>
+                                    <label className="text-sm text-muted block mb-2">Họ Tên</label>
                                     <input
                                         key={`name-${formKey}`}
                                         type="text"
@@ -454,12 +456,12 @@ export default function AdminUsersPage() {
                                         onChange={(e) => setForm({ ...form, is_admin: e.target.checked })}
                                         className="w-4 h-4 rounded accent-orange-400"
                                     />
-                                    <span className="text-sm">Make Admin</span>
+                                    <span className="text-sm">Quyền Admin</span>
                                 </label>
                             </div>
                             <div className="flex justify-end gap-3 p-4 border-t border-white/10">
                                 <button onClick={() => setShowAddModal(false)} className="px-4 py-2 rounded-lg hover:bg-white/10">
-                                    Cancel
+                                    Hủy
                                 </button>
                                 <button
                                     onClick={handleAddSubmit}
@@ -467,7 +469,7 @@ export default function AdminUsersPage() {
                                     className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-500 text-black font-medium hover:bg-lime-400 disabled:opacity-50"
                                 >
                                     {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-                                    Create User
+                                    Tạo Người Dùng
                                 </button>
                             </div>
                         </div>
@@ -481,7 +483,7 @@ export default function AdminUsersPage() {
                             <div className="flex items-center justify-between p-4 border-b border-white/10">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
                                     <Edit className="w-5 h-5 text-cyan-400" />
-                                    Edit User
+                                    Sửa Người Dùng
                                 </h2>
                                 <button onClick={() => setShowEditModal(false)} className="p-2 rounded-lg hover:bg-white/10">
                                     <X className="w-5 h-5" />
@@ -504,7 +506,7 @@ export default function AdminUsersPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Full Name</label>
+                                    <label className="text-sm text-muted block mb-2">Họ Tên</label>
                                     <input
                                         type="text"
                                         value={form.full_name}
@@ -519,12 +521,12 @@ export default function AdminUsersPage() {
                                         onChange={(e) => setForm({ ...form, is_admin: e.target.checked })}
                                         className="w-4 h-4 rounded accent-orange-400"
                                     />
-                                    <span className="text-sm">Admin Status</span>
+                                    <span className="text-sm">Quyền Admin</span>
                                 </label>
                             </div>
                             <div className="flex justify-end gap-3 p-4 border-t border-white/10">
                                 <button onClick={() => setShowEditModal(false)} className="px-4 py-2 rounded-lg hover:bg-white/10">
-                                    Cancel
+                                    Hủy
                                 </button>
                                 <button
                                     onClick={handleEditSubmit}
@@ -532,7 +534,7 @@ export default function AdminUsersPage() {
                                     className="flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 text-black font-medium hover:bg-cyan-400 disabled:opacity-50"
                                 >
                                     {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-                                    Update User
+                                    Cập Nhật
                                 </button>
                             </div>
                         </div>
@@ -548,19 +550,19 @@ export default function AdminUsersPage() {
                                     <Trash2 className="w-6 h-6 text-red-400" />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-lg">Delete User?</h3>
+                                    <h3 className="font-bold text-lg">Xóa Người Dùng?</h3>
                                     <p className="text-sm text-muted">{selectedUser.email}</p>
                                 </div>
                             </div>
                             <p className="text-sm text-muted mb-4">
-                                This will permanently delete the user and all their data. This action cannot be undone.
+                                Thao tác này sẽ xóa vĩnh viễn người dùng và toàn bộ dữ liệu. Không thể hoàn tác.
                             </p>
                             <div className="flex gap-3">
                                 <button
                                     onClick={() => setShowDeleteModal(false)}
                                     className="flex-1 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
                                 >
-                                    Cancel
+                                    Hủy
                                 </button>
                                 <button
                                     onClick={handleDeleteConfirm}
@@ -568,7 +570,7 @@ export default function AdminUsersPage() {
                                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
                                 >
                                     {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-                                    Delete
+                                    Xóa
                                 </button>
                             </div>
                         </div>

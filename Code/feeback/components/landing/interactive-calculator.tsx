@@ -59,22 +59,27 @@ export function InteractiveCalculator() {
             {/* Volume Input with Visual Feedback */}
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                    <label className="text-sm font-semibold flex items-center gap-2">
-                        <TrendingUp className="w-4 h-4 text-lime-400" />
+                    <label htmlFor="volume-slider" className="text-sm font-semibold flex items-center gap-2">
+                        <TrendingUp className="w-4 h-4 text-lime-400" aria-hidden="true" />
                         {t('volumeLabel')}
                     </label>
-                    <div className="text-2xl font-bold text-foreground font-mono bg-white/5 px-4 py-2 rounded-lg border border-cyan-400/30">
+                    <div className="text-2xl font-bold text-foreground font-mono bg-white/5 px-4 py-2 rounded-lg border border-cyan-400/30" aria-live="polite">
                         ${monthlyVolume.toLocaleString()}
                     </div>
                 </div>
                 <div className="relative">
                     <input
+                        id="volume-slider"
                         type="range"
                         min="1000"
                         max="1000000"
                         step="1000"
                         value={monthlyVolume}
                         onChange={(e) => setMonthlyVolume(Number(e.target.value))}
+                        aria-valuemin={1000}
+                        aria-valuemax={1000000}
+                        aria-valuenow={monthlyVolume}
+                        aria-valuetext={`$${monthlyVolume.toLocaleString()} monthly trading volume`}
                         className="w-full h-3 bg-gradient-to-r from-cyan-500/20 to-lime-500/20 rounded-full appearance-none cursor-pointer 
                         [&::-webkit-slider-thumb]:appearance-none 
                         [&::-webkit-slider-thumb]:w-7 
@@ -92,7 +97,7 @@ export function InteractiveCalculator() {
                         [&::-webkit-slider-thumb]:transition-transform
                         [&::-webkit-slider-thumb]:touch-action-none"
                     />
-                    <div className="flex justify-between text-xs text-muted mt-2">
+                    <div className="flex justify-between text-xs text-muted mt-2" aria-hidden="true">
                         <span>$1K</span>
                         <span>$1M</span>
                     </div>

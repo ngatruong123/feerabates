@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import * as api from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 interface ReportData {
     period: number;
@@ -31,6 +32,7 @@ interface ReportData {
 }
 
 export default function AdminReportsPage() {
+    const t = useTranslations('admin');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [data, setData] = useState<ReportData | null>(null);
@@ -70,25 +72,25 @@ export default function AdminReportsPage() {
                         </Link>
                         <div>
                             <h1 className="text-2xl font-bold flex items-center gap-2">
-                                <BarChart3 className="w-6 h-6 text-orange-400" />
-                                Reports & Analytics
+                                <BarChart3 className="w-6 h-6 text-lime-400" />
+                                {t('reports.title')}
                             </h1>
-                            <p className="text-muted text-sm">Platform performance overview</p>
+                            <p className="text-muted text-sm">Tổng quan hiệu suất hệ thống</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
                         <select
                             value={period}
                             onChange={(e) => setPeriod(Number(e.target.value))}
-                            className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-orange-400/50 outline-none"
+                            className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-lime-400/50 outline-none"
                         >
-                            <option value="7">Last 7 days</option>
-                            <option value="30">Last 30 days</option>
-                            <option value="90">Last 90 days</option>
+                            <option value="7">7 ngày qua</option>
+                            <option value="30">30 ngày qua</option>
+                            <option value="90">90 ngày qua</option>
                         </select>
-                        <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 transition-colors">
+                        <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-500/20 text-lime-400 hover:bg-lime-500/30 transition-colors">
                             <Download className="w-4 h-4" />
-                            Export
+                            {t('reports.exportCSV')}
                         </button>
                     </div>
                 </div>
@@ -103,7 +105,7 @@ export default function AdminReportsPage() {
 
                 {loading ? (
                     <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-orange-400" />
+                        <Loader2 className="w-8 h-8 animate-spin text-lime-400" />
                     </div>
                 ) : data && (
                     <>
@@ -112,41 +114,41 @@ export default function AdminReportsPage() {
                             <div className="p-4 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/20">
                                 <div className="flex items-center gap-2 mb-2">
                                     <Users className="w-5 h-5 text-blue-400" />
-                                    <span className="text-sm text-muted">New Signups</span>
+                                    <span className="text-sm text-muted">{t('reports.newUsers')}</span>
                                 </div>
                                 <p className="text-3xl font-bold">{data.summary.new_signups}</p>
                                 <p className="text-sm text-muted mt-1">
-                                    Total: {data.summary.total_users} users
+                                    Tổng: {data.summary.total_users} người dùng
                                 </p>
                             </div>
                             <div className="p-4 rounded-xl bg-gradient-to-br from-green-500/20 to-lime-500/20 border border-green-500/20">
                                 <div className="flex items-center gap-2 mb-2">
                                     <TrendingUp className="w-5 h-5 text-green-400" />
-                                    <span className="text-sm text-muted">Total Trades</span>
+                                    <span className="text-sm text-muted">Tổng Giao Dịch</span>
                                 </div>
                                 <p className="text-3xl font-bold">{data.summary.total_trades}</p>
                                 <p className="text-sm text-muted mt-1">
-                                    Fees: ${data.summary.total_fees.toFixed(2)}
+                                    Phí: ${data.summary.total_fees.toFixed(2)}
                                 </p>
                             </div>
                             <div className="p-4 rounded-xl bg-gradient-to-br from-lime-500/20 to-yellow-500/20 border border-lime-500/20">
                                 <div className="flex items-center gap-2 mb-2">
                                     <DollarSign className="w-5 h-5 text-lime-400" />
-                                    <span className="text-sm text-muted">Total Rebates</span>
+                                    <span className="text-sm text-muted">{t('reports.totalRebates')}</span>
                                 </div>
                                 <p className="text-3xl font-bold">${data.summary.total_rebates.toFixed(2)}</p>
                                 <p className="text-sm text-muted mt-1">
-                                    Confirmed: ${data.summary.confirmed_rebates.toFixed(2)}
+                                    Đã xác nhận: ${data.summary.confirmed_rebates.toFixed(2)}
                                 </p>
                             </div>
-                            <div className="p-4 rounded-xl bg-gradient-to-br from-orange-500/20 to-red-500/20 border border-orange-500/20">
+                            <div className="p-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <ArrowUpRight className="w-5 h-5 text-orange-400" />
-                                    <span className="text-sm text-muted">Withdrawn</span>
+                                    <ArrowUpRight className="w-5 h-5 text-cyan-400" />
+                                    <span className="text-sm text-muted">Đã Rút</span>
                                 </div>
                                 <p className="text-3xl font-bold">${data.summary.total_withdrawn.toFixed(2)}</p>
                                 <p className="text-sm text-muted mt-1">
-                                    Pending: ${data.summary.pending_withdrawals.toFixed(2)}
+                                    Chờ xử lý: ${data.summary.pending_withdrawals.toFixed(2)}
                                 </p>
                             </div>
                         </div>
@@ -157,10 +159,10 @@ export default function AdminReportsPage() {
                             <div className="p-6 rounded-xl bg-white/5 border border-white/10">
                                 <h3 className="font-bold mb-4 flex items-center gap-2">
                                     <Users className="w-5 h-5 text-blue-400" />
-                                    User Signups
+                                    Người Dùng Mới
                                 </h3>
                                 {data.charts.user_signups.length === 0 ? (
-                                    <p className="text-muted text-center py-8">No signups in this period</p>
+                                    <p className="text-muted text-center py-8">Không có người dùng mới trong giai đoạn này</p>
                                 ) : (
                                     <div className="h-40 flex items-end gap-1">
                                         {data.charts.user_signups.map((d, i) => {
@@ -183,10 +185,10 @@ export default function AdminReportsPage() {
                             <div className="p-6 rounded-xl bg-white/5 border border-white/10">
                                 <h3 className="font-bold mb-4 flex items-center gap-2">
                                     <TrendingUp className="w-5 h-5 text-green-400" />
-                                    Daily Trades
+                                    Giao Dịch Hàng Ngày
                                 </h3>
                                 {data.charts.trades.length === 0 ? (
-                                    <p className="text-muted text-center py-8">No trades in this period</p>
+                                    <p className="text-muted text-center py-8">Không có giao dịch trong giai đoạn này</p>
                                 ) : (
                                     <div className="h-40 flex items-end gap-1">
                                         {data.charts.trades.map((d, i) => {
@@ -208,11 +210,11 @@ export default function AdminReportsPage() {
                             {/* Withdrawals Chart */}
                             <div className="p-6 rounded-xl bg-white/5 border border-white/10">
                                 <h3 className="font-bold mb-4 flex items-center gap-2">
-                                    <ArrowUpRight className="w-5 h-5 text-orange-400" />
-                                    Daily Withdrawals
+                                    <ArrowUpRight className="w-5 h-5 text-cyan-400" />
+                                    Rút Tiền Hàng Ngày
                                 </h3>
                                 {data.charts.withdrawals.length === 0 ? (
-                                    <p className="text-muted text-center py-8">No withdrawals in this period</p>
+                                    <p className="text-muted text-center py-8">Không có rút tiền trong giai đoạn này</p>
                                 ) : (
                                     <div className="h-40 flex items-end gap-1">
                                         {data.charts.withdrawals.map((d, i) => {
@@ -235,10 +237,10 @@ export default function AdminReportsPage() {
                             <div className="p-6 rounded-xl bg-white/5 border border-white/10">
                                 <h3 className="font-bold mb-4 flex items-center gap-2">
                                     <Building2 className="w-5 h-5 text-lime-400" />
-                                    Fees by Exchange
+                                    Phí Theo Sàn
                                 </h3>
                                 {data.charts.fees_by_exchange.length === 0 ? (
-                                    <p className="text-muted text-center py-8">No exchange data</p>
+                                    <p className="text-muted text-center py-8">Không có dữ liệu sàn</p>
                                 ) : (
                                     <div className="space-y-3">
                                         {data.charts.fees_by_exchange.sort((a, b) => b.amount - a.amount).map((ex, i) => {

@@ -1,114 +1,168 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import * as api from '@/lib/api'
+import { getCached, setCache, getCacheKey } from '@/lib/cache'
 import type { Dashboard, Wallet, Profile, Exchange, ExchangeConnection, Trade, Withdrawal } from '@/types/api'
 
 // ===== useDashboard =====
 export function useDashboard() {
-    const [data, setData] = useState<Dashboard | null>(null)
-    const [loading, setLoading] = useState(true)
+    const [data, setData] = useState<Dashboard | null>(() => {
+        // Initialize from cache if available
+        return getCached<Dashboard>(getCacheKey('dashboard'));
+    })
+    const [loading, setLoading] = useState(!data) // Only show loading if no cached data
     const [error, setError] = useState<string | null>(null)
+    const isMounted = useRef(true)
 
-    const refresh = useCallback(async () => {
+    const refresh = useCallback(async (forceRefresh = false) => {
+        // Check cache first unless forcing refresh
+        if (!forceRefresh) {
+            const cached = getCached<Dashboard>(getCacheKey('dashboard'))
+            if (cached) {
+                setData(cached)
+                setLoading(false)
+                return
+            }
+        }
+
         setLoading(true)
         setError(null)
         try {
             const res = await api.getDashboard()
             if (res.error) throw new Error(res.error)
-            setData(res.dashboard)
+            if (isMounted.current) {
+                setData(res.dashboard)
+                setCache(getCacheKey('dashboard'), res.dashboard)
+            }
         } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : 'Unknown error')
+            if (isMounted.current) {
+                setError(e instanceof Error ? e.message : 'Unknown error')
+            }
         } finally {
-            setLoading(false)
+            if (isMounted.current) {
+                setLoading(false)
+            }
         }
     }, [])
 
-    useEffect(() => { refresh() }, [refresh])
+    useEffect(() => {
+        isMounted.current = true
+        refresh()
+        return () => { isMounted.current = false }
+    }, [refresh])
 
-    return { data, loading, error, refresh }
+    return { data, loading, error, refresh: () => refresh(true) }
 }
 
 // ===== useWallet =====
 export function useWallet() {
-    const [data, setData] = useState<Wallet | null>(null)
-    const [loading, setLoading] = useState(true)
+    const cacheKey = getCacheKey('wallet')
+    const [data, setData] = useState<Wallet | null>(() => getCached<Wallet>(cacheKey))
+    const [loading, setLoading] = useState(!data)
     const [error, setError] = useState<string | null>(null)
+    const isMounted = useRef(true)
 
-    const refresh = useCallback(async () => {
+    const refresh = useCallback(async (forceRefresh = false) => {
+        if (!forceRefresh) {
+            const cached = getCached<Wallet>(cacheKey)
+            if (cached) { setData(cached); setLoading(false); return }
+        }
         setLoading(true)
         setError(null)
         try {
             const res = await api.getWallet()
             if (res.error) throw new Error(res.error)
-            setData(res.balance)
+            if (isMounted.current) {
+                setData(res.balance)
+                setCache(cacheKey, res.balance)
+            }
         } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : 'Unknown error')
+            if (isMounted.current) setError(e instanceof Error ? e.message : 'Unknown error')
         } finally {
-            setLoading(false)
+            if (isMounted.current) setLoading(false)
         }
-    }, [])
+    }, [cacheKey])
 
-    useEffect(() => { refresh() }, [refresh])
+    useEffect(() => { isMounted.current = true; refresh(); return () => { isMounted.current = false } }, [refresh])
 
-    return { data, loading, error, refresh }
+    return { data, loading, error, refresh: () => refresh(true) }
 }
 
 // ===== useProfile =====
 export function useProfile() {
-    const [data, setData] = useState<Profile | null>(null)
-    const [loading, setLoading] = useState(true)
+    const cacheKey = getCacheKey('profile')
+    const [data, setData] = useState<Profile | null>(() => getCached<Profile>(cacheKey))
+    const [loading, setLoading] = useState(!data)
     const [error, setError] = useState<string | null>(null)
+    const isMounted = useRef(true)
 
-    const refresh = useCallback(async () => {
+    const refresh = useCallback(async (forceRefresh = false) => {
+        if (!forceRefresh) {
+            const cached = getCached<Profile>(cacheKey)
+            if (cached) { setData(cached); setLoading(false); return }
+        }
         setLoading(true)
         setError(null)
         try {
             const res = await api.getProfile()
             if (res.error) throw new Error(res.error)
-            setData(res.profile)
+            if (isMounted.current) {
+                setData(res.profile)
+                setCache(cacheKey, res.profile)
+            }
         } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : 'Unknown error')
+            if (isMounted.current) setError(e instanceof Error ? e.message : 'Unknown error')
         } finally {
-            setLoading(false)
+            if (isMounted.current) setLoading(false)
         }
-    }, [])
+    }, [cacheKey])
 
     const update = async (updates: { first_name?: string; last_name?: string; phone_number?: string }) => {
         const res = await api.updateProfile(updates)
         if (res.error) throw new Error(res.error)
         setData(res.profile)
+        setCache(cacheKey, res.profile) // Update cache
         return res.profile
     }
 
-    useEffect(() => { refresh() }, [refresh])
+    useEffect(() => { isMounted.current = true; refresh(); return () => { isMounted.current = false } }, [refresh])
 
-    return { data, loading, error, refresh, update }
+    return { data, loading, error, refresh: () => refresh(true), update }
 }
 
 // ===== useExchanges =====
 export function useExchanges() {
-    const [data, setData] = useState<Exchange[]>([])
-    const [loading, setLoading] = useState(true)
+    const cacheKey = getCacheKey('exchanges')
+    const [data, setData] = useState<Exchange[]>(() => getCached<Exchange[]>(cacheKey) || [])
+    const [loading, setLoading] = useState(data.length === 0)
     const [error, setError] = useState<string | null>(null)
+    const isMounted = useRef(true)
 
-    const refresh = useCallback(async () => {
+    const refresh = useCallback(async (forceRefresh = false) => {
+        if (!forceRefresh) {
+            const cached = getCached<Exchange[]>(cacheKey)
+            if (cached && cached.length > 0) { setData(cached); setLoading(false); return }
+        }
         setLoading(true)
         setError(null)
         try {
             const res = await api.getExchanges()
             if (res.error) throw new Error(res.error)
-            setData(res.exchanges || [])
+            if (isMounted.current) {
+                setData(res.exchanges || [])
+                setCache(cacheKey, res.exchanges || [])
+            }
         } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : 'Unknown error')
+            if (isMounted.current) setError(e instanceof Error ? e.message : 'Unknown error')
         } finally {
-            setLoading(false)
+            if (isMounted.current) setLoading(false)
         }
-    }, [])
+    }, [cacheKey])
 
-    useEffect(() => { refresh() }, [refresh])
+    useEffect(() => { isMounted.current = true; refresh(); return () => { isMounted.current = false } }, [refresh])
 
-    return { data, loading, error, refresh }
+    return { data, loading, error, refresh: () => refresh(true) }
 }
 
 // ===== useConnections =====

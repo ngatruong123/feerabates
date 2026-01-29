@@ -9,6 +9,7 @@ import {
     Filter, Calendar, ExternalLink
 } from 'lucide-react';
 import * as api from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 interface Withdrawal {
     id: string;
@@ -41,6 +42,7 @@ interface Pagination {
 }
 
 export default function AdminPaymentsPage() {
+    const t = useTranslations('admin');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [withdrawals, setWithdrawals] = useState<Withdrawal[]>([]);
@@ -111,10 +113,10 @@ export default function AdminPaymentsPage() {
                         <div>
                             <h1 className="text-2xl font-bold flex items-center gap-2">
                                 <DollarSign className="w-6 h-6 text-lime-400" />
-                                Payment History
+                                {t('payments.title')}
                             </h1>
                             <p className="text-muted text-sm">
-                                {pagination.total} total withdrawals
+                                {pagination.total} giao dịch rút tiền
                             </p>
                         </div>
                     </div>
@@ -126,26 +128,26 @@ export default function AdminPaymentsPage() {
                         <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/20">
                             <div className="flex items-center gap-2 mb-2">
                                 <CheckCircle className="w-5 h-5 text-green-400" />
-                                <span className="text-sm text-muted">Completed</span>
+                                <span className="text-sm text-muted">{t('payments.completed')}</span>
                             </div>
                             <p className="text-2xl font-bold text-green-400">${stats.total_paid.toFixed(2)}</p>
-                            <p className="text-sm text-muted">{stats.count_completed} payments</p>
+                            <p className="text-sm text-muted">{stats.count_completed} giao dịch</p>
                         </div>
                         <div className="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/20">
                             <div className="flex items-center gap-2 mb-2">
                                 <Clock className="w-5 h-5 text-yellow-400" />
-                                <span className="text-sm text-muted">Pending</span>
+                                <span className="text-sm text-muted">{t('payments.pending')}</span>
                             </div>
                             <p className="text-2xl font-bold text-yellow-400">${stats.total_pending.toFixed(2)}</p>
-                            <p className="text-sm text-muted">{stats.count_pending} waiting</p>
+                            <p className="text-sm text-muted">{stats.count_pending} chờ xử lý</p>
                         </div>
                         <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
                             <div className="flex items-center gap-2 mb-2">
                                 <XCircle className="w-5 h-5 text-red-400" />
-                                <span className="text-sm text-muted">Rejected</span>
+                                <span className="text-sm text-muted">{t('payments.rejected')}</span>
                             </div>
                             <p className="text-2xl font-bold text-red-400">${stats.total_rejected.toFixed(2)}</p>
-                            <p className="text-sm text-muted">{stats.count_rejected} rejected</p>
+                            <p className="text-sm text-muted">{stats.count_rejected} từ chối</p>
                         </div>
                     </div>
                 )}
@@ -159,10 +161,10 @@ export default function AdminPaymentsPage() {
                             onChange={(e) => setStatusFilter(e.target.value)}
                             className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-lime-400/50 outline-none text-sm"
                         >
-                            <option value="">All Status</option>
-                            <option value="completed">Completed</option>
-                            <option value="pending">Pending</option>
-                            <option value="rejected">Rejected</option>
+                            <option value="">Tất Cả Trạng Thái</option>
+                            <option value="completed">Hoàn Thành</option>
+                            <option value="pending">Đang Chờ</option>
+                            <option value="rejected">Từ Chối</option>
                         </select>
                     </div>
                 </div>
@@ -183,17 +185,17 @@ export default function AdminPaymentsPage() {
                         </div>
                     ) : withdrawals.length === 0 ? (
                         <div className="text-center py-12 text-muted">
-                            No payments found
+                            Không tìm thấy giao dịch
                         </div>
                     ) : (
                         <>
                             {/* Table Header */}
                             <div className="grid grid-cols-12 gap-4 p-4 border-b border-white/10 bg-white/5 text-sm text-muted font-medium">
-                                <div className="col-span-3">User</div>
-                                <div className="col-span-2 text-center">Amount</div>
-                                <div className="col-span-2 text-center">Status</div>
-                                <div className="col-span-3">Wallet</div>
-                                <div className="col-span-2 text-center">Date</div>
+                                <div className="col-span-3">{t('payments.user')}</div>
+                                <div className="col-span-2 text-center">{t('payments.amount')}</div>
+                                <div className="col-span-2 text-center">{t('payments.status')}</div>
+                                <div className="col-span-3">{t('payments.wallet')}</div>
+                                <div className="col-span-2 text-center">{t('payments.date')}</div>
                             </div>
 
                             {/* Table Body */}
@@ -254,7 +256,7 @@ export default function AdminPaymentsPage() {
                 {pagination.total_pages > 1 && (
                     <div className="flex items-center justify-between">
                         <p className="text-sm text-muted">
-                            Showing {((pagination.page - 1) * pagination.limit) + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
+                            Hiển thị {((pagination.page - 1) * pagination.limit) + 1} đến {Math.min(pagination.page * pagination.limit, pagination.total)} trong {pagination.total}
                         </p>
                         <div className="flex items-center gap-2">
                             <button
@@ -265,7 +267,7 @@ export default function AdminPaymentsPage() {
                                 <ChevronLeft className="w-5 h-5" />
                             </button>
                             <span className="px-4 py-2 text-sm">
-                                Page {pagination.page} of {pagination.total_pages}
+                                Trang {pagination.page} / {pagination.total_pages}
                             </span>
                             <button
                                 onClick={() => handlePageChange(pagination.page + 1)}

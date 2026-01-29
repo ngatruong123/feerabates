@@ -11,13 +11,15 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
-    ({ className, error, label, leftIcon, rightIcon, type, autoComplete, name, ...props }, ref) => {
+    ({ className, error, label, leftIcon, rightIcon, type, autoComplete, name, id, ...props }, ref) => {
         const [showPassword, setShowPassword] = useState(false);
         const isPassword = type === 'password';
         const inputType = isPassword && showPassword ? 'text' : type;
 
         // Use React's useId for consistent server/client IDs (prevents hydration mismatch)
         const generatedId = useId();
+        const inputId = id || `input_${generatedId.replace(/:/g, '_')}`;
+        const errorId = `${inputId}_error`;
         const preventAutocomplete = autoComplete === 'off' || autoComplete === 'new-password';
         const inputName = preventAutocomplete && !name
             ? `field_${generatedId.replace(/:/g, '_')}`
@@ -26,7 +28,7 @@ const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
         return (
             <div className="space-y-2">
                 {label && (
-                    <label className="text-sm font-medium text-foreground">
+                    <label htmlFor={inputId} className="text-sm font-medium text-foreground">
                         {label}
                     </label>
                 )}
@@ -34,16 +36,19 @@ const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
                 <div className="relative">
                     {/* Left Icon */}
                     {leftIcon && (
-                        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
+                        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">
                             {leftIcon}
                         </div>
                     )}
 
                     <input
                         ref={ref}
+                        id={inputId}
                         type={inputType}
                         name={inputName}
                         autoComplete={autoComplete}
+                        aria-invalid={error ? 'true' : 'false'}
+                        aria-describedby={error ? errorId : undefined}
                         className={cn(
                             'w-full bg-white/5 border rounded-lg px-4 py-3 text-base',
                             'backdrop-blur-xl',
@@ -66,27 +71,28 @@ const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors"
                             tabIndex={-1}
                         >
                             {showPassword ? (
-                                <EyeOff className="w-4 h-4" />
+                                <EyeOff className="w-4 h-4" aria-hidden="true" />
                             ) : (
-                                <Eye className="w-4 h-4" />
+                                <Eye className="w-4 h-4" aria-hidden="true" />
                             )}
                         </button>
                     )}
 
                     {/* Right Icon */}
                     {rightIcon && !isPassword && (
-                        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">
                             {rightIcon}
                         </div>
                     )}
                 </div>
 
                 {error && (
-                    <p className="text-sm text-red-400">{error}</p>
+                    <p id={errorId} className="text-sm text-red-400" role="alert">{error}</p>
                 )}
             </div>
         );
@@ -96,3 +102,4 @@ const Input = React.memo(forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = 'Input';
 
 export { Input };
+

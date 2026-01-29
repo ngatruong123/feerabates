@@ -1,7 +1,16 @@
 import dynamic from 'next/dynamic';
 import { HeroSection } from '@/components/landing/hero-section';
 
-// Lazy load below-the-fold sections for better performance
+// Critical above-the-fold - Load first
+const RealTimeRebateTicker = dynamic(() => import('@/components/landing/real-time-rebate-ticker').then(mod => ({ default: mod.RealTimeRebateTicker })), {
+    loading: () => <div className="h-32 animate-pulse bg-white/5 rounded-lg" />
+});
+
+const PartnerShowcaseEnhanced = dynamic(() => import('@/components/landing/partner-showcase-enhanced').then(mod => ({ default: mod.PartnerShowcaseEnhanced })), {
+    loading: () => <div className="h-48 animate-pulse bg-white/5 rounded-lg" />
+});
+
+// Below-the-fold sections - Lazy loaded
 const WhatIsRebateEnhanced = dynamic(() => import('@/components/landing/what-is-rebate-enhanced').then(mod => ({ default: mod.WhatIsRebateEnhanced })), {
     loading: () => <div className="h-96 animate-pulse bg-white/5 rounded-lg" />
 });
@@ -18,18 +27,7 @@ const FaqSection = dynamic(() => import('@/components/landing/faq-section').then
     loading: () => <div className="h-96 animate-pulse bg-white/5 rounded-lg" />
 });
 
-// CTASection removed - unused (commented out in JSX)
-
-// Backcom.io-style enhanced components
-const RealTimeRebateTicker = dynamic(() => import('@/components/landing/real-time-rebate-ticker').then(mod => ({ default: mod.RealTimeRebateTicker })), {
-    loading: () => <div className="h-32 animate-pulse bg-white/5 rounded-lg" />
-});
-
 const OnboardingStepsSection = dynamic(() => import('@/components/landing/onboarding-steps-section').then(mod => ({ default: mod.OnboardingStepsSection })), {
-    loading: () => <div className="h-96 animate-pulse bg-white/5 rounded-lg" />
-});
-
-const PartnerShowcaseEnhanced = dynamic(() => import('@/components/landing/partner-showcase-enhanced').then(mod => ({ default: mod.PartnerShowcaseEnhanced })), {
     loading: () => <div className="h-96 animate-pulse bg-white/5 rounded-lg" />
 });
 
@@ -37,38 +35,91 @@ const SuccessStories = dynamic(() => import('@/components/landing/success-storie
     loading: () => <div className="h-96 animate-pulse bg-white/5 rounded-lg" />
 });
 
+// JSON-LD Structured Data for SEO
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
+            name: 'FeeBack',
+            url: 'https://gleaming-begonia-816c08.netlify.app',
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://gleaming-begonia-816c08.netlify.app/logo.png',
+            },
+            sameAs: [
+                'https://twitter.com/feeback',
+                'https://github.com/feeback',
+            ],
+            description: 'FeeBack - The leading crypto rebate platform helping traders get back up to 40% of their trading fees.',
+        },
+        {
+            '@type': 'WebSite',
+            '@id': 'https://gleaming-begonia-816c08.netlify.app/#website',
+            url: 'https://gleaming-begonia-816c08.netlify.app',
+            name: 'FeeBack',
+            publisher: {
+                '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
+            },
+            inLanguage: ['en', 'vi'],
+        },
+        {
+            '@type': 'WebPage',
+            '@id': 'https://gleaming-begonia-816c08.netlify.app/#webpage',
+            url: 'https://gleaming-begonia-816c08.netlify.app',
+            name: 'FeeBack - Track Every Fee, Maximize Every Rebate',
+            isPartOf: {
+                '@id': 'https://gleaming-begonia-816c08.netlify.app/#website',
+            },
+            about: {
+                '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
+            },
+            description: 'Get up to 40% of your trading fees back from Binance, OKX, Bybit, and more. Real-time analytics, transparent calculations.',
+        },
+    ],
+};
+
 export default function HomePage() {
     return (
-        <div className="relative">
-            {/* Hero Section */}
-            <HeroSection />
+        <>
+            {/* JSON-LD Structured Data */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
 
-            {/* Live Rebate Ticker */}
-            <RealTimeRebateTicker />
+            <div className="relative">
+                {/* Hero Section */}
+                <HeroSection />
 
-            {/* Partner Showcase */}
-            <PartnerShowcaseEnhanced />
+                {/* Live Rebate Ticker */}
+                <RealTimeRebateTicker />
 
-            {/* What is a Trading Rebate */}
-            <WhatIsRebateEnhanced />
+                {/* Partner Showcase */}
+                <PartnerShowcaseEnhanced />
 
-            {/* Exchange List */}
-            <ExchangeListSection />
+                {/* What is a Trading Rebate */}
+                <WhatIsRebateEnhanced />
 
-            {/* Success Stories */}
-            <SuccessStories />
+                {/* Exchange List */}
+                <ExchangeListSection />
 
-            {/* Platform Stats */}
-            <PlatformStatsSection />
+                {/* Success Stories */}
+                <SuccessStories />
 
-            {/* Onboarding Steps */}
-            <OnboardingStepsSection />
+                {/* Platform Stats */}
+                <PlatformStatsSection />
 
-            {/* Call to Action */}
-            {/* <CTASection /> */}
+                {/* Onboarding Steps */}
+                <OnboardingStepsSection />
 
-            {/* FAQ */}
-            <FaqSection />
-        </div>
+                {/* Call to Action */}
+                {/* <CTASection /> */}
+
+                {/* FAQ */}
+                <FaqSection />
+            </div>
+        </>
     );
 }

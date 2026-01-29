@@ -33,8 +33,8 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
-                mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+                sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+                mono: ['var(--font-mono)', 'JetBrains Mono', 'Courier New', 'monospace'],
             },
             borderRadius: {
                 lg: '12px',

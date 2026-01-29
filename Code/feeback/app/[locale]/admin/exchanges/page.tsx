@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import * as api from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 interface Exchange {
     id: string;
@@ -45,6 +46,7 @@ const EMPTY_FORM: {
 };
 
 export default function AdminExchangesPage() {
+    const t = useTranslations('admin');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [exchanges, setExchanges] = useState<Exchange[]>([]);
@@ -119,7 +121,7 @@ export default function AdminExchangesPage() {
 
     const handleSave = async () => {
         if (!form.name || !form.slug) {
-            alert('Name and Slug are required');
+            alert('Tên và Slug là bắt buộc');
             return;
         }
         setSaving(true);
@@ -163,20 +165,20 @@ export default function AdminExchangesPage() {
                         </Link>
                         <div>
                             <h1 className="text-2xl font-bold flex items-center gap-2">
-                                <Building2 className="w-6 h-6 text-orange-400" />
-                                Exchange Configuration
+                                <Building2 className="w-6 h-6 text-lime-400" />
+                                {t('exchanges.title')}
                             </h1>
                             <p className="text-muted text-sm">
-                                {exchanges.length} exchanges configured
+                                {exchanges.length} sàn đã cấu hình
                             </p>
                         </div>
                     </div>
                     <button
                         onClick={handleAdd}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-500/20 text-lime-400 hover:bg-lime-500/30 transition-colors"
                     >
                         <Plus className="w-4 h-4" />
-                        Add Exchange
+                        {t('exchanges.addExchange')}
                     </button>
                 </div>
 
@@ -191,7 +193,7 @@ export default function AdminExchangesPage() {
                 {/* Loading */}
                 {loading ? (
                     <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-orange-400" />
+                        <Loader2 className="w-8 h-8 animate-spin text-lime-400" />
                     </div>
                 ) : (
                     /* Exchanges Grid */
@@ -213,14 +215,14 @@ export default function AdminExchangesPage() {
                                 <div className="flex items-center gap-6">
                                     <div className="text-center">
                                         <p className="text-2xl font-bold text-lime-400">{ex.rebate_rate}%</p>
-                                        <p className="text-xs text-muted">Rebate Rate</p>
+                                        <p className="text-xs text-muted">Tỷ lệ hoàn phí</p>
                                     </div>
                                     <div className="text-center">
                                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${ex.api_supported
                                             ? 'bg-green-500/20 text-green-400'
                                             : 'bg-white/10 text-muted'
                                             }`}>
-                                            {ex.api_supported ? 'API ✓' : 'No API'}
+                                            {ex.api_supported ? 'API ✓' : 'Không API'}
                                         </span>
                                     </div>
                                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(ex.status)}`}>
@@ -258,7 +260,7 @@ export default function AdminExchangesPage() {
                             {/* Modal Header */}
                             <div className="flex items-center justify-between p-4 border-b border-white/10">
                                 <h2 className="text-lg font-bold">
-                                    {editingId ? 'Edit Exchange' : 'Add New Exchange'}
+                                    {editingId ? 'Sửa Sàn Giao Dịch' : 'Thêm Sàn Mới'}
                                 </h2>
                                 <button
                                     onClick={() => setShowModal(false)}
@@ -272,7 +274,7 @@ export default function AdminExchangesPage() {
                             <div className="p-4 space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-muted block mb-2">Name *</label>
+                                        <label className="text-sm text-muted block mb-2">Tên *</label>
                                         <input
                                             type="text"
                                             value={form.name}
@@ -296,7 +298,7 @@ export default function AdminExchangesPage() {
 
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-muted block mb-2">Rebate Rate (%)</label>
+                                        <label className="text-sm text-muted block mb-2">Tỷ Lệ Hoàn Phí (%)</label>
                                         <input
                                             type="number"
                                             value={form.rebate_rate}
@@ -305,21 +307,21 @@ export default function AdminExchangesPage() {
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-sm text-muted block mb-2">Status</label>
+                                        <label className="text-sm text-muted block mb-2">Trạng Thái</label>
                                         <select
                                             value={form.status}
                                             onChange={(e) => setForm({ ...form, status: e.target.value as Exchange['status'] })}
                                             className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-orange-400/50 outline-none"
                                         >
-                                            <option value="active">Active</option>
-                                            <option value="coming_soon">Coming Soon</option>
-                                            <option value="inactive">Inactive</option>
+                                            <option value="active">Hoạt Động</option>
+                                            <option value="coming_soon">Sắp Ra Mắt</option>
+                                            <option value="inactive">Không Hoạt Động</option>
                                         </select>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Referral Link</label>
+                                    <label className="text-sm text-muted block mb-2">Link Giới Thiệu</label>
                                     <input
                                         type="url"
                                         value={form.referral_link}
@@ -330,7 +332,7 @@ export default function AdminExchangesPage() {
                                 </div>
 
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Description</label>
+                                    <label className="text-sm text-muted block mb-2">Mô Tả</label>
                                     <textarea
                                         value={form.description}
                                         onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -346,7 +348,7 @@ export default function AdminExchangesPage() {
                                         onChange={(e) => setForm({ ...form, api_supported: e.target.checked })}
                                         className="w-4 h-4 rounded accent-orange-400"
                                     />
-                                    <span className="text-sm">API Integration Supported</span>
+                                    <span className="text-sm">Hỗ Trợ Tích Hợp API</span>
                                 </label>
                             </div>
 
@@ -356,19 +358,19 @@ export default function AdminExchangesPage() {
                                     onClick={() => setShowModal(false)}
                                     className="px-4 py-2 rounded-lg hover:bg-white/10 transition-colors"
                                 >
-                                    Cancel
+                                    Hủy
                                 </button>
                                 <button
                                     onClick={handleSave}
                                     disabled={saving}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600 transition-colors disabled:opacity-50"
+                                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-500 text-black hover:bg-lime-400 transition-colors disabled:opacity-50"
                                 >
                                     {saving ? (
                                         <Loader2 className="w-4 h-4 animate-spin" />
                                     ) : (
                                         <CheckCircle className="w-4 h-4" />
                                     )}
-                                    {editingId ? 'Update' : 'Create'}
+                                    {editingId ? 'Cập Nhật' : 'Tạo Mới'}
                                 </button>
                             </div>
                         </div>
@@ -384,8 +386,8 @@ export default function AdminExchangesPage() {
                                     <Trash2 className="w-6 h-6 text-red-400" />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-lg">Delete Exchange?</h3>
-                                    <p className="text-sm text-muted">This action cannot be undone</p>
+                                    <h3 className="font-bold text-lg">Xóa Sàn Giao Dịch?</h3>
+                                    <p className="text-sm text-muted">Thao tác này không thể hoàn tác</p>
                                 </div>
                             </div>
                             <div className="flex gap-3">
@@ -393,13 +395,13 @@ export default function AdminExchangesPage() {
                                     onClick={() => setDeleteConfirmId(null)}
                                     className="flex-1 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
                                 >
-                                    Cancel
+                                    Hủy
                                 </button>
                                 <button
                                     onClick={handleDeleteConfirm}
                                     className="flex-1 px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors"
                                 >
-                                    Delete
+                                    Xóa
                                 </button>
                             </div>
                         </div>

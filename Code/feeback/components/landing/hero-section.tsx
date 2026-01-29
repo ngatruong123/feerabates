@@ -1,12 +1,9 @@
 'use client';
 
-// useDeferredValue removed - unused
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-// import { TrustBadges } from '@/components/ui/trust-badges'; // TODO: Fix import issue
 import { InteractiveCalculator } from '@/components/landing/interactive-calculator';
 import { CheckCircle } from 'lucide-react';
-import { motion } from '@/lib/motion';
 import { useTranslations } from 'next-intl';
 
 export function HeroSection() {
@@ -34,7 +31,7 @@ export function HeroSection() {
                         {/* Badge - Instant render (no animation delay) */}
                         <div>
                             <Badge variant="success" className="text-sm px-4 py-2 inline-flex items-center gap-1.5">
-                                <CheckCircle className="w-4 h-4" strokeWidth={2.5} />
+                                <CheckCircle className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
                                 <span>{t('badge')}</span>
                             </Badge>
                         </div>
@@ -53,25 +50,9 @@ export function HeroSection() {
                             <strong className="text-foreground">{t('description4')}</strong>.
                         </p>
 
-                        {/* CTA Buttons with Breathing Glow */}
-                        <div className="flex flex-row flex-wrap gap-4 justify-center sm:justify-start">
-                            <motion.div
-                                animate={{
-                                    boxShadow: [
-                                        '0 0 20px rgba(163, 255, 0, 0.3)',
-                                        '0 0 40px rgba(163, 255, 0, 0.5)',
-                                        '0 0 20px rgba(163, 255, 0, 0.3)'
-                                    ]
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                                className="absolute -inset-4 rounded-2xl pointer-events-none"
-                            />
-
-                            <Button size="lg" href="/demo" className="btn-neon-gradient relative z-10">
+                        {/* CTA Buttons - Animation deferred to reduce TBT */}
+                        <div className="flex flex-row flex-wrap gap-4 justify-center sm:justify-start relative">
+                            <Button size="lg" href="/signup" className="btn-neon-gradient relative z-10">
                                 {t('cta1')}
                             </Button>
                             <Button size="lg" variant="secondary" href="/exchanges" className="relative z-10">
@@ -82,15 +63,15 @@ export function HeroSection() {
                         {/* Trust Indicators */}
                         <div className="flex flex-wrap gap-6 text-sm text-muted pt-4">
                             <div className="flex items-center gap-2">
-                                <CheckCircle className="w-5 h-5 text-emerald-400" />
+                                <CheckCircle className="w-5 h-5 text-emerald-400" aria-hidden="true" />
                                 <span>{t('trust1')}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <CheckCircle className="w-5 h-5 text-emerald-400" />
+                                <CheckCircle className="w-5 h-5 text-emerald-400" aria-hidden="true" />
                                 <span>{t('trust2')}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <CheckCircle className="w-5 h-5 text-emerald-400" />
+                                <CheckCircle className="w-5 h-5 text-emerald-400" aria-hidden="true" />
                                 <span>{t('trust3')}</span>
                             </div>
                         </div>

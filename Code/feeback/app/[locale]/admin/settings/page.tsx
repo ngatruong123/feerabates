@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import * as api from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 interface SettingsState {
     withdrawal_limits: { min: number; max: number; fee: number };
@@ -26,6 +27,7 @@ const DEFAULT_SETTINGS: SettingsState = {
 };
 
 export default function AdminSettingsPage() {
+    const t = useTranslations('admin');
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -65,7 +67,7 @@ export default function AdminSettingsPage() {
         try {
             const res = await api.updateAdminSetting(key, settings[key]);
             if (res.error) throw new Error(res.error);
-            setSuccess(`${key.replace('_', ' ')} updated successfully!`);
+            setSuccess(`Đã cập nhật ${key.replace('_', ' ')}!`);
             setTimeout(() => setSuccess(null), 3000);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to save');
@@ -83,7 +85,7 @@ export default function AdminSettingsPage() {
                 const res = await api.updateAdminSetting(key, settings[key]);
                 if (res.error) throw new Error(res.error);
             }
-            setSuccess('All settings saved successfully!');
+            setSuccess('Đã lưu tất cả cài đặt!');
             setTimeout(() => setSuccess(null), 3000);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Failed to save');
@@ -106,10 +108,10 @@ export default function AdminSettingsPage() {
                         </Link>
                         <div>
                             <h1 className="text-2xl font-bold flex items-center gap-2">
-                                <Settings className="w-6 h-6 text-orange-400" />
-                                System Settings
+                                <Settings className="w-6 h-6 text-lime-400" />
+                                {t('settings.title')}
                             </h1>
-                            <p className="text-muted text-sm">Configure platform settings</p>
+                            <p className="text-muted text-sm">{t('settings.subtitle')}</p>
                         </div>
                     </div>
                     <button
@@ -122,7 +124,7 @@ export default function AdminSettingsPage() {
                         ) : (
                             <Save className="w-4 h-4" />
                         )}
-                        Save All Changes
+                        Lưu Tất Cả
                     </button>
                 </div>
 
@@ -142,7 +144,7 @@ export default function AdminSettingsPage() {
 
                 {loading ? (
                     <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-orange-400" />
+                        <Loader2 className="w-8 h-8 animate-spin text-lime-400" />
                     </div>
                 ) : (
                     <div className="grid gap-6">
@@ -151,19 +153,19 @@ export default function AdminSettingsPage() {
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
                                     <DollarSign className="w-5 h-5 text-lime-400" />
-                                    Withdrawal Settings
+                                    Cài Đặt Rút Tiền
                                 </h2>
                                 <button
                                     onClick={() => handleSave('withdrawal_limits')}
                                     disabled={saving !== null}
                                     className="text-sm text-lime-400 hover:underline disabled:opacity-50"
                                 >
-                                    {saving === 'withdrawal_limits' ? 'Saving...' : 'Save'}
+                                    {saving === 'withdrawal_limits' ? 'Đang lưu...' : 'Lưu'}
                                 </button>
                             </div>
                             <div className="grid grid-cols-3 gap-4">
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Minimum ($)</label>
+                                    <label className="text-sm text-muted block mb-2">Tối Thiểu ($)</label>
                                     <input
                                         type="number"
                                         value={settings.withdrawal_limits.min}
@@ -175,7 +177,7 @@ export default function AdminSettingsPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Maximum ($)</label>
+                                    <label className="text-sm text-muted block mb-2">Tối Đa ($)</label>
                                     <input
                                         type="number"
                                         value={settings.withdrawal_limits.max}
@@ -187,7 +189,7 @@ export default function AdminSettingsPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm text-muted block mb-2">Fee ($)</label>
+                                    <label className="text-sm text-muted block mb-2">Phí ($)</label>
                                     <input
                                         type="number"
                                         value={settings.withdrawal_limits.fee}
@@ -206,18 +208,18 @@ export default function AdminSettingsPage() {
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
                                     <Globe className="w-5 h-5 text-cyan-400" />
-                                    Platform Fee
+                                    Phí Nền Tảng
                                 </h2>
                                 <button
                                     onClick={() => handleSave('platform_fee')}
                                     disabled={saving !== null}
                                     className="text-sm text-lime-400 hover:underline disabled:opacity-50"
                                 >
-                                    {saving === 'platform_fee' ? 'Saving...' : 'Save'}
+                                    {saving === 'platform_fee' ? 'Đang lưu...' : 'Lưu'}
                                 </button>
                             </div>
                             <div className="max-w-xs">
-                                <label className="text-sm text-muted block mb-2">Fee Percentage (%)</label>
+                                <label className="text-sm text-muted block mb-2">Tỷ Lệ Phí (%)</label>
                                 <input
                                     type="number"
                                     value={settings.platform_fee.percent}
@@ -235,19 +237,19 @@ export default function AdminSettingsPage() {
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
                                     <Gift className="w-5 h-5 text-pink-400" />
-                                    Referral Bonus
+                                    Thưởng Giới Thiệu
                                 </h2>
                                 <button
                                     onClick={() => handleSave('referral_bonus')}
                                     disabled={saving !== null}
                                     className="text-sm text-lime-400 hover:underline disabled:opacity-50"
                                 >
-                                    {saving === 'referral_bonus' ? 'Saving...' : 'Save'}
+                                    {saving === 'referral_bonus' ? 'Đang lưu...' : 'Lưu'}
                                 </button>
                             </div>
                             <div className="flex items-center gap-6">
                                 <div className="max-w-xs">
-                                    <label className="text-sm text-muted block mb-2">Bonus Percentage (%)</label>
+                                    <label className="text-sm text-muted block mb-2">Tỷ Lệ Thưởng (%)</label>
                                     <input
                                         type="number"
                                         value={settings.referral_bonus.percent}
@@ -268,7 +270,7 @@ export default function AdminSettingsPage() {
                                         })}
                                         className="w-5 h-5 rounded accent-lime-400"
                                     />
-                                    <span>Enable Referral Program</span>
+                                    <span>Bật Chương Trình Giới Thiệu</span>
                                 </label>
                             </div>
                         </div>
@@ -277,22 +279,22 @@ export default function AdminSettingsPage() {
                         <div className="p-6 rounded-xl bg-white/5 border border-white/10">
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
-                                    <Shield className="w-5 h-5 text-orange-400" />
-                                    Access Control
+                                    <Shield className="w-5 h-5 text-cyan-400" />
+                                    Kiểm Soát Truy Cập
                                 </h2>
                                 <button
                                     onClick={() => handleSave('access_control')}
                                     disabled={saving !== null}
                                     className="text-sm text-lime-400 hover:underline disabled:opacity-50"
                                 >
-                                    {saving === 'access_control' ? 'Saving...' : 'Save'}
+                                    {saving === 'access_control' ? 'Đang lưu...' : 'Lưu'}
                                 </button>
                             </div>
                             <div className="space-y-4">
                                 <label className="flex items-center justify-between p-4 rounded-lg bg-white/5 cursor-pointer">
                                     <div>
-                                        <p className="font-medium">Enable New Signups</p>
-                                        <p className="text-sm text-muted">Allow new users to register</p>
+                                        <p className="font-medium">Cho Phép Đăng Ký Mới</p>
+                                        <p className="text-sm text-muted">Cho phép người dùng mới đăng ký</p>
                                     </div>
                                     <input
                                         type="checkbox"
@@ -306,8 +308,8 @@ export default function AdminSettingsPage() {
                                 </label>
                                 <label className="flex items-center justify-between p-4 rounded-lg bg-white/5 cursor-pointer">
                                     <div>
-                                        <p className="font-medium text-red-400">Maintenance Mode</p>
-                                        <p className="text-sm text-muted">Disable platform for users</p>
+                                        <p className="font-medium text-red-400">Chế Độ Bảo Trì</p>
+                                        <p className="text-sm text-muted">Tạm tắt nền tảng cho người dùng</p>
                                     </div>
                                     <input
                                         type="checkbox"
@@ -327,21 +329,21 @@ export default function AdminSettingsPage() {
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-lg font-bold flex items-center gap-2">
                                     <Bell className="w-5 h-5 text-yellow-400" />
-                                    Notification Settings
+                                    Cài Đặt Thông Báo
                                 </h2>
                                 <button
                                     onClick={() => handleSave('notification_settings')}
                                     disabled={saving !== null}
                                     className="text-sm text-lime-400 hover:underline disabled:opacity-50"
                                 >
-                                    {saving === 'notification_settings' ? 'Saving...' : 'Save'}
+                                    {saving === 'notification_settings' ? 'Đang lưu...' : 'Lưu'}
                                 </button>
                             </div>
                             <div className="space-y-4">
                                 <label className="flex items-center justify-between p-4 rounded-lg bg-white/5 cursor-pointer">
                                     <div>
-                                        <p className="font-medium">Email on Withdrawal</p>
-                                        <p className="text-sm text-muted">Send email when withdrawal requested</p>
+                                        <p className="font-medium">Email Khi Rút Tiền</p>
+                                        <p className="text-sm text-muted">Gửi email khi có yêu cầu rút tiền</p>
                                     </div>
                                     <input
                                         type="checkbox"
@@ -355,8 +357,8 @@ export default function AdminSettingsPage() {
                                 </label>
                                 <label className="flex items-center justify-between p-4 rounded-lg bg-white/5 cursor-pointer">
                                     <div>
-                                        <p className="font-medium">Email on New User</p>
-                                        <p className="text-sm text-muted">Send email when new user registers</p>
+                                        <p className="font-medium">Email Khi Người Dùng Mới</p>
+                                        <p className="text-sm text-muted">Gửi email khi có người dùng mới đăng ký</p>
                                     </div>
                                     <input
                                         type="checkbox"
