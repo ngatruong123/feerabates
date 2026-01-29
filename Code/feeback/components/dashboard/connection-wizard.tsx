@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils';
 import { ExchangeLogo } from '@/components/ui/exchange-logo';
 import { useTranslations } from 'next-intl';
 
+import * as api from '@/lib/api';
+
 interface ConnectionWizardProps {
     exchange: Exchange;
     onClose: () => void;
@@ -19,9 +21,11 @@ export function ConnectionWizard({ exchange, onClose, onComplete }: ConnectionWi
     const [uid, setUid] = useState('');
     const [copied, setCopied] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [verificationStatus, setVerificationStatus] = useState<'pending' | 'verified' | 'invalid_format' | null>(null);
 
     // Referral link for the exchange
-    const referralLink = `https://${exchange.id}.com/register?ref=FEEDBACK`;
+    const referralLink = `https://${exchange.id}.com/register?ref=FEEBACK`;
 
     const handleCopyLink = useCallback(async () => {
         await navigator.clipboard.writeText(referralLink);
@@ -33,11 +37,36 @@ export function ConnectionWizard({ exchange, onClose, onComplete }: ConnectionWi
         if (!uid.trim()) return;
 
         setIsSubmitting(true);
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        setCurrentStep('complete');
-        setIsSubmitting(false);
-    }, [uid]);
+        setError(null);
+
+        try {
+            // Step 1: Connect to exchange
+            const connectResult = await api.connectExchange({
+                exchange_id: exchange.id,
+                uid: uid.trim()
+            });
+
+            if (connectResult.error) {
+                throw new Error(connectResult.error);
+            }
+
+            // Step 2: Verify UID format
+            const verifyResult = await api.verifyExchangeUid({
+                connection_id: connectResult.connection?.id,
+                uid: uid.trim()
+            });
+
+            if (verifyResult.verification) {
+                setVerificationStatus(verifyResult.verification.status);
+            }
+
+            setCurrentStep('complete');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Failed to connect exchange');
+        } finally {
+            setIsSubmitting(false);
+        }
+    }, [uid, exchange.id]);
 
     const handleComplete = useCallback(() => {
         onComplete(uid);
@@ -173,11 +202,23 @@ export function ConnectionWizard({ exchange, onClose, onComplete }: ConnectionWi
                                 <input
                                     type="text"
                                     value={uid}
-                                    onChange={(e) => setUid(e.target.value)}
+                                    onChange={(e) => {
+                                        setUid(e.target.value);
+                                        setError(null);
+                                    }}
                                     placeholder="e.g., 123456789"
-                                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 outline-none transition-all"
+                                    className={cn(
+                                        "w-full px-4 py-3 rounded-lg bg-white/5 border focus:ring-1 outline-none transition-all",
+                                        error ? "border-red-400/50 focus:border-red-400/50 focus:ring-red-400/50" : "border-white/10 focus:border-lime-400/50 focus:ring-lime-400/50"
+                                    )}
                                 />
                             </div>
+
+                            {error && (
+                                <div className="p-3 rounded-lg bg-red-400/10 border border-red-400/20">
+                                    <p className="text-sm text-red-400">{error}</p>
+                                </div>
+                            )}
 
                             <div className="p-4 rounded-xl bg-white/5 border border-white/10">
                                 <p className="text-sm text-muted">

@@ -271,6 +271,20 @@ export async function connectExchange(data: {
     return res.json()
 }
 
+export async function verifyExchangeUid(data: {
+    connection_id?: string
+    exchange_slug?: string
+    uid?: string
+}) {
+    const token = getToken()
+    const res = await fetch(`${BASE_URL}/verify-exchange-uid`, {
+        method: 'POST',
+        headers: getHeaders(token!),
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
 export async function getTrades(params?: { limit?: number; offset?: number; exchange_id?: string }) {
     const token = getToken()
     const queryParams = new URLSearchParams()
