@@ -21,6 +21,7 @@ export function Navbar() {
         { href: '/exchanges', label: t('exchanges') },
         { href: '/crypto-rebates', label: t('cryptoRebates') },
         { href: '/how-it-works', label: t('howItWorks') },
+        { href: '/blog', label: t('blog') },
         { href: '/about', label: t('about') },
     ], [t]);
 
