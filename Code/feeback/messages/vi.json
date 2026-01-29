@@ -416,6 +416,14 @@
         "passwordMismatch": "Mật khẩu không khớp",
         "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự"
     },
+    "notFound": {
+        "title": "Trang không tìm thấy",
+        "description": "Xin lỗi, trang bạn đang tìm không tồn tại hoặc đã bị di chuyển.",
+        "goHome": "Về Trang Chủ",
+        "viewExchanges": "Xem Sàn Giao Dịch",
+        "needHelp": "Cần trợ giúp?",
+        "contactSupport": "Liên hệ hỗ trợ"
+    },
     "common": {
         "loading": "Đang tải...",
         "error": "Đã xảy ra lỗi",
@@ -494,7 +502,11 @@
             "noNotifications": "Không có thông báo",
             "logout": "Đăng xuất",
             "welcome": "Chào mừng trở lại",
-            "subtitle": "Quản lý tiền hoàn phí và giao dịch của bạn"
+            "subtitle": "Quản lý tiền hoàn phí và giao dịch của bạn",
+            "logoutConfirmTitle": "Xác nhận đăng xuất",
+            "logoutConfirmMessage": "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản?",
+            "logoutConfirmButton": "Đăng xuất",
+            "logoutCancelButton": "Hủy"
         },
         "stats": {
             "totalRebate": "Tổng Hoàn Phí",
@@ -694,7 +706,11 @@
         "header": {
             "title": "Bảng Quản Trị",
             "administrator": "Quản trị viên",
-            "logout": "Đăng Xuất"
+            "logout": "Đăng Xuất",
+            "logoutConfirmTitle": "Xác nhận đăng xuất",
+            "logoutConfirmMessage": "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản?",
+            "logoutConfirmButton": "Đăng xuất",
+            "logoutCancelButton": "Hủy"
         },
         "common": {
             "loading": "Đang tải...",

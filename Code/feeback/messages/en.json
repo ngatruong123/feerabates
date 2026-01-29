@@ -415,6 +415,14 @@
         "passwordMismatch": "Passwords do not match",
         "passwordTooShort": "Password must be at least 8 characters"
     },
+    "notFound": {
+        "title": "Page Not Found",
+        "description": "Sorry, the page you're looking for doesn't exist or has been moved.",
+        "goHome": "Go Home",
+        "viewExchanges": "View Exchanges",
+        "needHelp": "Need help?",
+        "contactSupport": "Contact support"
+    },
     "common": {
         "loading": "Loading...",
         "error": "An error occurred",
@@ -493,7 +501,11 @@
             "noNotifications": "No notifications",
             "logout": "Logout",
             "welcome": "Welcome back",
-            "subtitle": "Manage your rebates and transactions"
+            "subtitle": "Manage your rebates and transactions",
+            "logoutConfirmTitle": "Confirm Logout",
+            "logoutConfirmMessage": "Are you sure you want to log out of your account?",
+            "logoutConfirmButton": "Logout",
+            "logoutCancelButton": "Cancel"
         },
         "stats": {
             "totalRebate": "Total Rebate",
@@ -693,7 +705,11 @@
         "header": {
             "title": "Admin Control Panel",
             "administrator": "Administrator",
-            "logout": "Logout"
+            "logout": "Logout",
+            "logoutConfirmTitle": "Confirm Logout",
+            "logoutConfirmMessage": "Are you sure you want to log out?",
+            "logoutConfirmButton": "Logout",
+            "logoutCancelButton": "Cancel"
         },
         "dashboard": {
             "title": "System Overview",
