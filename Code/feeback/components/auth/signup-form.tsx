@@ -8,14 +8,32 @@ import { Mail, User, Phone, Lock, Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
+import * as api from '@/lib/api';
 
 type Step = 'info' | 'password';
+
+// Error key type for type-safe error handling
+type ErrorKey = 'emailRequired' | 'invalidEmail' | 'emailExists' | 'firstNameRequired' |
+    'lastNameRequired' | 'passwordRequired' | 'passwordTooShort' | 'passwordMismatch' |
+    'signupFailed' | 'networkError' | 'weakPassword' | 'rateLimited' | 'sessionExpired' | '';
+
+interface Step1Data {
+    session_id: string;
+    temp_data: {
+        first_name: string;
+        last_name: string;
+        email: string;
+        phone_number?: string;
+        referrer_id?: string;
+    };
+}
 
 export function SignupForm() {
     const t = useTranslations('auth.signup');
     const tErrors = useTranslations('errors');
     const router = useRouter();
-    const { signup } = useAuth();
+    const { signupWithSession } = useAuth();
+    const [step1Data, setStep1Data] = useState<Step1Data | null>(null);
 
     const [step, setStep] = useState<Step>('info');
     const [formData, setFormData] = useState({
@@ -26,7 +44,16 @@ export function SignupForm() {
         password: '',
         confirmPassword: ''
     });
-    const [errors, setErrors] = useState({
+    // Store error KEYS instead of translated strings
+    const [errorKeys, setErrorKeys] = useState<{
+        firstName: ErrorKey;
+        lastName: ErrorKey;
+        email: ErrorKey;
+        phone: ErrorKey;
+        password: ErrorKey;
+        confirmPassword: ErrorKey;
+        general: ErrorKey;
+    }>({
         firstName: '',
         lastName: '',
         email: '',
@@ -36,6 +63,17 @@ export function SignupForm() {
         general: ''
     });
     const [isLoading, setIsLoading] = useState(false);
+
+    // Translate error keys at render time - updates when locale changes
+    const errors = useMemo(() => ({
+        firstName: errorKeys.firstName ? tErrors(errorKeys.firstName) : '',
+        lastName: errorKeys.lastName ? tErrors(errorKeys.lastName) : '',
+        email: errorKeys.email ? tErrors(errorKeys.email) : '',
+        phone: errorKeys.phone ? tErrors(errorKeys.phone) : '',
+        password: errorKeys.password ? tErrors(errorKeys.password) : '',
+        confirmPassword: errorKeys.confirmPassword ? tErrors(errorKeys.confirmPassword) : '',
+        general: errorKeys.general ? tErrors(errorKeys.general) : '',
+    }), [errorKeys, tErrors]);
 
     // Memoize icons to prevent recreation
     const mailIcon = useMemo(() => <Mail className="w-4 h-4" />, []);
@@ -50,8 +88,8 @@ export function SignupForm() {
     // Memoize updateField function
     const updateField = useCallback((field: string, value: string) => {
         setFormData(prev => ({ ...prev, [field]: value }));
-        if (errors.general) setErrors(prev => ({ ...prev, general: '' }));
-    }, [errors.general]);
+        if (errorKeys.general) setErrorKeys(prev => ({ ...prev, general: '' }));
+    }, [errorKeys.general]);
 
     // Memoized event handlers
     const handleFirstNameChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
@@ -82,90 +120,135 @@ export function SignupForm() {
         e.preventDefault();
 
         // Reset errors
-        setErrors(prev => ({ ...prev, firstName: '', lastName: '', email: '', phone: '', general: '' }));
+        setErrorKeys(prev => ({ ...prev, firstName: '', lastName: '', email: '', phone: '', general: '' }));
 
-        // Validation
+        // Validation - store keys, not translated strings
         let hasError = false;
 
         if (!formData.firstName) {
-            setErrors(prev => ({ ...prev, firstName: 'First name is required' }));
+            setErrorKeys(prev => ({ ...prev, firstName: 'firstNameRequired' }));
             hasError = true;
         }
 
         if (!formData.lastName) {
-            setErrors(prev => ({ ...prev, lastName: 'Last name is required' }));
+            setErrorKeys(prev => ({ ...prev, lastName: 'lastNameRequired' }));
             hasError = true;
         }
 
         if (!formData.email) {
-            setErrors(prev => ({ ...prev, email: 'Email is required' }));
+            setErrorKeys(prev => ({ ...prev, email: 'emailRequired' }));
             hasError = true;
         } else if (!validateEmail(formData.email)) {
-            setErrors(prev => ({ ...prev, email: 'Invalid email format' }));
+            setErrorKeys(prev => ({ ...prev, email: 'invalidEmail' }));
             hasError = true;
         }
 
         if (hasError) return;
 
-        // Move to password step
-        setStep('password');
+        // Call API Step 1 to validate email doesn't exist
+        setIsLoading(true);
+        try {
+            const result = await api.signupStep1({
+                first_name: formData.firstName,
+                last_name: formData.lastName,
+                email: formData.email,
+                phone_number: formData.phone || undefined
+            });
+
+            if (result.error) {
+                // Handle specific error messages
+                if (result.error.includes('already registered') || result.error.includes('Email already')) {
+                    setErrorKeys(prev => ({ ...prev, email: 'emailExists' }));
+                } else {
+                    setErrorKeys(prev => ({ ...prev, general: 'signupFailed' }));
+                }
+                return;
+            }
+
+            // Store step1 data for step2
+            setStep1Data(result);
+            setStep('password');
+        } catch (error: unknown) {
+            let errorKey: ErrorKey = 'signupFailed';
+            if (error instanceof Error) {
+                if (error.message.includes('Failed to fetch')) {
+                    errorKey = 'networkError';
+                }
+            }
+            setErrorKeys(prev => ({ ...prev, general: errorKey }));
+        } finally {
+            setIsLoading(false);
+        }
     }, [formData, validateEmail]);
 
     const handlePasswordSubmit = useCallback(async (e: FormEvent) => {
         e.preventDefault();
 
         // Reset errors
-        setErrors(prev => ({ ...prev, password: '', confirmPassword: '', general: '' }));
+        setErrorKeys(prev => ({ ...prev, password: '', confirmPassword: '', general: '' }));
 
-        // Validation
+        // Validation - store keys, not translated strings
         let hasError = false;
 
         if (!formData.password) {
-            setErrors(prev => ({ ...prev, password: 'Password is required' }));
+            setErrorKeys(prev => ({ ...prev, password: 'passwordRequired' }));
             hasError = true;
         } else if (formData.password.length < 8) {
-            setErrors(prev => ({ ...prev, password: 'Password must be at least 8 characters' }));
+            setErrorKeys(prev => ({ ...prev, password: 'passwordTooShort' }));
             hasError = true;
         }
 
         if (formData.password !== formData.confirmPassword) {
-            setErrors(prev => ({ ...prev, confirmPassword: 'Passwords do not match' }));
+            setErrorKeys(prev => ({ ...prev, confirmPassword: 'passwordMismatch' }));
             hasError = true;
         }
 
         if (hasError) return;
 
-        // Real signup
+        // Verify step1Data exists (should have been set by handleInfoSubmit)
+        if (!step1Data?.session_id) {
+            setErrorKeys(prev => ({ ...prev, general: 'sessionExpired' }));
+            setStep('info');
+            return;
+        }
+
+        // Real signup - use signupWithSession to avoid duplicate signupStep1 call
         setIsLoading(true);
 
         try {
-            await signup(formData.firstName, formData.lastName, formData.email, formData.password, formData.phone || undefined);
+            await signupWithSession(
+                step1Data.session_id,
+                formData.firstName,
+                formData.lastName,
+                formData.email,
+                formData.password,
+                formData.phone || undefined,
+                step1Data.temp_data.referrer_id
+            );
             router.push('/dashboard');
         } catch (error: unknown) {
-            let message = tErrors('signupFailed');
+            let errorKey: ErrorKey = 'signupFailed';
 
             if (error instanceof Error) {
-                // Handle specific error types
+                // Handle specific error types - map to error keys
                 if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
-                    message = tErrors('networkError');
+                    errorKey = 'networkError';
                 } else if (error.message.includes('already registered') || error.message.includes('already exists') || error.message.includes('duplicate')) {
-                    message = tErrors('emailExists');
+                    errorKey = 'emailExists';
                 } else if (error.message.includes('invalid email') || error.message.includes('Invalid email')) {
-                    message = tErrors('invalidEmail');
+                    errorKey = 'invalidEmail';
                 } else if (error.message.includes('password') && error.message.includes('weak')) {
-                    message = tErrors('weakPassword');
+                    errorKey = 'weakPassword';
                 } else if (error.message.includes('Too many requests') || error.message.includes('rate_limit')) {
-                    message = tErrors('rateLimited');
-                } else if (error.message) {
-                    message = error.message;
+                    errorKey = 'rateLimited';
                 }
             }
 
-            setErrors(prev => ({ ...prev, general: message }));
+            setErrorKeys(prev => ({ ...prev, general: errorKey }));
         } finally {
             setIsLoading(false);
         }
-    }, [formData, signup, router, tErrors]);
+    }, [formData, step1Data, signupWithSession, router]);
 
     // Step 1: User Info
     if (step === 'info') {
@@ -250,7 +333,7 @@ export function SignupForm() {
                     className="w-full"
                     disabled={isLoading}
                 >
-                    Continue
+                    {t('submit')}
                 </Button>
 
                 {/* Login Link */}
@@ -281,7 +364,7 @@ export function SignupForm() {
                     onClick={() => setStep('info')}
                     className="text-lime-400 hover:text-lime-300 ml-2"
                 >
-                    Change
+                    {t('change')}
                 </button>
             </div>
 
@@ -295,8 +378,8 @@ export function SignupForm() {
             {/* Password */}
             <Input
                 type="password"
-                label="Password"
-                placeholder="Enter password (min 8 characters)"
+                label={t('password')}
+                placeholder={t('passwordPlaceholder')}
                 value={formData.password}
                 onChange={handlePasswordChange}
                 error={errors.password}
@@ -308,8 +391,8 @@ export function SignupForm() {
             {/* Confirm Password */}
             <Input
                 type="password"
-                label="Confirm Password"
-                placeholder="Confirm your password"
+                label={t('confirmPassword')}
+                placeholder={t('confirmPasswordPlaceholder')}
                 value={formData.confirmPassword}
                 onChange={handleConfirmPasswordChange}
                 error={errors.confirmPassword}
@@ -321,7 +404,7 @@ export function SignupForm() {
             {/* Password Requirements */}
             <div className="text-xs text-muted space-y-1">
                 <p className={formData.password.length >= 8 ? 'text-lime-400' : ''}>
-                    {formData.password.length >= 8 ? '✓' : '○'} At least 8 characters
+                    {formData.password.length >= 8 ? '✓' : '○'} {t('passwordHint')}
                 </p>
             </div>
 
@@ -331,7 +414,7 @@ export function SignupForm() {
                 className="w-full"
                 disabled={isLoading}
             >
-                {isLoading ? 'Creating account...' : t('submit')}
+                {isLoading ? t('creatingAccount') : t('submit')}
             </Button>
 
             {/* Back Button */}
@@ -340,7 +423,7 @@ export function SignupForm() {
                 onClick={() => setStep('info')}
                 className="w-full text-center text-sm text-muted hover:text-white transition-colors"
             >
-                ← Back to info
+                {t('backToInfo')}
             </button>
         </form>
     );

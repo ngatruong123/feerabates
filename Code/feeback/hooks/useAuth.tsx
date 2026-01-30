@@ -16,6 +16,7 @@ interface AuthContextType {
     isAuthenticated: boolean
     isEmailVerified: boolean
     signup: (firstName: string, lastName: string, email: string, password: string, phone?: string) => Promise<{ user: User; needsVerification: boolean }>
+    signupWithSession: (sessionId: string, firstName: string, lastName: string, email: string, password: string, phone?: string, referrerId?: string) => Promise<{ user: User; needsVerification: boolean }>
     signin: (email: string, password: string, rememberMe?: boolean) => Promise<User>
     signout: () => void
     resendVerificationEmail: () => Promise<void>
@@ -67,6 +68,51 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             last_name: lastName,
             email,
             phone_number: phone,
+            password,
+            password_confirmation: password
+        })
+
+        if (step2.error) throw new Error(step2.error)
+
+        // Check if email verification is required
+        const needsVerification = step2.needs_verification === true
+
+        if (!needsVerification && step2.access_token) {
+            // Auto-login if email is auto-confirmed
+            api.saveTokens(step2.access_token, step2.refresh_token, true)
+            const newUser = {
+                ...step2.user,
+                full_name: `${firstName} ${lastName}`.trim(),
+                email_verified: true
+            }
+            setUser(newUser)
+            return { user: newUser, needsVerification: false }
+        }
+
+        // Email verification needed
+        return {
+            user: { id: '', email, full_name: `${firstName} ${lastName}`.trim(), email_verified: false },
+            needsVerification: true
+        }
+    }
+
+    // Signup with existing session from step 1 (skips signupStep1 API call)
+    const signupWithSession = async (
+        sessionId: string,
+        firstName: string,
+        lastName: string,
+        email: string,
+        password: string,
+        phone?: string,
+        referrerId?: string
+    ) => {
+        const step2 = await api.signupStep2({
+            session_id: sessionId,
+            first_name: firstName,
+            last_name: lastName,
+            email,
+            phone_number: phone,
+            referrer_id: referrerId,
             password,
             password_confirmation: password
         })
@@ -162,6 +208,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             isAuthenticated: !!user,
             isEmailVerified: user?.email_verified ?? false,
             signup,
+            signupWithSession,
             signin,
             signout,
             resendVerificationEmail,

@@ -402,7 +402,7 @@
     "errors": {
         "networkError": "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối internet và thử lại.",
         "signupFailed": "Đăng ký thất bại. Vui lòng thử lại.",
-        "loginFailed": "Đăng nhập thất bại. Vui lòng thử lại.",
+        "loginFailed": "Mật khẩu hoặc email không đúng. Vui lòng thử lại.",
         "emailExists": "Email này đã được đăng ký. Vui lòng sử dụng email khác hoặc đăng nhập.",
         "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
         "weakPassword": "Mật khẩu quá yếu. Vui lòng sử dụng mật khẩu mạnh hơn với chữ cái, số và ký tự đặc biệt.",
@@ -414,7 +414,8 @@
         "firstNameRequired": "Vui lòng nhập tên",
         "lastNameRequired": "Vui lòng nhập họ",
         "passwordMismatch": "Mật khẩu không khớp",
-        "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự"
+        "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự",
+        "sessionExpired": "Phiên đã hết hạn. Vui lòng quay lại và thử lại."
     },
     "notFound": {
         "title": "Trang không tìm thấy",
@@ -441,6 +442,7 @@
             "rememberMe": "Ghi nhớ đăng nhập",
             "forgotPassword": "Quên mật khẩu?",
             "submit": "Đăng nhập",
+            "loggingIn": "Đang đăng nhập...",
             "noAccount": "Chưa có tài khoản?",
             "signupLink": "Đăng ký ngay",
             "orContinue": "Hoặc tiếp tục với"
@@ -456,10 +458,18 @@
             "emailPlaceholder": "your@email.com",
             "phone": "Số điện thoại",
             "phonePlaceholder": "+84 123 456 789",
+            "password": "Mật khẩu",
+            "passwordPlaceholder": "Nhập mật khẩu (tối thiểu 8 ký tự)",
+            "confirmPassword": "Xác nhận mật khẩu",
+            "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
+            "passwordHint": "Ít nhất 8 ký tự",
             "submit": "Tiếp tục",
+            "creatingAccount": "Đang tạo tài khoản...",
+            "change": "Thay đổi",
+            "backToInfo": "← Quay lại thông tin",
             "hasAccount": "Bạn đã có tài khoản?",
             "loginLink": "Đăng nhập ngay",
-            "emailWarning": "Vui lòng sử dụng địa chỉ email chính xác. Mã xác thực OTP qua email sẽ được gửi sau khi bạn đăng ký.",
+            "emailWarning": "Vui lòng kiểm tra chính xác địa chỉ email. Mã OTP xác nhận giao dịch sẽ được gửi tới email này khi bạn hoàn tất yêu cầu rút tiền.",
             "phoneOptional": "(Tùy chọn)"
         },
         "forgotPassword": {
