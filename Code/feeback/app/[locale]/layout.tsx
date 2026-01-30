@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 import '../globals.css';
 import { Navbar, Footer, ConditionalLayout } from '@/components/layout';
 import { LazyMotion, domAnimation } from '@/lib/motion';
@@ -7,23 +8,6 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { use } from 'react';
 import { AuthProvider } from '@/hooks/useAuth';
-
-// Modern fintech fonts - Plus Jakarta Sans + Space Grotesk
-const plusJakarta = Plus_Jakarta_Sans({
-    subsets: ['latin', 'vietnamese'],
-    display: 'swap',
-    variable: '--font-sans',
-    preload: true,
-    weight: ['400', '500', '600', '700', '800'],
-});
-
-const spaceGrotesk = Space_Grotesk({
-    subsets: ['latin', 'vietnamese'],
-    display: 'swap',
-    variable: '--font-display',
-    preload: true,
-    weight: ['400', '500', '600', '700'],
-});
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gleaming-begonia-816c08.netlify.app';
 
@@ -118,7 +102,7 @@ export default function LocaleLayout({
     const messagesPromise = getMessages({ locale });
 
     return (
-        <html lang={locale} className={`${plusJakarta.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+        <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
             <head>
                 {/* DNS prefetch for API calls */}
                 <link rel="dns-prefetch" href="https://qxjwxnzmwolqyhcxwsfl.supabase.co" />

@@ -33,8 +33,8 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-                display: ['var(--font-display)', 'Space Grotesk', 'system-ui', 'sans-serif'],
+                sans: ['var(--font-geist-sans)', 'Geist', 'system-ui', 'sans-serif'],
+                mono: ['var(--font-geist-mono)', 'Geist Mono', 'Consolas', 'monospace'],
             },
             borderRadius: {
                 lg: '12px',
