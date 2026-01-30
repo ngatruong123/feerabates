@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Bell, Check, CheckCheck, ArrowLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { getNotifications, markNotificationRead, markAllNotificationsRead } from '@/lib/api';
 import type { Notification } from '@/types/notification';

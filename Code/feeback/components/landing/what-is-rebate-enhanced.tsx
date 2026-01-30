@@ -14,8 +14,8 @@ export function WhatIsRebateEnhanced() {
         <section className="relative py-28 overflow-hidden">
             {/* Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-lime-400/5 to-transparent" />
-            <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-lime-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-lime-500/10 rounded-full blur-2xl" />
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-2xl" />
 
             <div className="container mx-auto px-4 relative z-10">
                 {/* Header */}
@@ -86,7 +86,7 @@ export function WhatIsRebateEnhanced() {
                         <GlassCard className="p-8 border-lime-400/30 relative overflow-hidden h-full">
                             {/* Lime accent with glow */}
                             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-lime-400 to-green-500" />
-                            <div className="absolute -top-20 -right-20 w-40 h-40 bg-lime-400/20 rounded-full blur-3xl" />
+                            <div className="absolute -top-20 -right-20 w-40 h-40 bg-lime-400/20 rounded-full blur-2xl" />
 
                             <div className="flex items-center gap-3 mb-6">
                                 <div className="w-12 h-12 rounded-full bg-lime-400/20 flex items-center justify-center">

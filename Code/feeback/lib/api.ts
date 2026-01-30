@@ -553,7 +553,7 @@ export async function getAdminSettings() {
     return res.json()
 }
 
-export async function updateAdminSetting(key: string, value: any) {
+export async function updateAdminSetting(key: string, value: unknown) {
     const token = getToken()
     const res = await fetch(`${BASE_URL}/admin-settings`, {
         method: 'PUT',

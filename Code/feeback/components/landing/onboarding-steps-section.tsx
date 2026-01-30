@@ -68,8 +68,8 @@ export function OnboardingStepsSection() {
         <section className="relative py-28 overflow-hidden">
             {/* Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-lime-400/5 to-transparent" />
-            <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-lime-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-lime-500/10 rounded-full blur-2xl" />
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-2xl" />
 
             <div className="container mx-auto px-4 relative z-10">
                 {/* Header */}

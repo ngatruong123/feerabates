@@ -30,8 +30,8 @@ export function InteractiveCalculator() {
     return (
         <GlassCard className="p-6 sm:p-8 space-y-6 relative overflow-hidden border-white/10">
             {/* Decorative Background Elements */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-lime-400/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-400/5 rounded-full blur-3xl" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-lime-400/5 rounded-full blur-2xl" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-400/5 rounded-full blur-2xl" />
 
             {/* Header */}
             <div className="text-center space-y-3 relative z-10">

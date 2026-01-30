@@ -53,6 +53,7 @@ export function Button({
 
     return (
         <button
+            type="button"
             className={cn(buttonVariants({ variant, size }), className)}
             {...props}
         >

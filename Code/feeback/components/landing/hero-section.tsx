@@ -1,10 +1,37 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { InteractiveCalculator } from '@/components/landing/interactive-calculator';
 import { CheckCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+
+// Lazy load calculator - heavy component with slider, animations, exchange logos
+// Using ssr: false since it requires client-side interactivity
+const InteractiveCalculator = dynamic(
+    () => import('@/components/landing/interactive-calculator').then(mod => ({ default: mod.InteractiveCalculator })),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm animate-pulse">
+                <div className="space-y-6">
+                    <div className="text-center space-y-3">
+                        <div className="w-16 h-16 rounded-2xl bg-white/10 mx-auto" />
+                        <div className="h-8 bg-white/10 rounded w-3/4 mx-auto" />
+                        <div className="h-4 bg-white/10 rounded w-1/2 mx-auto" />
+                    </div>
+                    <div className="h-12 bg-white/10 rounded-lg" />
+                    <div className="grid grid-cols-4 gap-2">
+                        {[...Array(8)].map((_, i) => (
+                            <div key={i} className="h-14 bg-white/10 rounded-lg" />
+                        ))}
+                    </div>
+                    <div className="h-24 bg-white/10 rounded-lg" />
+                </div>
+            </div>
+        )
+    }
+);
 
 export function HeroSection() {
     const t = useTranslations('hero');

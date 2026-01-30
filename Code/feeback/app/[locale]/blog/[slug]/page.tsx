@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { GlassCard } from '@/components/ui/glass-card';
 import { useTranslations } from 'next-intl';
 import ReactMarkdown from 'react-markdown';
-import { motion } from 'framer-motion';
+import { motion } from '@/lib/motion';
 
 // Custom components for ReactMarkdown
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

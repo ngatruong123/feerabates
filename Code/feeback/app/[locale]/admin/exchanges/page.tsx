@@ -106,9 +106,7 @@ export default function AdminExchangesPage() {
         setDeleteConfirmId(null);
         setDeleting(id);
         try {
-            console.log('Deleting exchange:', id);
             const res = await api.deleteAdminExchange(id);
-            console.log('Delete response:', res);
             if (res.error) throw new Error(res.error);
             await fetchExchanges();
         } catch (err) {

@@ -34,8 +34,8 @@ export function FaqSection() {
             </motion.div>
 
             {/* Floating Gradient Orbs */}
-            <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-2xl" />
+            <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-2xl" />
 
             <div className="container mx-auto px-4 relative z-10">
                 {/* Split Layout: Left 40% Info, Right 60% Accordion */}
