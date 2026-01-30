@@ -68,13 +68,13 @@ deploy_gcp_staging:
   script:
     - |
       ssh $VM_USER@$VM_HOST << 'ENDSSH'
-        cd ~/feeback-staging
+        cd ~/feerebates-staging
         git fetch origin
         git checkout $CI_COMMIT_REF_NAME
         git pull origin $CI_COMMIT_REF_NAME
         npm install
         npm run build
-        pm2 restart feeback-staging || pm2 start npm --name "feeback-staging" -- start
+        pm2 restart feerebates-staging || pm2 start npm --name "feerebates-staging" -- start
       ENDSSH
   environment:
     name: staging
@@ -99,7 +99,7 @@ deploy_gcp_production:
   script:
     - |
       ssh $VM_USER@$VM_HOST << 'ENDSSH'
-        cd ~/feeback
+        cd ~/feerebates
         git pull origin master
         npm install
         npm run build

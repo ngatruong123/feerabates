@@ -10,9 +10,9 @@ async function testEmail() {
 
     try {
         const { data, error } = await resend.emails.send({
-            from: 'FeeBack <onboarding@resend.dev>', // Use resend.dev for testing
+            from: 'FeeRebates <onboarding@resend.dev>', // Use resend.dev for testing
             to: ['delivered@resend.dev'], // Resend test email
-            subject: '✅ FeeBack Email Test',
+            subject: '✅ FeeRebates Email Test',
             html: `
 <!DOCTYPE html>
 <html>
@@ -28,13 +28,13 @@ async function testEmail() {
 </head>
 <body>
     <div class="container">
-        <div class="logo">FeeBack</div>
+        <div class="logo">FeeRebates</div>
         <div class="title">🎉 Email Test Successful!</div>
-        <p>This is a test email from FeeBack notification system.</p>
+        <p>This is a test email from FeeRebates notification system.</p>
         <div class="amount">$100.00 USDT</div>
         <p>If you see this email, your Resend integration is working perfectly!</p>
         <div class="footer">
-            © 2026 FeeBack. All rights reserved.
+            © 2026 FeeRebates. All rights reserved.
         </div>
     </div>
 </body>

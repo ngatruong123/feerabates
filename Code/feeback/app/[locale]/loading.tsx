@@ -8,7 +8,7 @@ export default function Loading() {
                         <span className="text-black font-bold text-2xl">F</span>
                     </div>
                     <span className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                        FeeBack
+                        FeeRebates
                     </span>
                 </div>
 

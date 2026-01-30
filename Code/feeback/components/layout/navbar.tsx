@@ -51,7 +51,7 @@ export function Navbar() {
                                 <span className="text-black font-bold text-lg">F</span>
                             </div>
                             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                                FeeBack
+                                FeeRebates
                             </span>
                         </div>
                     </Link>

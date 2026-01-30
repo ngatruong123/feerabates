@@ -76,7 +76,7 @@ export function DashboardSidebar() {
                                 <span className="text-black font-bold text-xl">F</span>
                             </div>
                             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                                FeeBack
+                                FeeRebates
                             </span>
                         </Link>
 

@@ -1,4 +1,4 @@
-// FeeBack API Client - Complete Implementation with Remember Me support
+// FeeRebates API Client - Complete Implementation with Remember Me support
 const BASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL + '/functions/v1'
 const API_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 

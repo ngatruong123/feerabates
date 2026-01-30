@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import '../globals.css';
 import { Navbar, Footer, ConditionalLayout } from '@/components/layout';
 import { LazyMotion, domAnimation } from '@/lib/motion';
@@ -8,19 +8,21 @@ import { getMessages } from 'next-intl/server';
 import { use } from 'react';
 import { AuthProvider } from '@/hooks/useAuth';
 
-// Optimize fonts with next/font - eliminates render-blocking requests
-const inter = Inter({
+// Modern fintech fonts - Plus Jakarta Sans + Space Grotesk
+const plusJakarta = Plus_Jakarta_Sans({
     subsets: ['latin', 'vietnamese'],
     display: 'swap',
-    variable: '--font-inter',
+    variable: '--font-sans',
     preload: true,
+    weight: ['400', '500', '600', '700', '800'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-    subsets: ['latin'],
+const spaceGrotesk = Space_Grotesk({
+    subsets: ['latin', 'vietnamese'],
     display: 'swap',
-    variable: '--font-mono',
-    preload: false, // Secondary font, don't preload
+    variable: '--font-display',
+    preload: true,
+    weight: ['400', '500', '600', '700'],
 });
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gleaming-begonia-816c08.netlify.app';
@@ -28,8 +30,8 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gleaming-begonia-8
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
     title: {
-        default: 'FeeBack - Track Every Fee, Maximize Every Rebate',
-        template: '%s | FeeBack',
+        default: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
+        template: '%s | FeeRebates',
     },
     description: 'The only crypto rebate platform with real-time analytics, transparent calculations, and automatic sync. Get up to 40% of your trading fees back from Binance, OKX, Bybit, and more.',
     keywords: [
@@ -43,9 +45,9 @@ export const metadata: Metadata = {
         'hoàn phí giao dịch',
         'hoàn phí crypto',
     ],
-    authors: [{ name: 'FeeBack Team' }],
-    creator: 'FeeBack',
-    publisher: 'FeeBack',
+    authors: [{ name: 'FeeRebates Team' }],
+    creator: 'FeeRebates',
+    publisher: 'FeeRebates',
     formatDetection: {
         email: false,
         address: false,
@@ -56,24 +58,24 @@ export const metadata: Metadata = {
         locale: 'en_US',
         alternateLocale: 'vi_VN',
         url: BASE_URL,
-        siteName: 'FeeBack',
-        title: 'FeeBack - Track Every Fee, Maximize Every Rebate',
+        siteName: 'FeeRebates',
+        title: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
         description: 'Get up to 40% of your trading fees back from top crypto exchanges. Real-time tracking, transparent calculations, automatic payouts.',
         images: [
             {
                 url: '/og-image.png',
                 width: 1200,
                 height: 630,
-                alt: 'FeeBack - Crypto Rebate Platform',
+                alt: 'FeeRebates - Crypto Rebate Platform',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FeeBack - Track Every Fee, Maximize Every Rebate',
+        title: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
         description: 'Get up to 40% of your trading fees back from top crypto exchanges.',
         images: ['/og-image.png'],
-        creator: '@feeback',
+        creator: '@feerebates',
     },
     robots: {
         index: true,
@@ -116,7 +118,7 @@ export default function LocaleLayout({
     const messagesPromise = getMessages({ locale });
 
     return (
-        <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+        <html lang={locale} className={`${plusJakarta.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
             <head>
                 {/* DNS prefetch for API calls */}
                 <link rel="dns-prefetch" href="https://qxjwxnzmwolqyhcxwsfl.supabase.co" />

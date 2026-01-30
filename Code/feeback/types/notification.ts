@@ -1,4 +1,4 @@
-// Notification Types for FeeBack
+// Notification Types for FeeRebates
 
 export type NotificationType =
     | 'withdrawal_approved'

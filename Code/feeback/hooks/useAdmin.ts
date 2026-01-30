@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import * as api from '@/lib/api';
 
 // Fallback admin emails for backwards compatibility
-const ADMIN_EMAILS = ['admin@feeback.io', 'ngatruong@gmail.com'];
+const ADMIN_EMAILS = ['admin@feerebates.io', 'ngatruong@gmail.com'];
 
 export function useAdmin() {
     const [isAdmin, setIsAdmin] = useState(false);

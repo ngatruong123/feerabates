@@ -44,7 +44,7 @@ export default function ReferralsPage() {
         if (navigator.share && referralLink) {
             try {
                 await navigator.share({
-                    title: 'Join FeeBack',
+                    title: 'Join FeeRebates',
                     text: 'Get cashback on your crypto trading fees!',
                     url: referralLink,
                 });

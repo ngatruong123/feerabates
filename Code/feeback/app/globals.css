@@ -6,6 +6,8 @@
   body {
     @apply bg-black text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: 0.01em;
+    /* Prevent letters from appearing too close */
     /* Enhanced aurora background with neon glows */
     background-image:
       radial-gradient(circle at 20% 10%, oklch(65% 0.18 210 / 0.12), transparent 40%),

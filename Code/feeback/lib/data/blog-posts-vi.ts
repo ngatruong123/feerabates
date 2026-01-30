@@ -34,11 +34,11 @@ Hãy nghĩ về nó như phần thưởng trung thành cho hoạt động giao d
 
 ## Cách Hoàn Phí Crypto Hoạt Động
 
-Hệ thống hoàn phí hoạt động thông qua quan hệ đối tác giới thiệu giữa các nền tảng như FeeBack và các sàn giao dịch lớn. Đây là quy trình chi tiết:
+Hệ thống hoàn phí hoạt động thông qua quan hệ đối tác giới thiệu giữa các nền tảng như FeeRebates và các sàn giao dịch lớn. Đây là quy trình chi tiết:
 
 ### Bước 1: Đăng Ký Với Nền Tảng Hoàn Phí
 
-Đầu tiên, bạn tạo tài khoản miễn phí với nền tảng theo dõi hoàn phí như FeeBack. Nền tảng này hoạt động như trung gian theo dõi giao dịch của bạn và tính toán hoàn phí.
+Đầu tiên, bạn tạo tài khoản miễn phí với nền tảng theo dõi hoàn phí như FeeRebates. Nền tảng này hoạt động như trung gian theo dõi giao dịch của bạn và tính toán hoàn phí.
 
 ### Bước 2: Liên Kết Tài Khoản Sàn
 
@@ -52,7 +52,7 @@ Tiếp tục giao dịch chính xác như bạn luôn làm. Không có thay đ�
 
 ### Bước 4: Nhận Hoàn Phí Tự Động
 
-Dựa trên khối lượng giao dịch của bạn, hoàn phí được tính toán và cộng vào tài khoản FeeBack của bạn. Hầu hết các nền tảng xử lý hoàn phí hàng ngày hoặc hàng tuần, và bạn có thể rút bất cứ lúc nào.
+Dựa trên khối lượng giao dịch của bạn, hoàn phí được tính toán và cộng vào tài khoản FeeRebates của bạn. Hầu hết các nền tảng xử lý hoàn phí hàng ngày hoặc hàng tuần, và bạn có thể rút bất cứ lúc nào.
 
 ## Ví Dụ Thực Tế: Tiết Kiệm Hàng Tháng
 
@@ -130,11 +130,11 @@ Dù bạn là day trader, swing trader, hay nhà đầu tư dài hạn, hoàn ph
 
 Sau khi thiết lập, hoàn phí được theo dõi và cộng tự động. Bạn không cần làm gì—chỉ cần giao dịch bình thường.
 
-## Bắt Đầu Với FeeBack
+## Bắt Đầu Với FeeRebates
 
 Sẵn sàng bắt đầu nhận hoàn phí từ giao dịch crypto của bạn? Đây là cách bắt đầu:
 
-1. **Tạo tài khoản FeeBack miễn phí** (chỉ mất 2 phút)
+1. **Tạo tài khoản FeeRebates miễn phí** (chỉ mất 2 phút)
 2. **Chọn sàn của bạn** (Binance, OKX, Bybit, hoặc khác)
 3. **Liên kết tài khoản** sử dụng mã giới thiệu của chúng tôi
 4. **Bắt đầu giao dịch** và xem hoàn phí tích lũy
@@ -152,7 +152,7 @@ Bắt đầu nhận hoàn phí hôm nay và giữ nhiều lợi nhuận hơn—t
         category: 'Hướng Dẫn',
         tags: ['crypto', 'hoàn phí', 'giao dịch'],
         author: {
-            name: 'FeeBack Team',
+            name: 'FeeRebates Team',
             avatar: '/team/feedback-avatar.png'
         },
         publishedAt: '2026-01-15',
@@ -266,7 +266,7 @@ Chiến lược thông minh nhất? Sử dụng cả hai sàn:
 1. **OKX làm chính** cho hoàn phí tối đa và giao dịch futures
 2. **Binance cho các cặp cụ thể** không có trên OKX hoặc cần thanh khoản sâu
 
-Bằng cách sử dụng FeeBack, bạn có thể theo dõi hoàn phí từ cả hai sàn trong một dashboard, tối đa hóa tiết kiệm trên tất cả hoạt động giao dịch của bạn.
+Bằng cách sử dụng FeeRebates, bạn có thể theo dõi hoàn phí từ cả hai sàn trong một dashboard, tối đa hóa tiết kiệm trên tất cả hoạt động giao dịch của bạn.
 
 ## Kết Luận
 
@@ -274,12 +274,12 @@ Bằng cách sử dụng FeeBack, bạn có thể theo dõi hoàn phí từ cả
 
 Chênh lệch hoàn phí 5% có vẻ nhỏ, nhưng qua một năm giao dịch tích cực, nó cộng dồn thành tiền thật. Đối với trader giao dịch $200K khối lượng hàng tháng, OKX tiết kiệm thêm $120/năm—không thay đổi cuộc sống, nhưng chắc chắn đáng với zero effort cần thiết để nhận.
 
-Nhớ rằng: Sàn tốt nhất là sàn bạn sử dụng thường xuyên với chương trình hoàn phí được kích hoạt. Đừng để tiền trên bàn—bắt đầu nhận hoàn phí hôm nay với FeeBack.`,
+Nhớ rằng: Sàn tốt nhất là sàn bạn sử dụng thường xuyên với chương trình hoàn phí được kích hoạt. Đừng để tiền trên bàn—bắt đầu nhận hoàn phí hôm nay với FeeRebates.`,
         thumbnail: '/blog/binance-vs-okx.jpg',
         category: 'So Sánh',
         tags: ['binance', 'okx', 'so sánh'],
         author: {
-            name: 'FeeBack Team',
+            name: 'FeeRebates Team',
             avatar: '/team/feedback-avatar.png'
         },
         publishedAt: '2026-01-12',
@@ -472,7 +472,7 @@ Phần tốt nhất? Hầu hết các tối ưu này là nhiệm vụ thiết l�
         category: 'Mẹo',
         tags: ['tiết kiệm', 'phí', 'tối ưu hóa'],
         author: {
-            name: 'FeeBack Team',
+            name: 'FeeRebates Team',
             avatar: '/team/feedback-avatar.png'
         },
         publishedAt: '2026-01-10',

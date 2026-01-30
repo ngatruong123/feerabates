@@ -42,7 +42,7 @@ const jsonLd = {
         {
             '@type': 'Organization',
             '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
-            name: 'FeeBack',
+            name: 'FeeRebates',
             url: 'https://gleaming-begonia-816c08.netlify.app',
             logo: {
                 '@type': 'ImageObject',
@@ -52,13 +52,13 @@ const jsonLd = {
                 'https://twitter.com/feeback',
                 'https://github.com/feeback',
             ],
-            description: 'FeeBack - The leading crypto rebate platform helping traders get back up to 40% of their trading fees.',
+            description: 'FeeRebates - The leading crypto rebate platform helping traders get back up to 40% of their trading fees.',
         },
         {
             '@type': 'WebSite',
             '@id': 'https://gleaming-begonia-816c08.netlify.app/#website',
             url: 'https://gleaming-begonia-816c08.netlify.app',
-            name: 'FeeBack',
+            name: 'FeeRebates',
             publisher: {
                 '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
             },
@@ -68,7 +68,7 @@ const jsonLd = {
             '@type': 'WebPage',
             '@id': 'https://gleaming-begonia-816c08.netlify.app/#webpage',
             url: 'https://gleaming-begonia-816c08.netlify.app',
-            name: 'FeeBack - Track Every Fee, Maximize Every Rebate',
+            name: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
             isPartOf: {
                 '@id': 'https://gleaming-begonia-816c08.netlify.app/#website',
             },

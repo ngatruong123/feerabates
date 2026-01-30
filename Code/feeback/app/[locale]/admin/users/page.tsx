@@ -204,7 +204,7 @@ export default function AdminUsersPage() {
         <AdminLayout>
             <div className="space-y-6">
                 {/* Header */}
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="flex items-center gap-4">
                         <Link
                             href="/admin"
@@ -213,8 +213,8 @@ export default function AdminUsersPage() {
                             <ArrowLeft className="w-5 h-5" />
                         </Link>
                         <div>
-                            <h1 className="text-2xl font-bold flex items-center gap-2">
-                                <Users className="w-6 h-6 text-lime-400" />
+                            <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2">
+                                <Users className="w-5 sm:w-6 h-5 sm:h-6 text-lime-400" />
                                 {t('users.title')}
                             </h1>
                             <p className="text-muted text-sm">
@@ -224,16 +224,16 @@ export default function AdminUsersPage() {
                     </div>
                     <button
                         onClick={handleAddClick}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-500/20 text-lime-400 hover:bg-lime-500/30 transition-colors"
+                        className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-lime-500/20 text-lime-400 hover:bg-lime-500/30 transition-colors w-full sm:w-auto"
                     >
                         <UserPlus className="w-4 h-4" />
-                        Thêm Người Dùng
+                        <span className="sm:inline">Thêm Người Dùng</span>
                     </button>
                 </div>
 
                 {/* Search */}
-                <form onSubmit={handleSearch} className="flex gap-3">
-                    <div className="relative flex-1 max-w-md">
+                <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+                    <div className="relative flex-1">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" />
                         <input
                             type="text"
@@ -245,7 +245,7 @@ export default function AdminUsersPage() {
                     </div>
                     <button
                         type="submit"
-                        className="px-4 py-2.5 rounded-lg bg-lime-400/20 text-lime-400 hover:bg-lime-400/30 transition-colors"
+                        className="px-4 py-2.5 rounded-lg bg-lime-400/20 text-lime-400 hover:bg-lime-400/30 transition-colors w-full sm:w-auto"
                     >
                         Tìm Kiếm
                     </button>
@@ -269,7 +269,7 @@ export default function AdminUsersPage() {
                 )}
 
                 {/* Users Table */}
-                <div className="bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+                <div className="bg-white/5 rounded-xl border border-white/10 overflow-x-auto">
                     {loading ? (
                         <div className="flex items-center justify-center py-12">
                             <Loader2 className="w-8 h-8 animate-spin text-lime-400" />
@@ -279,7 +279,7 @@ export default function AdminUsersPage() {
                     ) : (
                         <>
                             {/* Table Header */}
-                            <div className="grid grid-cols-12 gap-4 p-4 border-b border-white/10 bg-white/5 text-sm text-muted font-medium">
+                            <div className="grid grid-cols-12 gap-4 p-4 border-b border-white/10 bg-white/5 text-sm text-muted font-medium min-w-[800px]">
                                 <div className="col-span-4">{t('users.name')}</div>
                                 <div className="col-span-2 text-center">{t('users.balance')}</div>
                                 <div className="col-span-2 text-center">Vai Trò</div>
@@ -292,7 +292,7 @@ export default function AdminUsersPage() {
                                 <Link
                                     key={user.id}
                                     href={`/admin/users/${user.id}`}
-                                    className="grid grid-cols-12 gap-4 p-4 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer"
+                                    className="grid grid-cols-12 gap-4 p-4 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer min-w-[800px]"
                                 >
                                     <div className="col-span-4 flex items-center gap-3">
                                         <div className={`w-10 h-10 rounded-full flex items-center justify-center ${user.is_admin

@@ -1,4 +1,4 @@
-// TypeScript Types for FeeBack API
+// TypeScript Types for FeeRebates API
 
 // ===== AUTH TYPES =====
 export interface SignupStep1Request {

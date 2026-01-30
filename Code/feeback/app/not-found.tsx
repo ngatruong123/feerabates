@@ -52,7 +52,7 @@ export default function NotFound() {
                         {/* Additional Help */}
                         <p className="text-white/40 text-sm pt-6">
                             Cần trợ giúp?{' '}
-                            <a href="mailto:support@feeback.io" className="text-lime-400 hover:underline">
+                            <a href="mailto:support@feerebates.io" className="text-lime-400 hover:underline">
                                 Liên hệ hỗ trợ
                             </a>
                         </p>
