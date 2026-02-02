@@ -33,7 +33,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 45,
             referralCode: 'FEEBACK',
             registerUrl: 'https://binance.com',
-            guideUrl: '/guides/binance'
+            guideUrl: '/exchanges/binance'
         },
         {
             id: 'okx',
@@ -43,7 +43,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 45,
             referralCode: 'FEEBACK',
             registerUrl: 'https://okx.com',
-            guideUrl: '/guides/okx'
+            guideUrl: '/exchanges/okx'
         },
         {
             id: 'bybit',
@@ -53,7 +53,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 45,
             referralCode: 'FEEBACK',
             registerUrl: 'https://bybit.com',
-            guideUrl: '/guides/bybit'
+            guideUrl: '/exchanges/bybit'
         },
         {
             id: 'bingx',
@@ -63,7 +63,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 45,
             referralCode: 'FEEBACK',
             registerUrl: 'https://bingx.com',
-            guideUrl: '/guides/bingx'
+            guideUrl: '/exchanges/bingx'
         },
         {
             id: 'mexc',
@@ -73,7 +73,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 45,
             referralCode: 'FEEBACK',
             registerUrl: 'https://mexc.com',
-            guideUrl: '/guides/mexc'
+            guideUrl: '/exchanges/mexc'
         },
         {
             id: 'bitget',
@@ -83,7 +83,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 40,
             referralCode: 'FEEBACK',
             registerUrl: 'https://bitget.com',
-            guideUrl: '/guides/bitget'
+            guideUrl: '/exchanges/bitget'
         },
         {
             id: 'kucoin',
@@ -93,7 +93,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             totalRebate: 40,
             referralCode: 'FEEBACK',
             registerUrl: 'https://kucoin.com',
-            guideUrl: '/guides/kucoin'
+            guideUrl: '/exchanges/kucoin'
         }
     ],
     dex: [],
