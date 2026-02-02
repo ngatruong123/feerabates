@@ -118,7 +118,6 @@ export function WhatIsRebateEnhanced() {
                                     }}
                                     transition={{
                                         duration: 3,
-                                        repeat: Infinity,
                                         ease: "easeInOut"
                                     }}
                                 >
@@ -202,7 +201,7 @@ export function WhatIsRebateEnhanced() {
 
                 {/* CTA */}
                 <div className="text-center">
-                    <Button size="lg" className="btn-neon-gradient group text-lg px-8 py-6">
+                    <Button size="lg" href="/signup" className="btn-neon-gradient group text-lg px-8 py-6">
                         <DollarSign className="w-6 h-6 mr-2" />
                         {t('cta')}
                         <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />

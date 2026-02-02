@@ -62,7 +62,7 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
                 <div className="hidden lg:flex flex-col items-center justify-center text-center space-y-8">
                     {/* Mascot with Glow Effect */}
                     <div className="relative">
-                        <div className="absolute inset-0 bg-gradient-to-r from-lime-400/20 to-cyan-400/20 blur-3xl animate-pulse" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-lime-400/20 to-cyan-400/20 blur-2xl" />
                         <div className={cn(
                             "relative w-64 h-64 rounded-full",
                             "bg-gradient-to-br from-lime-400/10 to-cyan-400/10",

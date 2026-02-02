@@ -28,7 +28,7 @@ export function FaqSection() {
             <motion.div
                 className="absolute text-[160px] font-bold text-lime-400 opacity-[0.03] right-10 top-20 select-none pointer-events-none leading-none hidden lg:block"
                 animate={{ opacity: [0.02, 0.05, 0.02] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 4, ease: "easeInOut" }}
             >
                 FAQ
             </motion.div>
@@ -63,7 +63,6 @@ export function FaqSection() {
                                 }}
                                 transition={{
                                     duration: 2,
-                                    repeat: Infinity,
                                     ease: "easeInOut"
                                 }}
                             />

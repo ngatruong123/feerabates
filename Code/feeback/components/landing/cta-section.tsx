@@ -17,12 +17,12 @@ export function CTASection() {
                         'linear-gradient(135deg, rgba(163, 255, 0, 0.1) 0%, rgba(168, 85, 247, 0.1) 50%, rgba(93, 212, 221, 0.1) 100%)'
                     ]
                 }}
-                transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 10, ease: 'linear' }}
             />
 
             {/* Floating orbs */}
-            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyan-500/20 rounded-full blur-2xl animate-pulse" />
-            <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-lime-500/20 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }} />
+            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyan-500/20 rounded-full blur-2xl" />
+            <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-lime-500/20 rounded-full blur-2xl" />
 
             <div className="container mx-auto px-4 relative z-10">
                 <div className="max-w-4xl mx-auto text-center">
@@ -68,7 +68,7 @@ export function CTASection() {
                         transition={{ delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-4 justify-center"
                     >
-                        <Button size="lg" href="/register" className="btn-neon-gradient text-lg px-8 py-6 relative group">
+                        <Button size="lg" href="/signup" className="btn-neon-gradient text-lg px-8 py-6 relative group">
                             <span className="flex items-center gap-2">
                                 Get Started Free
                                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

@@ -190,7 +190,7 @@ export function InteractiveCalculator() {
             </div>
 
             {/* CTA */}
-            <Button className="w-full btn-neon-gradient text-base" size="lg" href="/register">
+            <Button className="w-full btn-neon-gradient text-base" size="lg" href="/signup">
                 {t('ctaButton')}
             </Button>
         </GlassCard>

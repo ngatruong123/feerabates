@@ -203,7 +203,7 @@ export default function CryptoRebatesPage() {
                                 {t('ctaSubtitle')}
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Link href="/register">
+                                <Link href="/signup">
                                     <Button size="lg" className="btn-neon-gradient w-full sm:w-auto">
                                         {t('ctaButton1')}
                                     </Button>

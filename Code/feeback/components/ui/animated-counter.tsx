@@ -20,11 +20,21 @@ export function AnimatedCounter({
     className,
     formatCompact = false
 }: AnimatedCounterProps) {
+    // Use state that matches server render initially
     const [displayValue, setDisplayValue] = useState(value);
+    const [isClient, setIsClient] = useState(false);
     const previousValue = useRef(value);
     const animationRef = useRef<number | null>(null);
 
+    // Mark when we're on client after hydration
     useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    useEffect(() => {
+        // Don't animate until hydration is complete
+        if (!isClient) return;
+
         const startValue = previousValue.current;
         const endValue = value;
         const duration = 500; // 500ms animation
@@ -57,7 +67,7 @@ export function AnimatedCounter({
                 cancelAnimationFrame(animationRef.current);
             }
         };
-    }, [value]);
+    }, [value, isClient]);
 
     const formatValue = (val: number) => {
         if (formatCompact) {
@@ -71,7 +81,7 @@ export function AnimatedCounter({
     };
 
     return (
-        <span className={cn('font-mono font-semibold', className)}>
+        <span className={cn('font-mono font-semibold', className)} suppressHydrationWarning>
             {prefix}{formatValue(displayValue)}{suffix}
         </span>
     );

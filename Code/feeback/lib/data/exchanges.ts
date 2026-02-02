@@ -11,6 +11,7 @@ export interface ExchangeData {
     description: string;
     features: string[];
     referralCode: string;
+    registerUrl: string; // Exchange affiliate registration URL
 }
 
 export const EXCHANGES: Record<string, ExchangeData> = {
@@ -24,7 +25,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'World\'s largest crypto exchange by trading volume',
         features: ['Spot Trading', 'Futures', 'Margin', 'P2P'],
-        referralCode: 'FEEDBACK40'
+        referralCode: 'FEEDBACK40',
+        registerUrl: 'https://www.binance.com/register?ref=FEEDBACK40'
     },
     okx: {
         slug: 'okx',
@@ -36,7 +38,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'Leading global crypto exchange with advanced trading tools',
         features: ['Spot', 'Derivatives', 'Copy Trading', 'Earn'],
-        referralCode: 'FEEDBACK45'
+        referralCode: 'FEEDBACK45',
+        registerUrl: 'https://www.okx.com/join/FEEDBACK45'
     },
     bybit: {
         slug: 'bybit',
@@ -48,7 +51,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'Fast-growing derivatives exchange',
         features: ['Futures', 'Options', 'Spot', 'Copy Trading'],
-        referralCode: 'FEEDBACK42'
+        referralCode: 'FEEDBACK42',
+        registerUrl: 'https://www.bybit.com/register?affiliate_id=FEEDBACK42'
     },
     bingx: {
         slug: 'bingx',
@@ -60,7 +64,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'Social trading platform with copy trading',
         features: ['Copy Trading', 'Futures', 'Spot', 'Grid Bot'],
-        referralCode: 'FEEDBACK50'
+        referralCode: 'FEEDBACK50',
+        registerUrl: 'https://bingx.com/invite/FEEDBACK50'
     },
     mexc: {
         slug: 'mexc',
@@ -72,7 +77,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'Exchange with extensive altcoin selection',
         features: ['Spot', 'Futures', 'Launchpad', 'Staking'],
-        referralCode: 'FEEDBACK45'
+        referralCode: 'FEEDBACK45',
+        registerUrl: 'https://www.mexc.com/register?inviteCode=FEEDBACK45'
     },
     bitget: {
         slug: 'bitget',
@@ -84,7 +90,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'Leading copy trading exchange',
         features: ['Copy Trading', 'Futures', 'Spot', 'P2P'],
-        referralCode: 'FEEDBACK48'
+        referralCode: 'FEEDBACK48',
+        registerUrl: 'https://www.bitget.com/register?referralCode=FEEDBACK48'
     },
     kucoin: {
         slug: 'kucoin',
@@ -96,7 +103,8 @@ export const EXCHANGES: Record<string, ExchangeData> = {
         category: 'cex',
         description: 'People\'s Exchange with diverse crypto offerings',
         features: ['Spot', 'Futures', 'Staking', 'Trading Bot'],
-        referralCode: 'FEEDBACK40'
+        referralCode: 'FEEDBACK40',
+        registerUrl: 'https://www.kucoin.com/r/FEEDBACK40'
     }
 };
 

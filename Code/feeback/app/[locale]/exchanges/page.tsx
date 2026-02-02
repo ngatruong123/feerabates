@@ -162,10 +162,12 @@ function ExchangeRow({ exchange }: { exchange: ExchangeData }) {
                             <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                     </Link>
-                    <Button size="sm" className="flex-1 btn-neon-gradient">
-                        {t('registerButton')}
-                        <ExternalLink className="w-4 h-4 ml-1" />
-                    </Button>
+                    <a href={exchange.registerUrl} target="_blank" rel="noopener noreferrer" className="flex-1">
+                        <Button size="sm" className="w-full btn-neon-gradient">
+                            {t('registerButton')}
+                            <ExternalLink className="w-4 h-4 ml-1" />
+                        </Button>
+                    </a>
                 </div>
             </div>
         </GlassCard>

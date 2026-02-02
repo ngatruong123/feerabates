@@ -193,7 +193,7 @@ export default function BlogPostPage() {
             <section className="relative pt-8 pb-16 overflow-hidden">
                 {/* Background Effects */}
                 <div className="absolute inset-0 bg-gradient-to-b from-lime-400/5 via-cyan-400/5 to-transparent pointer-events-none" />
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-radial from-lime-400/10 to-transparent blur-3xl pointer-events-none" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-radial from-lime-400/10 to-transparent blur-2xl pointer-events-none" />
 
                 <div className="container relative mx-auto px-4">
                     {/* Navigation */}
@@ -392,8 +392,8 @@ export default function BlogPostPage() {
                 <div className="container mx-auto px-4">
                     <GlassCard className="max-w-4xl mx-auto p-8 sm:p-12 text-center relative overflow-hidden">
                         {/* Background decoration */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-radial from-lime-400/10 to-transparent blur-3xl pointer-events-none" />
-                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-radial from-cyan-400/10 to-transparent blur-3xl pointer-events-none" />
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-radial from-lime-400/10 to-transparent blur-2xl pointer-events-none" />
+                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-radial from-cyan-400/10 to-transparent blur-2xl pointer-events-none" />
 
                         <div className="relative">
                             <Badge className="bg-lime-400/20 text-lime-400 border-lime-400/30 mb-4">

@@ -1,15 +1,18 @@
 import Link from 'next/link';
+import { Inter } from 'next/font/google';
 import './globals.css';
+
+const inter = Inter({ subsets: ['latin', 'vietnamese'] });
 
 export default function NotFound() {
     return (
-        <html lang="vi">
-            <body className="bg-black text-white antialiased">
+        <html lang="vi" className={inter.className}>
+            <body className="bg-black text-white antialiased font-sans">
                 <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-black via-zinc-900 to-black relative">
                     {/* Background decoration */}
                     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-lime-400/10 rounded-full blur-3xl" />
-                        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl" />
+                        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-lime-400/10 rounded-full blur-2xl" />
+                        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-400/10 rounded-full blur-2xl" />
                     </div>
 
                     <div className="relative text-center space-y-6 max-w-md mx-auto z-10">
