@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import '../globals.css';
 import { Navbar, Footer, ConditionalLayout } from '@/components/layout';
 import { LazyMotion, domAnimation } from '@/lib/motion';
@@ -8,6 +7,21 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { use } from 'react';
 import { AuthProvider } from '@/hooks/useAuth';
+
+// Inter - Most popular font for tech/fintech apps
+const inter = Inter({
+    subsets: ['latin', 'vietnamese'],
+    display: 'swap',
+    variable: '--font-sans',
+    preload: true,
+});
+
+const jetbrainsMono = JetBrains_Mono({
+    subsets: ['latin', 'vietnamese'],
+    display: 'swap',
+    variable: '--font-mono',
+    preload: true,
+});
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gleaming-begonia-816c08.netlify.app';
 
@@ -102,7 +116,7 @@ export default function LocaleLayout({
     const messagesPromise = getMessages({ locale });
 
     return (
-        <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+        <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
             <head>
                 {/* DNS prefetch for API calls */}
                 <link rel="dns-prefetch" href="https://qxjwxnzmwolqyhcxwsfl.supabase.co" />
