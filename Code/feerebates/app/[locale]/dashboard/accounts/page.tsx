@@ -7,6 +7,8 @@ import { ConnectionWizard } from '@/components/dashboard/connection-wizard';
 import { useTranslations } from 'next-intl';
 import { Search, Plus, Link as LinkIcon, TrendingUp, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { useExchanges, useConnections } from '@/hooks/useApi';
+import { Exchange } from '@/lib/mock-data';
+import type { Exchange as ApiExchange } from '@/types/api';
 import * as api from '@/lib/api';
 
 // Transform API exchange to component format
@@ -36,8 +38,7 @@ export default function AccountsPage() {
     // Transform exchanges from API format
     const exchanges: ExchangeDisplay[] = useMemo(() => {
         if (!exchangesData || !Array.isArray(exchangesData)) return [];
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return (exchangesData as any[]).map((ex) => ({
+        return (exchangesData as ApiExchange[]).map((ex) => ({
             id: ex.id,
             name: ex.exchange_name,
             logo: ex.logo_url || `/exchanges/${(ex.exchange_name || '').toLowerCase()}.svg`,
@@ -50,8 +51,7 @@ export default function AccountsPage() {
     // Get connected exchange IDs
     const connectedIds = useMemo(() => {
         if (!connectionsData || !Array.isArray(connectionsData)) return [];
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return (connectionsData as any[]).map((conn) => conn.exchange_id);
+        return connectionsData.map((conn) => conn.exchange_id);
     }, [connectionsData]);
 
     // Filter exchanges based on search
@@ -63,6 +63,19 @@ export default function AccountsPage() {
     }, [searchQuery, exchanges]);
 
     // Handle exchange connection
+    // Convert ExchangeDisplay to Exchange format for components
+    const toExchange = useCallback((ex: ExchangeDisplay): Exchange => ({
+        id: ex.id,
+        name: ex.name,
+        logo: ex.logo,
+        rebateRate: ex.rebateRate,
+        minWithdraw: 10,
+        status: 'active',
+        features: [],
+        tradingVolume24h: 0,
+        color: '#22c55e',
+    }), []);
+
     const handleConnect = useCallback((exchange: ExchangeDisplay) => {
         setSelectedExchange(exchange);
         setConnectError(null);
@@ -211,15 +224,13 @@ export default function AccountsPage() {
                     <div>
                         <h2 className="text-xl font-bold mb-4">{t('connectedTitle')}</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                            {((connectionsData || []) as any[]).map((connection) => {
-                                const exchange = exchanges.find(ex => ex.id === connection.exchange_id);
-                                if (!exchange) return null;
+                            {(connectionsData || []).map((connection) => {
+                                const ex = exchanges.find(e => e.id === connection.exchange_id);
+                                if (!ex) return null;
                                 return (
                                     <ExchangeCard
                                         key={connection.id}
-                                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                        exchange={exchange as any}
+                                        exchange={toExchange(ex)}
                                         isConnected={true}
                                     />
                                 );
@@ -236,11 +247,11 @@ export default function AccountsPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {filteredExchanges
                             .filter(ex => !connectedIds.includes(ex.id))
-                            .map((exchange) => (
+                            .map((ex) => (
                                 <ExchangeCard
-                                    key={exchange.id}
-                                    exchange={exchange as any}
-                                    onConnect={handleConnect as any}
+                                    key={ex.id}
+                                    exchange={toExchange(ex)}
+                                    onConnect={() => handleConnect(ex)}
                                 />
                             ))}
                     </div>
@@ -255,7 +266,7 @@ export default function AccountsPage() {
             {/* Connection Wizard Modal */}
             {selectedExchange && (
                 <ConnectionWizard
-                    exchange={selectedExchange as any}
+                    exchange={toExchange(selectedExchange)}
                     onClose={() => setSelectedExchange(null)}
                     onComplete={handleConnectionComplete}
                 />

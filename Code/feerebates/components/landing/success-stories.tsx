@@ -115,7 +115,7 @@ export function SuccessStories() {
 
                                 {/* Quote Text */}
                                 <blockquote className="text-muted leading-relaxed mb-6 flex-grow">
-                                    "{t(story.quoteKey as any)}"
+                                    &quot;{t(story.quoteKey as 'quote1' | 'quote2' | 'quote3')}&quot;
                                 </blockquote>
 
                                 {/* Stats Grid */}

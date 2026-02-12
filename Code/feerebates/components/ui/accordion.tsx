@@ -18,13 +18,10 @@ export interface AccordionProps {
 }
 
 export function Accordion({ items, type = 'single', defaultValue, className }: AccordionProps) {
-    return (
-        <AccordionPrimitive.Root
-            type={type}
-            collapsible={type === 'single'}
-            defaultValue={defaultValue as any}
-            className={cn('space-y-3', className)}
-        >
+    const rootClassName = cn('space-y-3', className);
+
+    const renderItems = (
+        <>
             {items.map((item) => (
                 <AccordionPrimitive.Item
                     key={item.value}
@@ -57,6 +54,29 @@ export function Accordion({ items, type = 'single', defaultValue, className }: A
                     </AccordionPrimitive.Content>
                 </AccordionPrimitive.Item>
             ))}
+        </>
+    );
+
+    if (type === 'multiple') {
+        return (
+            <AccordionPrimitive.Root
+                type="multiple"
+                defaultValue={defaultValue as string[] | undefined}
+                className={rootClassName}
+            >
+                {renderItems}
+            </AccordionPrimitive.Root>
+        );
+    }
+
+    return (
+        <AccordionPrimitive.Root
+            type="single"
+            collapsible
+            defaultValue={defaultValue as string | undefined}
+            className={rootClassName}
+        >
+            {renderItems}
         </AccordionPrimitive.Root>
     );
 }

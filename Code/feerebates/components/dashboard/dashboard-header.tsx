@@ -24,11 +24,12 @@ export function DashboardHeader() {
     const { profile } = useProfileContext();
 
     // Use profile name from shared context, fallback to JWT, then email
+    const walletData = wallet as Record<string, unknown> | null;
     const displayUser = {
         name: profile?.full_name || profile?.first_name || user?.full_name || user?.email?.split('@')[0] || 'User',
         email: user?.email || '',
         avatar: '👨‍💼',
-        balance: (wallet as any)?.available || 0
+        balance: (walletData?.available as number) || 0
     };
 
     const handleLogoutClick = () => {
