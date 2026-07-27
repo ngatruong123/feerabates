@@ -28,24 +28,30 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gleaming-begonia-8
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
     title: {
-        default: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
-        template: '%s | FeeRebates',
+        default: 'Trading Heist - Crypto Trading Rebates | Get Up to 40% Fees Back',
+        template: '%s | Trading Heist',
     },
-    description: 'The only crypto rebate platform with real-time analytics, transparent calculations, and automatic sync. Get up to 40% of your trading fees back from Binance, OKX, Bybit, and more.',
+    description: 'Trading Heist helps crypto traders reclaim up to 40% of trading fees from Binance, OKX, Bybit, Bitget, MEXC & more. Real-time rebate tracking, transparent calculations, automatic payouts.',
     keywords: [
         'crypto rebate',
         'trading rebate',
-        'binance rebate',
-        'okx rebate',
-        'bybit rebate',
+        'crypto trading rebate platform',
+        'binance fee rebate',
+        'okx fee rebate',
+        'bybit fee rebate',
+        'bitget rebate',
+        'mexc rebate',
         'crypto cashback',
-        'trading fees',
+        'trading fee refund',
+        'crypto fee discount',
+        'trading heist',
         'hoàn phí giao dịch',
         'hoàn phí crypto',
+        'hoàn phí sàn giao dịch',
     ],
-    authors: [{ name: 'FeeRebates Team' }],
-    creator: 'FeeRebates',
-    publisher: 'FeeRebates',
+    authors: [{ name: 'Trading Heist Team' }],
+    creator: 'Trading Heist',
+    publisher: 'Trading Heist',
     formatDetection: {
         email: false,
         address: false,
@@ -56,24 +62,24 @@ export const metadata: Metadata = {
         locale: 'en_US',
         alternateLocale: 'vi_VN',
         url: BASE_URL,
-        siteName: 'FeeRebates',
-        title: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
-        description: 'Get up to 40% of your trading fees back from top crypto exchanges. Real-time tracking, transparent calculations, automatic payouts.',
+        siteName: 'Trading Heist',
+        title: 'Trading Heist - Crypto Trading Rebates | Get Up to 40% Fees Back',
+        description: 'Trading Heist helps crypto traders reclaim up to 40% of trading fees from Binance, OKX, Bybit & more. Real-time tracking, automatic payouts.',
         images: [
             {
                 url: '/og-image.png',
                 width: 1200,
                 height: 630,
-                alt: 'FeeRebates - Crypto Rebate Platform',
+                alt: 'Trading Heist - Crypto Rebate Platform',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
-        description: 'Get up to 40% of your trading fees back from top crypto exchanges.',
+        title: 'Trading Heist - Crypto Trading Rebates | Get Up to 40% Fees Back',
+        description: 'Trading Heist helps crypto traders reclaim up to 40% of trading fees from Binance, OKX, Bybit & more.',
         images: ['/og-image.png'],
-        creator: '@feerebates',
+        creator: '@tradingheist',
     },
     robots: {
         index: true,
@@ -137,9 +143,7 @@ export default function LocaleLayout({
                                 navbar={<Navbar />}
                                 footer={<Footer />}
                             >
-                                <main id="main-content">
-                                    {children}
-                                </main>
+                                {children}
                             </ConditionalLayout>
                         </LazyMotion>
                     </AuthProvider>

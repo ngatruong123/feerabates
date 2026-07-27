@@ -43,10 +43,15 @@ export function HeroSection() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,oklch(65%_0.18_210/0.1),transparent_50%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,oklch(65%_0.20_155/0.08),transparent_50%)]" />
 
-            {/* Large Background "FEEBACK" Text - Properly Contained */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute right-2/4 top-32 text-[100px] lg:text-[160px] font-bold text-lime-400 opacity-[0.03] select-none leading-none whitespace-nowrap">
-                    FEEBACK
+            {/* Background Text - Top left watermark */}
+            <div className="absolute top-20 left-6 sm:left-10 lg:left-16 pointer-events-none select-none z-0">
+                <div className="flex flex-col leading-[0.85]">
+                    <span className="text-[8vw] font-black text-lime-400 opacity-[0.04] tracking-[0.2em]">
+                        TRADING
+                    </span>
+                    <span className="text-[8vw] font-black text-cyan-400 opacity-[0.05] tracking-[0.3em]">
+                        HEIST
+                    </span>
                 </div>
             </div>
 

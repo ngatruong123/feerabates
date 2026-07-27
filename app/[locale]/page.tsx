@@ -42,23 +42,23 @@ const jsonLd = {
         {
             '@type': 'Organization',
             '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
-            name: 'FeeRebates',
+            name: 'Trading Heist',
             url: 'https://gleaming-begonia-816c08.netlify.app',
             logo: {
                 '@type': 'ImageObject',
                 url: 'https://gleaming-begonia-816c08.netlify.app/logo.png',
             },
             sameAs: [
-                'https://twitter.com/feeback',
-                'https://github.com/feeback',
+                'https://twitter.com/tradingheist',
+                'https://github.com/tradingheist',
             ],
-            description: 'FeeRebates - The leading crypto rebate platform helping traders get back up to 40% of their trading fees.',
+            description: 'Trading Heist is the leading crypto rebate platform helping traders reclaim up to 40% of trading fees from Binance, OKX, Bybit, Bitget, MEXC and more.',
         },
         {
             '@type': 'WebSite',
             '@id': 'https://gleaming-begonia-816c08.netlify.app/#website',
             url: 'https://gleaming-begonia-816c08.netlify.app',
-            name: 'FeeRebates',
+            name: 'Trading Heist',
             publisher: {
                 '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
             },
@@ -68,14 +68,14 @@ const jsonLd = {
             '@type': 'WebPage',
             '@id': 'https://gleaming-begonia-816c08.netlify.app/#webpage',
             url: 'https://gleaming-begonia-816c08.netlify.app',
-            name: 'FeeRebates - Track Every Fee, Maximize Every Rebate',
+            name: 'Trading Heist - Crypto Trading Rebates | Get Up to 40% Fees Back',
             isPartOf: {
                 '@id': 'https://gleaming-begonia-816c08.netlify.app/#website',
             },
             about: {
                 '@id': 'https://gleaming-begonia-816c08.netlify.app/#organization',
             },
-            description: 'Get up to 40% of your trading fees back from Binance, OKX, Bybit, and more. Real-time analytics, transparent calculations.',
+            description: 'Get up to 40% of your crypto trading fees back from Binance, OKX, Bybit, Bitget, MEXC and more. Real-time rebate analytics, transparent calculations, automatic payouts.',
         },
     ],
 };

@@ -1,14 +1,14 @@
+import { LogoIcon } from '@/components/ui/logo';
+
 export default function Loading() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-black">
             <div className="text-center space-y-4">
                 {/* Logo */}
                 <div className="flex items-center justify-center gap-2 mb-8">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-lime-400 flex items-center justify-center shadow-lg shadow-lime-400/50 animate-pulse">
-                        <span className="text-black font-bold text-2xl">F</span>
-                    </div>
+                    <LogoIcon size="lg" className="animate-pulse" />
                     <span className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                        FeeRebates
+                        Trading Heist
                     </span>
                 </div>
 

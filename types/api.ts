@@ -1,4 +1,4 @@
-// TypeScript Types for FeeRebates API
+// TypeScript Types for Trading Heist API
 
 // ===== AUTH TYPES =====
 export interface SignupStep1Request {

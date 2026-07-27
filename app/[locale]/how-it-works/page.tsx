@@ -29,7 +29,7 @@ const EXCHANGES = [
         id: 'binance',
         name: 'Binance',
         rebateRate: '20-30%',
-        referralLink: 'https://www.binance.com/register?ref=FEEBACK',
+        referralLink: 'https://www.binance.com/register?ref=TRADINGHEIST',
         hasTransfer: true,
         color: '#F0B90B'
     },
@@ -37,7 +37,7 @@ const EXCHANGES = [
         id: 'okx',
         name: 'OKX',
         rebateRate: '25-35%',
-        referralLink: 'https://www.okx.com/join/FEEBACK',
+        referralLink: 'https://www.okx.com/join/TRADINGHEIST',
         hasTransfer: true,
         color: '#FFFFFF'
     },
@@ -45,7 +45,7 @@ const EXCHANGES = [
         id: 'bybit',
         name: 'Bybit',
         rebateRate: '30-40%',
-        referralLink: 'https://www.bybit.com/register?affiliate_id=FEEBACK',
+        referralLink: 'https://www.bybit.com/register?affiliate_id=TRADINGHEIST',
         hasTransfer: true,
         color: '#F7A600'
     },
@@ -53,7 +53,7 @@ const EXCHANGES = [
         id: 'bitget',
         name: 'Bitget',
         rebateRate: '35-50%',
-        referralLink: 'https://www.bitget.com/register?from=FEEBACK',
+        referralLink: 'https://www.bitget.com/register?from=TRADINGHEIST',
         hasTransfer: false,
         color: '#00F0FF'
     },
@@ -61,7 +61,7 @@ const EXCHANGES = [
         id: 'mexc',
         name: 'MEXC',
         rebateRate: '40-50%',
-        referralLink: 'https://www.mexc.com/register?inviteCode=FEEBACK',
+        referralLink: 'https://www.mexc.com/register?inviteCode=TRADINGHEIST',
         hasTransfer: true,
         color: '#00B897'
     },
@@ -69,7 +69,7 @@ const EXCHANGES = [
         id: 'kucoin',
         name: 'KuCoin',
         rebateRate: '20-30%',
-        referralLink: 'https://www.kucoin.com/ucenter/signup?rcode=FEEBACK',
+        referralLink: 'https://www.kucoin.com/ucenter/signup?rcode=TRADINGHEIST',
         hasTransfer: false,
         color: '#23AF91'
     },
@@ -77,7 +77,7 @@ const EXCHANGES = [
         id: 'bingx',
         name: 'BingX',
         rebateRate: '35-45%',
-        referralLink: 'https://www.bingx.com/invite/FEEBACK',
+        referralLink: 'https://www.bingx.com/invite/TRADINGHEIST',
         hasTransfer: true,
         color: '#2354E6'
     },

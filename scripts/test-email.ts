@@ -1,18 +1,23 @@
 // Test script for email notifications
-// Run: npx tsx scripts/test-email.ts
+// Run: RESEND_API_KEY=... npx tsx scripts/test-email.ts
 
 import { Resend } from 'resend';
 
-const resend = new Resend('re_DteoeFJW_MPmHxBKAyVQdgNTbbxFLVbEb');
+const apiKey = process.env.RESEND_API_KEY;
+if (!apiKey) {
+    throw new Error('RESEND_API_KEY is required');
+}
+
+const resend = new Resend(apiKey);
 
 async function testEmail() {
     console.log('🚀 Sending test email...\n');
 
     try {
         const { data, error } = await resend.emails.send({
-            from: 'FeeRebates <onboarding@resend.dev>', // Use resend.dev for testing
-            to: ['delivered@resend.dev'], // Resend test email
-            subject: '✅ FeeRebates Email Test',
+            from: 'Trading Heist <onboarding@resend.dev>',
+            to: ['delivered@resend.dev'],
+            subject: '✅ Trading Heist Email Test',
             html: `
 <!DOCTYPE html>
 <html>
@@ -28,18 +33,18 @@ async function testEmail() {
 </head>
 <body>
     <div class="container">
-        <div class="logo">FeeRebates</div>
+        <div class="logo">Trading Heist</div>
         <div class="title">🎉 Email Test Successful!</div>
-        <p>This is a test email from FeeRebates notification system.</p>
+        <p>This is a test email from Trading Heist notification system.</p>
         <div class="amount">$100.00 USDT</div>
         <p>If you see this email, your Resend integration is working perfectly!</p>
         <div class="footer">
-            © 2026 FeeRebates. All rights reserved.
+            © 2026 Trading Heist. All rights reserved.
         </div>
     </div>
 </body>
 </html>
-            `
+            `,
         });
 
         if (error) {
@@ -50,7 +55,6 @@ async function testEmail() {
         console.log('✅ Email sent successfully!');
         console.log('📧 Email ID:', data?.id);
         console.log('\n📌 Check Resend dashboard: https://resend.com/emails');
-
     } catch (err) {
         console.error('❌ Failed to send email:', err);
     }

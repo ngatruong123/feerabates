@@ -9,6 +9,7 @@ import { Menu, X, LayoutDashboard, ChevronDown } from 'lucide-react';
 import { motion } from '@/lib/motion';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/hooks/useAuth';
+import { LogoIcon } from '@/components/ui/logo';
 
 export function Navbar() {
     const t = useTranslations('nav');
@@ -47,11 +48,9 @@ export function Navbar() {
                     <Link href="/" className="relative group">
                         <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-cyan-400/20 to-lime-400/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500" />
                         <div className="relative flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-lime-400 flex items-center justify-center shadow-lg shadow-lime-400/50">
-                                <span className="text-black font-bold text-lg">F</span>
-                            </div>
+                            <LogoIcon size="sm" />
                             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                                FeeRebates
+                                Trading Heist
                             </span>
                         </div>
                     </Link>

@@ -3,6 +3,7 @@
 import { Link } from '@/i18n/routing';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { LogoIcon } from '@/components/ui/logo';
 
 export function Footer() {
     const t = useTranslations('footer');
@@ -33,11 +34,9 @@ export function Footer() {
                     {/* Brand */}
                     <div>
                         <div className="flex items-center gap-2 mb-4">
-                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-lime-400 flex items-center justify-center shadow-lg shadow-lime-400/50">
-                                <span className="text-black font-bold text-lg">F</span>
-                            </div>
+                            <LogoIcon size="sm" />
                             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                                FeeRebates
+                                Trading Heist
                             </span>
                         </div>
                         <p className="text-sm text-muted mb-4">

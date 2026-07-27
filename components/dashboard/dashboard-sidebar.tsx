@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useAdmin } from '@/hooks/useAdmin';
+import { LogoIcon } from '@/components/ui/logo';
 
 export function DashboardSidebar() {
     const t = useTranslations('dashboard.sidebar');
@@ -72,11 +73,9 @@ export function DashboardSidebar() {
                 <div className="p-6 border-b border-white/10">
                     <div className="flex items-center justify-between">
                         <Link href="/dashboard" className="flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-lime-400 flex items-center justify-center shadow-lg shadow-lime-400/50">
-                                <span className="text-black font-bold text-xl">F</span>
-                            </div>
+                            <LogoIcon size="md" />
                             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                                FeeRebates
+                                Trading Heist
                             </span>
                         </Link>
 

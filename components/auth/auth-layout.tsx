@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 import { CheckCircle, TrendingUp, Users } from 'lucide-react';
 import { BenefitCard } from './benefit-card';
+import { LogoIcon } from '@/components/ui/logo';
 
 interface AuthLayoutProps {
     children: ReactNode;
@@ -36,14 +37,12 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
                     "border border-white/10",
                     "shadow-2xl shadow-lime-400/5"
                 )}>
-                    {/* FeeRebates Logo */}
+                    {/* Trading Heist Logo */}
                     <div className="mb-8">
                         <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-lime-400 flex items-center justify-center shadow-lg shadow-lime-400/50">
-                                <span className="text-black font-bold text-xl">F</span>
-                            </div>
+                            <LogoIcon size="md" />
                             <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400">
-                                FeeRebates
+                                Trading Heist
                             </span>
                         </div>
                     </div>

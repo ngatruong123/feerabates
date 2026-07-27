@@ -31,7 +31,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 40,
             weeklyBonus: 5,
             totalRebate: 45,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://binance.com',
             guideUrl: '/exchanges/binance'
         },
@@ -41,7 +41,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 40,
             weeklyBonus: 5,
             totalRebate: 45,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://okx.com',
             guideUrl: '/exchanges/okx'
         },
@@ -51,7 +51,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 40,
             weeklyBonus: 5,
             totalRebate: 45,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://bybit.com',
             guideUrl: '/exchanges/bybit'
         },
@@ -61,7 +61,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 40,
             weeklyBonus: 5,
             totalRebate: 45,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://bingx.com',
             guideUrl: '/exchanges/bingx'
         },
@@ -71,7 +71,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 40,
             weeklyBonus: 5,
             totalRebate: 45,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://mexc.com',
             guideUrl: '/exchanges/mexc'
         },
@@ -81,7 +81,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 35,
             weeklyBonus: 5,
             totalRebate: 40,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://bitget.com',
             guideUrl: '/exchanges/bitget'
         },
@@ -91,7 +91,7 @@ const EXCHANGES: Record<ExchangeType, ExchangeInfo[]> = {
             dailyRebate: 35,
             weeklyBonus: 5,
             totalRebate: 40,
-            referralCode: 'FEEBACK',
+            referralCode: 'TRADINGHEIST',
             registerUrl: 'https://kucoin.com',
             guideUrl: '/exchanges/kucoin'
         }

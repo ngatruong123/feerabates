@@ -1,4 +1,4 @@
-// FeeRebates API Client - Complete Implementation with Remember Me support
+// Trading Heist API Client - Complete Implementation with Remember Me support
 const BASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL + '/functions/v1'
 const API_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
@@ -37,6 +37,25 @@ function getToken() {
     if (typeof window === 'undefined') return null
     // Try localStorage first (for remembered users), then sessionStorage
     return localStorage.getItem('access_token') || sessionStorage.getItem('access_token')
+}
+
+async function safeFetch(url: string, options: RequestInit): Promise<Response> {
+    try {
+        const res = await fetch(url, options)
+        if (!res.ok) {
+            const error = await res.json().catch(() => ({ error: res.statusText }))
+            return new Response(JSON.stringify({ success: false, error: error.error || res.statusText }), {
+                status: res.status,
+                headers: { 'Content-Type': 'application/json' }
+            })
+        }
+        return res
+    } catch {
+        return new Response(JSON.stringify({ success: false, error: 'Network error' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' }
+        })
+    }
 }
 
 export function saveTokens(accessToken: string, refreshToken: string, rememberMe: boolean = true) {
@@ -89,7 +108,7 @@ export async function signupStep1(data: {
     phone_number?: string
     referral_code?: string
 }) {
-    const res = await fetch(`${BASE_URL}/auth-signup-step1`, {
+    const res = await safeFetch(`${BASE_URL}/auth-signup-step1`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify(data)
@@ -107,7 +126,7 @@ export async function signupStep2(data: {
     password: string
     password_confirmation: string
 }) {
-    const res = await fetch(`${BASE_URL}/auth-signup-step2`, {
+    const res = await safeFetch(`${BASE_URL}/auth-signup-step2`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify(data)
@@ -120,7 +139,7 @@ export async function login(data: {
     password: string
     remember_me?: boolean
 }) {
-    const res = await fetch(`${BASE_URL}/auth-signin`, {
+    const res = await safeFetch(`${BASE_URL}/auth-signin`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify(data)
@@ -130,7 +149,7 @@ export async function login(data: {
 
 export async function resendVerificationEmail() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/resend-verification`, {
+    const res = await safeFetch(`${BASE_URL}/resend-verification`, {
         method: 'POST',
         headers: getHeaders(token!)
     })
@@ -138,7 +157,7 @@ export async function resendVerificationEmail() {
 }
 
 export async function verifyEmail(verificationToken: string) {
-    const res = await fetch(`${BASE_URL}/verify-email`, {
+    const res = await safeFetch(`${BASE_URL}/verify-email`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify({ token: verificationToken })
@@ -147,7 +166,7 @@ export async function verifyEmail(verificationToken: string) {
 }
 
 export async function forgotPassword(email: string) {
-    const res = await fetch(`${BASE_URL}/forgot-password`, {
+    const res = await safeFetch(`${BASE_URL}/forgot-password`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify({ email })
@@ -156,7 +175,7 @@ export async function forgotPassword(email: string) {
 }
 
 export async function resetPassword(token: string, password: string) {
-    const res = await fetch(`${BASE_URL}/reset-password`, {
+    const res = await safeFetch(`${BASE_URL}/reset-password`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify({ token, password })
@@ -166,7 +185,7 @@ export async function resetPassword(token: string, password: string) {
 
 export async function generateOtp(purpose: 'withdrawal' | 'verification' = 'withdrawal') {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/generate-otp`, {
+    const res = await safeFetch(`${BASE_URL}/generate-otp`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify({ purpose })
@@ -176,7 +195,7 @@ export async function generateOtp(purpose: 'withdrawal' | 'verification' = 'with
 
 export async function verifyOtp(otp_code: string, purpose: string = 'withdrawal') {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/verify-otp`, {
+    const res = await safeFetch(`${BASE_URL}/verify-otp`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify({ otp_code, purpose })
@@ -186,7 +205,7 @@ export async function verifyOtp(otp_code: string, purpose: string = 'withdrawal'
 
 // ===== PUBLIC APIs =====
 export async function getExchanges() {
-    const res = await fetch(`${BASE_URL}/get-exchanges`, {
+    const res = await safeFetch(`${BASE_URL}/get-exchanges`, {
         method: 'GET',
         headers: getHeaders()
     })
@@ -196,7 +215,7 @@ export async function getExchanges() {
 // ===== AUTHENTICATED APIs =====
 export async function getProfile() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/get-profile`, {
+    const res = await safeFetch(`${BASE_URL}/get-profile`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -211,7 +230,7 @@ export async function updateProfile(data: {
     timezone?: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/update-profile`, {
+    const res = await safeFetch(`${BASE_URL}/update-profile`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -221,7 +240,7 @@ export async function updateProfile(data: {
 
 export async function getWallet() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/get-wallet`, {
+    const res = await safeFetch(`${BASE_URL}/get-wallet`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -230,7 +249,7 @@ export async function getWallet() {
 
 export async function getReferrals() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/get-referrals`, {
+    const res = await safeFetch(`${BASE_URL}/get-referrals`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -239,7 +258,7 @@ export async function getReferrals() {
 
 export async function getDashboard() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/get-dashboard`, {
+    const res = await safeFetch(`${BASE_URL}/get-dashboard`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -252,7 +271,7 @@ export async function getConnections() {
     if (!token) {
         return { connections: [], count: 0, error: null }
     }
-    const res = await fetch(`${BASE_URL}/get-connections`, {
+    const res = await safeFetch(`${BASE_URL}/get-connections`, {
         method: 'GET',
         headers: getHeaders(token)
     })
@@ -264,7 +283,7 @@ export async function connectExchange(data: {
     uid: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/connect-exchange`, {
+    const res = await safeFetch(`${BASE_URL}/connect-exchange`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -278,7 +297,7 @@ export async function verifyExchangeUid(data: {
     uid?: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/verify-exchange-uid`, {
+    const res = await safeFetch(`${BASE_URL}/verify-exchange-uid`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -293,7 +312,7 @@ export async function getTrades(params?: { limit?: number; offset?: number; exch
     if (params?.offset) queryParams.set('offset', params.offset.toString())
     if (params?.exchange_id) queryParams.set('exchange_id', params.exchange_id)
 
-    const res = await fetch(`${BASE_URL}/get-trades?${queryParams}`, {
+    const res = await safeFetch(`${BASE_URL}/get-trades?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -307,7 +326,7 @@ export async function getWithdrawals(params?: { limit?: number; offset?: number;
     if (params?.offset) queryParams.set('offset', params.offset.toString())
     if (params?.status) queryParams.set('status', params.status)
 
-    const res = await fetch(`${BASE_URL}/get-withdrawals?${queryParams}`, {
+    const res = await safeFetch(`${BASE_URL}/get-withdrawals?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -321,7 +340,7 @@ export async function requestWithdrawal(data: {
     otp_code: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/request-withdrawal`, {
+    const res = await safeFetch(`${BASE_URL}/request-withdrawal`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -334,7 +353,7 @@ export async function updatePassword(data: {
     new_password: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/update-password`, {
+    const res = await safeFetch(`${BASE_URL}/update-password`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -346,7 +365,7 @@ export async function updatePassword(data: {
 
 export async function getAdminDashboard() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-dashboard`, {
+    const res = await safeFetch(`${BASE_URL}/admin-dashboard`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -355,7 +374,7 @@ export async function getAdminDashboard() {
 
 export async function syncTrades(userId?: string) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/sync-trades`, {
+    const res = await safeFetch(`${BASE_URL}/sync-trades`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify({ user_id: userId })
@@ -368,7 +387,7 @@ export async function adminSettleRebates(data: {
     batch_all?: boolean
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-settle-rebates`, {
+    const res = await safeFetch(`${BASE_URL}/admin-settle-rebates`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -383,7 +402,7 @@ export async function adminProcessWithdrawal(data: {
     rejection_reason?: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-process-withdrawal`, {
+    const res = await safeFetch(`${BASE_URL}/admin-process-withdrawal`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -404,7 +423,7 @@ export async function getAdminUsers(params?: {
     if (params?.search) queryParams.set('search', params.search)
     if (params?.user_id) queryParams.set('user_id', params.user_id)
 
-    const res = await fetch(`${BASE_URL}/admin-users?${queryParams}`, {
+    const res = await safeFetch(`${BASE_URL}/admin-users?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -418,7 +437,7 @@ export async function createAdminUser(data: {
     is_admin?: boolean
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-users`, {
+    const res = await safeFetch(`${BASE_URL}/admin-users`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -433,7 +452,7 @@ export async function updateAdminUser(data: {
     is_admin?: boolean
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-users`, {
+    const res = await safeFetch(`${BASE_URL}/admin-users`, {
         method: 'PUT',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -443,7 +462,7 @@ export async function updateAdminUser(data: {
 
 export async function deleteAdminUser(user_id: string) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-users`, {
+    const res = await safeFetch(`${BASE_URL}/admin-users`, {
         method: 'DELETE',
         headers: getHeaders(token!),
         body: JSON.stringify({ user_id })
@@ -453,7 +472,7 @@ export async function deleteAdminUser(user_id: string) {
 
 export async function toggleAdminStatus(user_id: string, is_admin: boolean) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-users`, {
+    const res = await safeFetch(`${BASE_URL}/admin-users`, {
         method: 'PATCH',
         headers: getHeaders(token!),
         body: JSON.stringify({ user_id, is_admin })
@@ -476,7 +495,7 @@ export async function getAdminPayments(params?: {
     if (params?.date_from) queryParams.set('date_from', params.date_from)
     if (params?.date_to) queryParams.set('date_to', params.date_to)
 
-    const res = await fetch(`${BASE_URL}/admin-payments?${queryParams}`, {
+    const res = await safeFetch(`${BASE_URL}/admin-payments?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -486,7 +505,7 @@ export async function getAdminPayments(params?: {
 // Admin Exchange CRUD
 export async function getAdminExchanges() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+    const res = await safeFetch(`${BASE_URL}/admin-exchanges`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -505,7 +524,7 @@ export async function createAdminExchange(data: {
     features?: string[]
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+    const res = await safeFetch(`${BASE_URL}/admin-exchanges`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -525,7 +544,7 @@ export async function updateAdminExchange(data: {
     features?: string[]
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+    const res = await safeFetch(`${BASE_URL}/admin-exchanges`, {
         method: 'PUT',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -535,7 +554,7 @@ export async function updateAdminExchange(data: {
 
 export async function deleteAdminExchange(id: string) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-exchanges`, {
+    const res = await safeFetch(`${BASE_URL}/admin-exchanges`, {
         method: 'DELETE',
         headers: getHeaders(token!),
         body: JSON.stringify({ id })
@@ -546,7 +565,7 @@ export async function deleteAdminExchange(id: string) {
 // Admin Settings
 export async function getAdminSettings() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-settings`, {
+    const res = await safeFetch(`${BASE_URL}/admin-settings`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -555,7 +574,7 @@ export async function getAdminSettings() {
 
 export async function updateAdminSetting(key: string, value: unknown) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-settings`, {
+    const res = await safeFetch(`${BASE_URL}/admin-settings`, {
         method: 'PUT',
         headers: getHeaders(token!),
         body: JSON.stringify({ key, value })
@@ -566,7 +585,7 @@ export async function updateAdminSetting(key: string, value: unknown) {
 // Admin Reports
 export async function getAdminReports(period: number = 30) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-reports?period=${period}`, {
+    const res = await safeFetch(`${BASE_URL}/admin-reports?period=${period}`, {
         method: 'GET',
         headers: getHeaders(token!)
     })
@@ -581,7 +600,7 @@ export async function processWithdrawal(data: {
     rejection_reason?: string
 }) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/admin-process-withdrawal`, {
+    const res = await safeFetch(`${BASE_URL}/admin-process-withdrawal`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify(data)
@@ -592,7 +611,7 @@ export async function processWithdrawal(data: {
 // Calculate Rebates (Admin/Manual trigger)
 export async function calculateRebates(user_id?: string) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/calculate-rebates`, {
+    const res = await safeFetch(`${BASE_URL}/calculate-rebates`, {
         method: 'POST',
         headers: getHeaders(token!),
         body: JSON.stringify({ user_id })
@@ -603,7 +622,7 @@ export async function calculateRebates(user_id?: string) {
 // Settle Rebates (Admin/Manual trigger)
 export async function settleRebates() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/settle-rebates`, {
+    const res = await safeFetch(`${BASE_URL}/settle-rebates`, {
         method: 'POST',
         headers: getHeaders(token!)
     })
@@ -626,7 +645,7 @@ export async function getNotifications(params?: {
     if (params?.offset) queryParams.set('offset', params.offset.toString())
     if (params?.unread_only) queryParams.set('unread_only', 'true')
 
-    const res = await fetch(`${BASE_URL}/get-notifications?${queryParams}`, {
+    const res = await safeFetch(`${BASE_URL}/get-notifications?${queryParams}`, {
         method: 'GET',
         headers: getHeaders(token)
     })
@@ -635,9 +654,10 @@ export async function getNotifications(params?: {
 
 export async function markNotificationRead(notificationId: string) {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/mark-notification-read`, {
+    if (!token) return { success: false }
+    const res = await safeFetch(`${BASE_URL}/mark-notification-read`, {
         method: 'POST',
-        headers: getHeaders(token!),
+        headers: getHeaders(token),
         body: JSON.stringify({ notification_id: notificationId })
     })
     return res.json()
@@ -645,9 +665,10 @@ export async function markNotificationRead(notificationId: string) {
 
 export async function markAllNotificationsRead() {
     const token = getToken()
-    const res = await fetch(`${BASE_URL}/mark-all-notifications-read`, {
+    if (!token) return { success: false }
+    const res = await safeFetch(`${BASE_URL}/mark-all-notifications-read`, {
         method: 'POST',
-        headers: getHeaders(token!)
+        headers: getHeaders(token)
     })
     return res.json()
 }

@@ -33,11 +33,11 @@ Think of it as a loyalty reward for your trading activity. The more you trade, t
 
 ## How Crypto Rebates Work
 
-The rebate system operates through referral partnerships between platforms like FeeRebates and major exchanges. Here's the detailed flow:
+The rebate system operates through referral partnerships between platforms like Trading Heist and major exchanges. Here's the detailed flow:
 
 ### Step 1: Sign Up with a Rebate Platform
 
-First, you create a free account with a rebate tracking platform like FeeRebates. This platform acts as the intermediary that tracks your trades and calculates your rebates.
+First, you create a free account with a rebate tracking platform like Trading Heist. This platform acts as the intermediary that tracks your trades and calculates your rebates.
 
 ### Step 2: Link Your Exchange Account
 
@@ -51,7 +51,7 @@ Continue trading exactly as you always have. There's no change to your strategy,
 
 ### Step 4: Receive Automatic Rebates
 
-Based on your trading volume, rebates are calculated and credited to your FeeRebates account. Most platforms process rebates daily or weekly, and you can withdraw them at any time.
+Based on your trading volume, rebates are calculated and credited to your Trading Heist account. Most platforms process rebates daily or weekly, and you can withdraw them at any time.
 
 ## Real-World Example: Monthly Savings
 
@@ -162,11 +162,11 @@ Yes. Rebates are typically credited in USDT or your chosen cryptocurrency and ca
 
 Yes. Rebate platforms only track your trading volume—they never have access to withdraw funds or execute trades on your behalf.
 
-## Getting Started with FeeRebates
+## Getting Started with Trading Heist
 
 Ready to start earning rebates on your crypto trades? Here's how to get started:
 
-1. **Create a free FeeRebates account** (takes 2 minutes)
+1. **Create a free Trading Heist account** (takes 2 minutes)
 2. **Choose your exchange** (Binance, OKX, Bybit, or others)
 3. **Link your account** using our referral code
 4. **Start trading** and watch your rebates accumulate
@@ -184,7 +184,7 @@ Start earning rebates today and keep more of your profits where they belong—in
         category: 'Guides',
         tags: ['crypto', 'rebates', 'trading'],
         author: {
-            name: 'FeeRebates Team',
+            name: 'Trading Heist Team',
             avatar: '/team/feedback-avatar.png'
         },
         publishedAt: '2026-01-15',
@@ -358,13 +358,13 @@ Day-to-day usability matters.
 
 How fast do you get your money back?
 
-### Binance via FeeRebates
+### Binance via Trading Heist
 
 - **Daily Rebates:** Calculated daily, credited within 24 hours
 - **Weekly Bonus:** Credited every Monday
 - **Withdrawal:** Instant to your Binance account
 
-### OKX via FeeRebates
+### OKX via Trading Heist
 
 - **Daily Rebates:** Calculated daily, credited within 12-24 hours
 - **Weekly Bonus:** Credited every Monday
@@ -440,17 +440,17 @@ The smartest strategy? Use both exchanges:
 1. **OKX as primary** for maximum rebates and futures trading
 2. **Binance for specific pairs** that aren't on OKX or need deep liquidity
 
-By using FeeRebates, you can track rebates from both exchanges in one dashboard, maximizing your savings across all your trading activity.
+By using Trading Heist, you can track rebates from both exchanges in one dashboard, maximizing your savings across all your trading activity.
 
 ## How to Switch or Start
 
 ### If You're New to Crypto:
 
-Start with OKX using FeeRebates's referral code (FEEDBACK50) to get the full 50% rebate from day one.
+Start with OKX using Trading Heist's referral code (FEEDBACK50) to get the full 50% rebate from day one.
 
 ### If You're Already on Binance:
 
-You don't need to leave Binance. Simply update your referral code to FeeRebates's code (FEEDBACK40) in your account settings to start earning 45% rebates on all future trades.
+You don't need to leave Binance. Simply update your referral code to Trading Heist's code (FEEDBACK40) in your account settings to start earning 45% rebates on all future trades.
 
 **Note:** Some exchanges don't allow changing referral codes for existing accounts. In that case, you may need to create a new account.
 
@@ -460,12 +460,12 @@ You don't need to leave Binance. Simply update your referral code to FeeRebates'
 
 The 5% rebate difference might seem small, but over a year of active trading, it adds up to real money. For a trader doing $200K monthly volume, OKX saves an extra $120/year—not life-changing, but certainly worth the zero effort required to claim it.
 
-Remember: The best exchange is the one you use consistently with a rebate program enabled. Don't leave money on the table—start earning rebates today with FeeRebates.`,
+Remember: The best exchange is the one you use consistently with a rebate program enabled. Don't leave money on the table—start earning rebates today with Trading Heist.`,
         thumbnail: '/blog/binance-vs-okx.jpg',
         category: 'Comparisons',
         tags: ['binance', 'okx', 'comparison'],
         author: {
-            name: 'FeeRebates Team',
+            name: 'Trading Heist Team',
             avatar: '/team/feedback-avatar.png'
         },
         publishedAt: '2026-01-12',
@@ -508,7 +508,7 @@ For higher-volume traders, the savings scale dramatically:
 
 ### How to Get Started
 
-1. Sign up with a rebate platform like FeeRebates (2 minutes)
+1. Sign up with a rebate platform like Trading Heist (2 minutes)
 2. Link your exchange account with the provided referral code
 3. Continue trading normally—rebates are tracked automatically
 
@@ -753,7 +753,7 @@ The real power comes from stacking these methods together.
 Here's your action plan to save immediately:
 
 ### Week 1: Quick Wins
-- [ ] Sign up for rebates (FeeRebates) - 5 minutes
+- [ ] Sign up for rebates (Trading Heist) - 5 minutes
 - [ ] Start using limit orders - immediate
 - [ ] Total time: 10 minutes
 - **Estimated savings: $2,000-$4,000/year**
@@ -791,7 +791,7 @@ Remember: A dollar saved on fees is a dollar earned—with zero risk.`,
         category: 'Tips',
         tags: ['savings', 'fees', 'optimization'],
         author: {
-            name: 'FeeRebates Team',
+            name: 'Trading Heist Team',
             avatar: '/team/feedback-avatar.png'
         },
         publishedAt: '2026-01-10',

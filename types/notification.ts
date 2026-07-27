@@ -1,4 +1,4 @@
-// Notification Types for FeeRebates
+// Notification Types for Trading Heist
 
 export type NotificationType =
     | 'withdrawal_approved'

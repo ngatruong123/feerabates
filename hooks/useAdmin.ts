@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import * as api from '@/lib/api';
 
 // Fallback admin emails for backwards compatibility
-const ADMIN_EMAILS = ['admin@feerebates.io', 'ngatruong@gmail.com'];
+const ADMIN_EMAILS = ['admin@tradingheist.io', 'ngatruong@gmail.com'];
 
 // Cache key and TTL (5 minutes)
 const ADMIN_CACHE_KEY = 'admin_status_cache';
@@ -40,11 +40,17 @@ function setCachedAdminStatus(isAdmin: boolean): void {
 }
 
 export function useAdmin() {
-    // Initialize from cache to prevent flickering
-    const [isAdmin, setIsAdmin] = useState(() => getCachedAdminStatus() ?? false);
-    const [loading, setLoading] = useState(() => getCachedAdminStatus() === null);
+    const [isAdmin, setIsAdmin] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        // Restore from cache immediately on client
+        const cached = getCachedAdminStatus();
+        if (cached !== null) {
+            setIsAdmin(cached);
+            setLoading(false);
+        }
+
         async function checkAdminStatus() {
             try {
                 const token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');

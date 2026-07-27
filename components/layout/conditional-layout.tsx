@@ -22,7 +22,7 @@ export function ConditionalLayout({ children, navbar, footer }: ConditionalLayou
     return (
         <>
             {!isDashboardRoute && navbar}
-            <main className="min-h-screen">
+            <main id="main-content" className="min-h-screen">
                 {children}
             </main>
             {!isDashboardRoute && footer}

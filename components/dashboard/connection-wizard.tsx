@@ -25,7 +25,7 @@ export function ConnectionWizard({ exchange, onClose, onComplete }: ConnectionWi
     const [_verificationStatus, setVerificationStatus] = useState<'pending' | 'verified' | 'invalid_format' | null>(null);
 
     // Referral link for the exchange
-    const referralLink = `https://${exchange.id}.com/register?ref=FEEBACK`;
+    const referralLink = `https://${exchange.id}.com/register?ref=TRADINGHEIST`;
 
     const handleCopyLink = useCallback(async () => {
         await navigator.clipboard.writeText(referralLink);
